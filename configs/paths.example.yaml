@@ -1,0 +1,15 @@
+# Copy to configs/paths.wsl.yaml and edit the resource paths before running.
+# Run from the repository root so ./metadata resolves to the version manifests.
+resource_root: /data/flow_labeling
+runtime_root: ~/.cache/flow_labeling
+metadata_root: ./metadata
+reports_root: ./results
+models:
+  track4world:
+    options:
+      # Update this path too if resource_root changes.
+      da3_path: /data/flow_labeling/weights/geometry/DA3NESTED-GIANT-LARGE-1.1
+  tapip3d:
+    options:
+      depth_model: dav1
+      hf_cache: ~/.cache/flow_labeling/hf

@@ -1,0 +1,33 @@
+models: [tapip3d, spatrackerv2, track4world, 4rc, point4d, mose3, arrow]
+# DR candidate ds_mini is preserved but blocked pending direct publisher identity evidence.
+# Current approved run: 7 models x 5 columns, 345 videos/model (2415 video tasks).
+domains: [adt, interaction, objects, embodied, po]
+# These outputs actually select scoring/reporting. Official alignment stays fixed.
+metrics:
+  - apd3d
+  - epe3d
+  - mse_pos_xyz
+  - rmse_pos_3d
+  - fde3d
+  - mse_pos_xyz_terminal
+  - p50
+  - p90
+  - flow_epe3d
+  - mse_flow_xyz
+  - seconds_per_video
+  - peak_vram_bytes
+  - aj3d
+  - oa
+  - p95
+protocols:
+  adt: tapvid3d_median_depth_adaptive
+  interaction: tapip3d_compatible
+  objects: tapip3d_compatible
+  embodied: tapip3d_compatible
+  po: arrow_worldtrack_median
+  dr: arrow_worldtrack_median
+formal_results_require:
+  - complete_expected_sequence_coverage
+  - verified_source_and_weight_identity
+  - official_metric_parity
+  - no_synthetic_or_smoke_inputs

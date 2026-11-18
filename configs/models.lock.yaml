@@ -1,0 +1,18 @@
+# Original checked version authority: ../metadata/code_revisions.json
+# Runtime doctor compares source contents/HEAD, not just this text.
+models:
+  tapip3d: {repo: zbw001/TAPIP3D, commit: 4cb7e69a1687f67d56ec3e506768f51f2c581b46}
+  spatrackerv2: {repo: henry123-boy/SpaTrackerV2, commit: 7e12274c52077860cebfe007a6290777db43b63c}
+  track4world: {repo: TencentARC/Track4World, commit: 1c2a0f814d8352d2750527b70a6c546e056c2c67}
+  4rc: {repo: Luo-Yihang/4RC, commit: a08ca0a5394c7c5f6a2a3423223cb98f85f84e6a}
+  point4d: {repo: point-4d/Point4D, commit: 4da8153711a4d37afbdea9cdc789db20ac9d3f4a}
+  mose3: {repo: mose3-tracker/MoSE3, commit: bfd2ab3dbda6b2808473855567137d37cd6413d4}
+  arrow: {repo: ifradlin/arrow, commit: e0e1a76a1681bbdc88a9fa7f0231ffb68c261cc7}
+scorers:
+  tapnet: {repo: google-deepmind/tapnet, commit: c2cbab81cc06092b5f05bfe2da7bfec54e2079c9}
+  synthverse: tapip3d/evaluation/tapvid3d_metrics.py
+  worldtrack: arrow/src/arrow/eval/metrics/tracking.py
+weights_manifest: ../metadata/model_weights.tsv
+# Additional DA3 nested initialization is NOT covered by Track4World main checkpoint.
+additional_weight_closure:
+  track4world: geometry-extra.lock.yaml

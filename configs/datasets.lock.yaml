@@ -1,0 +1,95 @@
+# Reviewed 2026-11-18. Digests pin local audited artifacts; they are NOT publisher authentication.
+# No raw data are changed by this policy. Do not approve DR merely by renaming a folder.
+test_manifest_sha256: 5c8d8a5fb5538f554bb9bc765ac3a05395e07c9e48cbb03dc5eba0b20c0bdf6d
+domains:
+  adt:
+    enabled: true
+    role: evaluation
+    publisher_split: validation/minival
+    repo_id: google-deepmind/tapnet/tapvid3d
+    revision: v1.0; split-code c2cbab81cc06092b5f05bfe2da7bfec54e2079c9
+    expected_sequences: 50
+    frozen_manifest_sha256: 2b5151aeef5e477ecd64d1d0434e1e9d2c5bab64500bd0445ff647aadbfaec61
+    input_root: raw/test/tapvid3d/adt/minival
+    source_prefixes: [raw/test/tapvid3d/adt/minival/tmp/]
+    paper_match: official 50-clip validation subset, not the 1906-clip full-eval split
+    evidence:
+      - https://github.com/google-deepmind/tapnet/blob/c2cbab81cc06092b5f05bfe2da7bfec54e2079c9/tapnet/tapvid3d/splits/tapvid3d_splits.py
+      - https://arxiv.org/html/2407.05921
+  interaction:
+    enabled: true
+    role: evaluation
+    publisher_split: benchmark archives; archive split unknown; HF parquet-viewer split=train
+    repo_id: InternRobotics/SynthVerse-Benchmark
+    revision: 09c5d390f267d7066282327dc626c5d47213f55f
+    archive: interaction/hand_split.tar.gz
+    expected_sequences: 100
+    frozen_manifest_sha256: 3b3def610c3bcc4f669e87373e67632d5498ce6840b65616325d14cc568f06fa
+    input_root: raw/test/synthverse/interaction
+    source_prefixes: [raw/test/synthverse/interaction/hand_split/]
+    paper_match: complete selected official benchmark archive; local 512-seed0-first-visible TAPIP-causal protocol, not verified original paper queries
+    evidence:
+      - https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/tree/09c5d390f267d7066282327dc626c5d47213f55f
+      - https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/blob/09c5d390f267d7066282327dc626c5d47213f55f/README.md
+      - https://arxiv.org/html/2602.04441
+  objects:
+    enabled: true
+    role: evaluation
+    publisher_split: benchmark archives; archive split unknown; HF parquet-viewer split=train
+    repo_id: InternRobotics/SynthVerse-Benchmark
+    revision: 09c5d390f267d7066282327dc626c5d47213f55f
+    archive: objects/object_resort.tar.gz
+    expected_sequences: 120
+    frozen_manifest_sha256: 3ec2444585f3e6215b8f234f3c4f05bb3e9f72b8076f8f81ba6933eb6a6fa40a
+    input_root: raw/test/synthverse/objects
+    source_prefixes: [raw/test/synthverse/objects/object_resort/]
+    paper_match: complete selected official benchmark archive; local 512-seed0-first-visible TAPIP-causal protocol, not verified original paper queries
+    evidence:
+      - https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/tree/09c5d390f267d7066282327dc626c5d47213f55f
+      - https://arxiv.org/html/2602.04441
+  embodied:
+    enabled: true
+    role: evaluation
+    publisher_split: benchmark archives; archive split unknown; HF parquet-viewer split=train
+    repo_id: InternRobotics/SynthVerse-Benchmark
+    revision: 09c5d390f267d7066282327dc626c5d47213f55f
+    archive: embodied/embodied_sort.tar.gz
+    expected_sequences: 25
+    frozen_manifest_sha256: d0d456c20dc57a802db2f26a8b2798666c75f5da0f47938da2139464b314ba43
+    input_root: raw/test/synthverse/embodied
+    source_prefixes: [raw/test/synthverse/embodied/embodied_sort/]
+    paper_match: complete selected official benchmark archive; local 512-seed0-first-visible TAPIP-causal protocol, not verified original paper queries
+    evidence:
+      - https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/tree/09c5d390f267d7066282327dc626c5d47213f55f
+      - https://arxiv.org/html/2602.04441
+  po:
+    enabled: true
+    role: evaluation
+    publisher_split: WorldTrack published po_mini benchmark; PointOdyssey test source
+    repo_id: HavenFeng/St4RTrack/WorldTrack
+    revision: publisher data revision unknown; source-code 0f9a3f44a7ebac76600cd31ec9eea5228ad7db91
+    expected_sequences: 50
+    frozen_manifest_sha256: e7774917f2618ccc9d7b1b7f083bee61852906b6a91130617530b31de604530c
+    input_root: raw/test/worldtrack/po_mini
+    source_prefixes: [raw/test/worldtrack/po_mini/]
+    paper_match: published 50-video mini; first64 stride1, frame0 queries and sequence median-scale match ARROW protocol; not every baseline paper preprocessing
+    evidence:
+      - https://github.com/HavenFeng/St4RTrack/blob/0f9a3f44a7ebac76600cd31ec9eea5228ad7db91/README.md
+      - https://arxiv.org/html/2504.13152
+      - https://arxiv.org/html/2610.01314
+      - https://github.com/ifradlin/arrow/blob/e0e1a76a1681bbdc88a9fa7f0231ffb68c261cc7/configs/eval/datasets/worldtrack.py
+  dr:
+    enabled: false
+    reason: ds_mini to Dynamic Replica and exact 50-member release mapping lacks direct publisher evidence; retain candidate data but block DR formal labeling
+    role: evaluation
+    publisher_split: official WorldTrack ds_mini candidate; exact DR identity unresolved
+    repo_id: HavenFeng/St4RTrack/WorldTrack
+    revision: publisher data revision unknown; source-code 0f9a3f44a7ebac76600cd31ec9eea5228ad7db91
+    expected_sequences: 50
+    frozen_manifest_sha256: 484f36f88d3bd8974317e27adaf5d88a11d5db1391f86a20224e464400432543
+    input_root: raw/test/worldtrack/ds_mini
+    source_prefixes: [raw/test/worldtrack/ds_mini/]
+    paper_match: unconfirmed candidate; do not report as verified Dynamic Replica
+    evidence:
+      - https://github.com/HavenFeng/St4RTrack/blob/0f9a3f44a7ebac76600cd31ec9eea5228ad7db91/README.md
+      - https://github.com/HavenFeng/St4RTrack/blob/0f9a3f44a7ebac76600cd31ec9eea5228ad7db91/data/construct_ds_bench.py

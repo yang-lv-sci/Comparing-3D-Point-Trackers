@@ -1,0 +1,80 @@
+"""Configuration is explicit and model imports stay inside isolated workers."""
+from dataclasses import dataclass, field
+import csv
+import json
+import os
+from pathlib import Path
+import re
+import yaml
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+MODEL_IDS = ('tapip3d', 'spatrackerv2', 'track4world', '4rc', 'point4d', 'mose3', 'arrow')
+DOMAINS = ('adt', 'interaction', 'objects', 'embodied', 'po', 'dr')
+
+
+def resolve_path(value):
+    text = os.path.expandvars(os.path.expanduser(str(value)))
+    if os.name != 'nt' and re.match(r'^[A-Za-z]:[\\/]', text):
+        text = '/mnt/' + text[0].lower() + '/' + text[3:].replace('\\', '/')
+    return Path(text)
+
+
+@dataclass
+class ModelConfig:
+    name: str
+    repo: str
+    commit: str
+    source: Path
+    python_executable: Path
+    weights: list[dict]
+    options: dict = field(default_factory=dict)
+
+
+@dataclass
+class Settings:
+    resource_root: Path
+    runtime_root: Path
+    metadata_root: Path
+    runs_root: Path
+    reports_root: Path
+    models: dict[str, ModelConfig]
+    dataset_options: dict = field(default_factory=dict)
+
+    @classmethod
+    def from_file(cls, path):
+        values = yaml.safe_load(Path(path).read_text(encoding='utf-8')) or {}
+        resource = resolve_path(values['resource_root'])
+        runtime = resolve_path(values.get('runtime_root', '~/.cache/flow_labeling'))
+        meta = resolve_path(values.get('metadata_root', PROJECT_ROOT.parent/'resource_metadata_20261116/3D_Flow_Resources'))
+        revisions = json.loads((meta/'code_revisions.json').read_text())
+        with (meta/'model_weights.tsv').open(encoding='utf-8-sig') as handle:
+            weights = list(csv.DictReader(handle, delimiter='\t'))
+        folders = {'tapip3d': ['TAPIP3D'], 'spatrackerv2': ['SpatialTrackerV2_Front', 'SpatialTrackerV2_Offline'],
+                   'track4world': ['Track4World'], '4rc': ['4RC'], 'point4d': ['Point4D'], 'mose3': ['MoSE3'], 'arrow': ['ARROW']}
+        models = {}
+        for name in MODEL_IDS:
+            override = values.get('models', {}).get(name, {})
+            selected = [row for row in weights if row['relative_path'].split('/')[1] in folders[name]]
+            if name == 'tapip3d':
+                selected += [row for row in weights if row['group'] == 'support']
+            if name=='track4world':
+                folder='weights/geometry/DA3NESTED-GIANT-LARGE-1.1'
+                identity=resource/folder/'integrity.json'
+                local_identity=json.loads(identity.read_text()) if identity.is_file() else {}
+                selected += [dict(group='extra_support',relative_path=folder+'/model.safetensors',bytes='6759558100',
+                    sha256='8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c',
+                    repo_id='depth-anything/DA3NESTED-GIANT-LARGE-1.1',revision='b2359bdf726fb44ef62acca04d629dcf158053e7'),
+                    dict(group='extra_support',relative_path=folder+'/config.json',bytes='3113',sha256='',
+                    approved_local_sha256=local_identity.get('config_local_sha256'),
+                    repo_id='depth-anything/DA3NESTED-GIANT-LARGE-1.1',revision='b2359bdf726fb44ef62acca04d629dcf158053e7')]
+            snapshot = runtime/'snapshots'/name
+            candidates = sorted(p for p in (runtime/'archives'/name/revisions[name]['commit']).glob('*') if p.is_dir() and (p/'.source.json').is_file())
+            candidates += sorted(p for p in snapshot.glob('*'+revisions[name]['commit']) if p.is_dir())
+            verified_source = runtime/'source'/name/revisions[name]['commit']
+            git_source=runtime/'git_source'/name
+            default_source = git_source if (git_source/'.git').exists() else (verified_source if (verified_source/'.source.json').is_file() else (candidates[0] if candidates else runtime/'repos'/name))
+            models[name] = ModelConfig(name, revisions[name]['repo'], revisions[name]['commit'],
+                resolve_path(override.get('source', default_source)),
+                resolve_path(override.get('python', runtime/'envs'/name/'bin/python')), selected, override.get('options', {}))
+        return cls(resource, runtime, meta, resolve_path(values.get('runs_root', resource/'runs/baselines')),
+                   resolve_path(values.get('reports_root', PROJECT_ROOT.parent/'results')), models, values.get('datasets', {}))

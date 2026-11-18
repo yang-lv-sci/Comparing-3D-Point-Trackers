@@ -1,0 +1,1424 @@
+{
+  "resources": [
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0001.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0001.tar.gz",
+      "bytes": 933718199,
+      "sha256": "b61cb563644ca06d0544d3751f7404d271e4d1939787a4631b8439ea059dd4fa",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0001.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0002.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0002.tar.gz",
+      "bytes": 927655035,
+      "sha256": "50f7097763b896c58ff3fdcfc99ee04f90dab0056f6764c4d6b14265c2733614",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0002.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0003.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0003.tar.gz",
+      "bytes": 940920683,
+      "sha256": "87e993be26abed1900fc684b6de2880bfde22b6048c94b60ca897c095e8cef42",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0003.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0004.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0004.tar.gz",
+      "bytes": 949426099,
+      "sha256": "65421c30b6cf50d1c2591e88d2a5e8d23d4b5a8a2e0ef394cdba8d82e184f43c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0004.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0005.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0005.tar.gz",
+      "bytes": 929687770,
+      "sha256": "7ea8659ecc2cdca0d639ca1fc7772035a9a4cabf421bda8dd787e9cd046f447e",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0005.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0006.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0006.tar.gz",
+      "bytes": 891456533,
+      "sha256": "ff9325ca8571279f3b519603ee585bef4304cf5c71932fa95fd6b4e4bf5ac851",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0006.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0007.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0007.tar.gz",
+      "bytes": 907328597,
+      "sha256": "2c888c05654743c413d1c7c88f2fc23936493c0137a48fe013889297c1633b39",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0007.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0008.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0008.tar.gz",
+      "bytes": 856325405,
+      "sha256": "f0b91cd791d96e73cc62076ce86ab547c93f721be19222e9ed1fe667c466ae93",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0008.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0009.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0009.tar.gz",
+      "bytes": 945276796,
+      "sha256": "9304670c379676f7c7502c25d02afd217fddaec158db28fd711287dae0944658",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0009.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0010.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0010.tar.gz",
+      "bytes": 803055654,
+      "sha256": "3a857e4dc692182ec9af766cc9f649a91d1c69115f80bd28b08d11601644c5d4",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0010.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0011.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0011.tar.gz",
+      "bytes": 909450953,
+      "sha256": "4a2aa9cde9c9171577eedc7f24942b5fcd914e547ddc4e8fb1f73ce56dda7221",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0011.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0012.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0012.tar.gz",
+      "bytes": 886294491,
+      "sha256": "7ed817daa5bcdc85e03d2d8b20d856fd883ec8434d21a1e400b513e3b3c5b674",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0012.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0013.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0013.tar.gz",
+      "bytes": 914877078,
+      "sha256": "c6607f9bc52aeaf61862ae18c6b94bb5ce0a9b89ee6d3fbd5b0991eba3ca651f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0013.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0014.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0014.tar.gz",
+      "bytes": 930181448,
+      "sha256": "2ca9d80a1eb5b4eb8f506b8027dcaa47457008ecf167d7ac5de09bad58725a2a",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0014.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0015.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0015.tar.gz",
+      "bytes": 920500194,
+      "sha256": "facd47f4b63190824c769099307eb7be065feed10e1c79b8721456700363e113",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0015.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0016.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0016.tar.gz",
+      "bytes": 909399501,
+      "sha256": "b2405878bcad1e07e5d2081841a6ca15a15bd73e8d68c857c47d614a5f07c812",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0016.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0017.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0017.tar.gz",
+      "bytes": 958142704,
+      "sha256": "b40b17b249354de982e807bd07517850dd394f4195b211d142412aa7c2fe088c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0017.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0018.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0018.tar.gz",
+      "bytes": 924794246,
+      "sha256": "22b4207a84b7912ad617041a700c4afca32d28f53786629c271a5fe021c2759d",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0018.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0019.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0019.tar.gz",
+      "bytes": 914843761,
+      "sha256": "513e0797e6a89888a331933982c330ee659bebb7f93fed3be9f5d587fd85827b",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0019.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "articulated/Articulated_force_part0020.tar.gz",
+      "relative_path": "archives/synthverse_train/articulated/Articulated_force_part0020.tar.gz",
+      "bytes": 777245270,
+      "sha256": "0a320148b1095a6c45703d4c6cf653b4984c48de10546e0de03abdbc2e4bd607",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/articulated/Articulated_force_part0020.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0001.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0001.tar.gz",
+      "bytes": 855157504,
+      "sha256": "2782ed709c62766957e180f7db1258bd24e4ff6b2b443bb1c2252316b6477fdf",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0001.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0002.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0002.tar.gz",
+      "bytes": 612831499,
+      "sha256": "9ab8b1ea3c716246371b55f96f5246df00ef3d8a0f0d1a97299f64798c0844cf",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0002.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0003.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0003.tar.gz",
+      "bytes": 699876463,
+      "sha256": "f707efc036bf10c97315ff0925ab19cf6a31e816dfea4e09882be7420a1b9357",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0003.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0004.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0004.tar.gz",
+      "bytes": 711359470,
+      "sha256": "f652dd8dd05cdeaa11e3dba5194ceb6dacc665702b5aa63c5c38775886626025",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0004.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0005.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0005.tar.gz",
+      "bytes": 729485481,
+      "sha256": "acf384a34878c56fe1f3d0cf9a3728f95d41eae9e1a493370cb7b63ef3f464a1",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0005.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0006.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0006.tar.gz",
+      "bytes": 633102107,
+      "sha256": "868147fd11106578f36922712c5ecf82a1b3df1b4ee3b7c90fe6b22770b682fd",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0006.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0007.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0007.tar.gz",
+      "bytes": 752195749,
+      "sha256": "4a347349e4f5bb4d96038d1a11c63382c3dfba7cfceaebb38751cd387ef112c8",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0007.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0008.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0008.tar.gz",
+      "bytes": 701732963,
+      "sha256": "b1d26a3d1c783ccc5c0abdf73c44a0d48aa57670a5d254bbaa0321e6b640106f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0008.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0009.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0009.tar.gz",
+      "bytes": 579670138,
+      "sha256": "2269a51f119117ff74fd8ebd112950e7dd22a95ababe1057e16ca60c686ca3e0",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0009.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0010.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0010.tar.gz",
+      "bytes": 834405654,
+      "sha256": "883812972c11f2094e00b9a7234e99e1092ca3ff3e2c3e89b33416055855901c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0010.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0011.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0011.tar.gz",
+      "bytes": 632289810,
+      "sha256": "1dcde7232ee5b3d77c8822469079a6fa921ca797f20490f3740f79c64d3f82c5",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0011.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0012.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0012.tar.gz",
+      "bytes": 724831660,
+      "sha256": "46fd1400350a4db24224691dc63e8493976913f5fd0d2a82f0c7b164137c7bc1",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0012.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0013.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0013.tar.gz",
+      "bytes": 697695819,
+      "sha256": "f6b4bfaf2132c12eacc5e79e642efdd3623f592d51eedab8502761e4c054f929",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0013.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0014.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0014.tar.gz",
+      "bytes": 737120291,
+      "sha256": "74c644a744f8df2b64280582542d92103b456823a5f125292cf064d71efe19b7",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0014.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0015.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0015.tar.gz",
+      "bytes": 610354103,
+      "sha256": "9c2f38219b5b233ed433e1151ea176a526ab579b06dd288bdc06fd9d33823664",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0015.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0016.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0016.tar.gz",
+      "bytes": 591981943,
+      "sha256": "2c9850e9bd686e0f001ff5d25e00ea35818e2f4880667b325d25aadf2bc9a6c6",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0016.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0017.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0017.tar.gz",
+      "bytes": 760693724,
+      "sha256": "219bae99c6e0252e7037c5d9c39437d1c6069fa2857ce97961033b28627bb5d3",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0017.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0018.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0018.tar.gz",
+      "bytes": 671816865,
+      "sha256": "abeb88360dcfe99f0544a24dd1c0660934344db2669252a9128c875aefb93402",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0018.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0019.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0019.tar.gz",
+      "bytes": 708762502,
+      "sha256": "7de24cc30a098f72afafbe9a16dab866df583d71367685c82bed7f377f6cb6ee",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0019.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0020.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0020.tar.gz",
+      "bytes": 640165331,
+      "sha256": "f85678b9a679e4afe8c082b0227a0328ed48dee4713ca1efc1b73ff910a62ca9",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0020.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0021.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0021.tar.gz",
+      "bytes": 691410524,
+      "sha256": "80c8cdac7cfa1c4f8875f47f8bebeb073fa3d3895b5a0ca751b5b1edeadfff50",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0021.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0022.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0022.tar.gz",
+      "bytes": 671337619,
+      "sha256": "fb7e381459a09c83d8fc11b2e190f11070d4a4a2218859d3462d2c7f1d88ae1a",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0022.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0023.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0023.tar.gz",
+      "bytes": 789667261,
+      "sha256": "adf268325135947864fff72d457efcfd280c17cc7d712fcd371627979ab90bc0",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0023.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0024.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0024.tar.gz",
+      "bytes": 786152423,
+      "sha256": "d5bb70a7ac510a859674370d8c621aa2a52166ce463f81c532aed60c3c9229ee",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0024.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0025.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0025.tar.gz",
+      "bytes": 826577100,
+      "sha256": "206a84ea9a223bf257ec576bcf7b0eb925fb8d52c7f98f2adccf75e926a81642",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0025.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0026.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0026.tar.gz",
+      "bytes": 656600113,
+      "sha256": "465d189ef73f0a1051491d41545013b9909cbddf900de003934e273f16c98954",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0026.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0027.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0027.tar.gz",
+      "bytes": 654297356,
+      "sha256": "73cea0e6d44bfd7cb91f937f4f3f58fdb181844f1fa6954b481fa8f88174f9db",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0027.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0028.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0028.tar.gz",
+      "bytes": 762173517,
+      "sha256": "2e5d9a0b7c65e7f45a64181c1683042df4b36c15b9b4f683a70031ce45ba5ce7",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0028.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0029.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0029.tar.gz",
+      "bytes": 773406483,
+      "sha256": "bc6bd0f6116175f94a2902b5af40a3db165943b1841292c8fe3d081b2252e681",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0029.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0030.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0030.tar.gz",
+      "bytes": 619958844,
+      "sha256": "e596060b093fa8530535258a06e3735baca765c8b872e23ce095106f50b5c3e1",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0030.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0031.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0031.tar.gz",
+      "bytes": 609241689,
+      "sha256": "b0baadc623c4bb5679ed323e4fabd2e267e0710d3dc3be770159321f036cd4d0",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0031.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0032.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0032.tar.gz",
+      "bytes": 666765770,
+      "sha256": "6771580fc2e88d7d0375e75408579c7c7111d709a0d1a831270d7105b1efffa5",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0032.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0033.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0033.tar.gz",
+      "bytes": 720141426,
+      "sha256": "f11d9aec0e9b1c2a33eee6ba6b58da05fb20f7b7a8aefbf508df44b6b9102169",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0033.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0034.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0034.tar.gz",
+      "bytes": 651194622,
+      "sha256": "28a307c770d30bf002ff7a95e016b41507a9e05058ef621f57d69e3dab464f8b",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0034.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0035.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0035.tar.gz",
+      "bytes": 748331863,
+      "sha256": "82c105fc01f5af06bed9f76f96ea4b6d981377b3526e93feabbb4f296228d525",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0035.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0036.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0036.tar.gz",
+      "bytes": 690756506,
+      "sha256": "879690f8c4973c948b84d49e0b9964ab8df426e2d6bc852a38f422d3da181097",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0036.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0037.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0037.tar.gz",
+      "bytes": 557555816,
+      "sha256": "7c9de0e488e4c8805f21d9752e58719046a4b25327d12e5555266663980d4afc",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0037.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0038.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0038.tar.gz",
+      "bytes": 670766387,
+      "sha256": "7a45a288d19a9d4e962b552e7b6b3f1c9b138c7d937ba16bb0e7ce16654ed96e",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0038.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0039.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0039.tar.gz",
+      "bytes": 810867294,
+      "sha256": "e0c7657932ffdbebf25569e860b91b9e4dce8a84e253e7fa87ae081d7169ef47",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0039.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0040.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0040.tar.gz",
+      "bytes": 572471808,
+      "sha256": "7b746ab7ef494a1d5c84bc015ae55e79521b5dcf73586868edbc0c6b2d54458c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0040.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0041.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0041.tar.gz",
+      "bytes": 616348661,
+      "sha256": "7bc85080fe02c44d98437eb505ebe4ecc59bac7d67f30ab501654be7f95063cd",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0041.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0042.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0042.tar.gz",
+      "bytes": 571729253,
+      "sha256": "040c1002a3b8f93c770c9768a7b7f7dbe933a6ca66464dc87da5d47ad2595ed3",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0042.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0043.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0043.tar.gz",
+      "bytes": 612002259,
+      "sha256": "eae1fcb1ac1453b39c80a1492e9e12b0f299e5531776448a5ffdcbbbb4a9663a",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0043.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0044.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0044.tar.gz",
+      "bytes": 749320304,
+      "sha256": "4283d174b69952f0a3c8ddaf820ccec5b098f3c1c8477adbe0b15e3fe15bfdeb",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0044.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0045.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0045.tar.gz",
+      "bytes": 583871659,
+      "sha256": "a7ca0a907f04d780a9a4517273c80906a9c3c5803a486eec34d3aa817b2d2d8b",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0045.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0046.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0046.tar.gz",
+      "bytes": 631574760,
+      "sha256": "53d2455a8eab625fb4aaaed44baa1a129f16ec56e75677ff01732c5b5693fa74",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0046.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0047.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0047.tar.gz",
+      "bytes": 759871614,
+      "sha256": "36c5f7b358dae1a1647b7a57e50d45d5d1e0149c4da2a3bf13b076fbb288cd60",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0047.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0048.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0048.tar.gz",
+      "bytes": 711766388,
+      "sha256": "7c1461215da631d13e9dda258f125b0b8501b60adba47721084aefcecd55fb77",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0048.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0049.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0049.tar.gz",
+      "bytes": 660998560,
+      "sha256": "c9ab479659ceb3304020d8c0020ce82fc43d6d115dc73102a1df7eba7452ff7d",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0049.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0050.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0050.tar.gz",
+      "bytes": 595958181,
+      "sha256": "5abe48dd1a547b9ae9725eb8afbe36654c864fd7046169527857709dca42eb6c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0050.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0051.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0051.tar.gz",
+      "bytes": 897035695,
+      "sha256": "e952a26ef05d4d7fa0a66bdbf1b34f9b4c2ee73ae7cb3ff5197be57c4892ada7",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0051.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0052.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0052.tar.gz",
+      "bytes": 906834802,
+      "sha256": "c9a9011f506f7662970282123dada70cf5ad7dd85a98ad13312f6980b2fab460",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0052.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0053.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0053.tar.gz",
+      "bytes": 803395233,
+      "sha256": "c65a061f69b7d7f71294b17c8a932f629f5f95f8cf8fcf21ebadba510a266748",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0053.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0054.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0054.tar.gz",
+      "bytes": 915873055,
+      "sha256": "3a6ac8ff036ab5422f5e2a9112dad5f3a12a851e7e506a4bbea1eaf883c71e50",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0054.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0055.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0055.tar.gz",
+      "bytes": 854194663,
+      "sha256": "d4cf9dff3fee3398d7fb0c8fa51b2a8a1a1b5e35a1fb42fc6749be375708e70f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0055.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0056.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0056.tar.gz",
+      "bytes": 859733628,
+      "sha256": "1ce21318f707db5a9432078af334d723bf2652afcf7c984c05ebb0d03a2297fa",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0056.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0057.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0057.tar.gz",
+      "bytes": 711045813,
+      "sha256": "cefd351292fff06c9f1b60c9da44f5bfb0cb71f847e13ec5b43770c461f0fe6d",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0057.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0058.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0058.tar.gz",
+      "bytes": 919486042,
+      "sha256": "a4b461b15ebc5496bce139b5223f414a91ecd3675de911c26aeb3992eac24216",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0058.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0059.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0059.tar.gz",
+      "bytes": 734678161,
+      "sha256": "13048b5f09476392b297eb920b53bddab7690556dd5a6bb0de8932b3bba5b457",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0059.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0060.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0060.tar.gz",
+      "bytes": 700695741,
+      "sha256": "a66bed818b47f58a50c102dede2f8324725a33c34eff1feb1e1b3a97f334cb7f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0060.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0061.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0061.tar.gz",
+      "bytes": 1076832817,
+      "sha256": "7df829648b97568f167077b3c652512483988480d8d6bb419159c8509d1ae90a",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0061.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0062.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0062.tar.gz",
+      "bytes": 952383915,
+      "sha256": "62ba592fa7315d3540c768372012f8a866b07112d927e70da129b1c17d70de35",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0062.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0063.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0063.tar.gz",
+      "bytes": 865716691,
+      "sha256": "661ec9db825b072a7806b7cef5477ce67d67ebb2339df89caf2552d5623ba874",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0063.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0064.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0064.tar.gz",
+      "bytes": 847171413,
+      "sha256": "01508f696780e8d64a19f34c8c480e446961e831c5fc3521734d7bd57243a1e0",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0064.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0065.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0065.tar.gz",
+      "bytes": 833138721,
+      "sha256": "ca056494d486a4e0947a545dcd73d36da3139e16219bca1705bbbe80fd7cec86",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0065.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0066.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0066.tar.gz",
+      "bytes": 695008304,
+      "sha256": "c3886257bed289fda05f8c4d7a81ced4dd84360ee3291a5c0b2fc8901c2ebcc9",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0066.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0067.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0067.tar.gz",
+      "bytes": 796474461,
+      "sha256": "1ce0cd0fccbd70b755cecb09525e8b875049aa55397c91baf94b2837d91c98f3",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0067.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0068.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0068.tar.gz",
+      "bytes": 615776546,
+      "sha256": "5eca95f97d18ae7200e3b83e09233dca8a3adf77fd64aeb3d7967fc8017a1966",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0068.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0069.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0069.tar.gz",
+      "bytes": 865617159,
+      "sha256": "4b431fe68ea0695181c74d69590dad4fa02f9bcabd8ee8c2c45bbe46066b837c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0069.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0070.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0070.tar.gz",
+      "bytes": 886979592,
+      "sha256": "18441c64a31cf49f83281e1bb170306f631d80ae39889c22393d77f302f74ac6",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0070.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0071.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0071.tar.gz",
+      "bytes": 852309364,
+      "sha256": "8d1f06a191b5aa5321a5e7793374986f6cf6ca0b61394576f7eccef094d397bd",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0071.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0072.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0072.tar.gz",
+      "bytes": 756483380,
+      "sha256": "ad3745d2359f5df9b8d2a327a518bc9d8301d5be839feb8e86d5c48d32f76bd3",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0072.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0073.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0073.tar.gz",
+      "bytes": 966291492,
+      "sha256": "7baccd4f65626ed010bc117627db067827784c118ceb3a6a1e2df00e3a524e74",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0073.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0074.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0074.tar.gz",
+      "bytes": 730768701,
+      "sha256": "b2caebbaf19cf9f5ee4b2fffe87468fb3e45aed319cef4b29c707281be06fa74",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0074.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0075.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0075.tar.gz",
+      "bytes": 819526681,
+      "sha256": "a3d1c30d413e97a12d29ee29883c2bc3d409a16d49adfd3754574cf36f525d3d",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0075.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0076.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0076.tar.gz",
+      "bytes": 690223219,
+      "sha256": "201bf3ae32c8f7646b4a89ebd449113d01c7a0a427ee6b31e7f6a256bc0306c2",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0076.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0077.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0077.tar.gz",
+      "bytes": 865559131,
+      "sha256": "cbd51e3eadfe4ab59ce65449aab81df4156a1db266a2d6f5cc066928e0f15ba0",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0077.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0078.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0078.tar.gz",
+      "bytes": 786990332,
+      "sha256": "d59cef6b2085b1d1164141bb6a38b52e408de9b33e5df4a6c38d6b9c6ec17db8",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0078.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0079.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0079.tar.gz",
+      "bytes": 880440183,
+      "sha256": "97edd118773aadc1fa8229a0884a3a7c54cb525c11eac3e785ba72154e8df629",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0079.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0080.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0080.tar.gz",
+      "bytes": 946525592,
+      "sha256": "ac81f7a60d4e4663204a89006286ea0b00b6cf5319ffa00dc3c5dd91dd6de345",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0080.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0081.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0081.tar.gz",
+      "bytes": 941425843,
+      "sha256": "c3e86acc02798bd77146b10bf3124946d95af7603c7b48a2f43475f4daf8db2f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0081.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0082.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0082.tar.gz",
+      "bytes": 710804113,
+      "sha256": "b438b199cefe861ff7a636af155b654db494eab0462a113b2530cb20bb847b88",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0082.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0083.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0083.tar.gz",
+      "bytes": 827182673,
+      "sha256": "a16259d2e55c13d02cc45a0fa1c9cc0ae6ed1d348c227b6403ad327a9b3a52f4",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0083.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0084.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0084.tar.gz",
+      "bytes": 874987411,
+      "sha256": "c350020f930689b01bbd34d810d87f24edd08bfd054dc32fe5ad02b4603c709f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0084.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0085.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0085.tar.gz",
+      "bytes": 909480444,
+      "sha256": "1dbd543af7d16f3329dd7f9679bacf15e1fee373e98a6fe16393dab53f9fa50c",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0085.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0086.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0086.tar.gz",
+      "bytes": 743405501,
+      "sha256": "caaaa6f41495233a0fbbe9126e8c308fb24235f7d404cc5f9998db6c554e58af",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0086.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0087.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0087.tar.gz",
+      "bytes": 894600488,
+      "sha256": "b8db06b7b8f0e140b96f387923762843fb45a6a410ec56e38fca6348cfb7ab16",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0087.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0088.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0088.tar.gz",
+      "bytes": 791041675,
+      "sha256": "0044c6c58aa62a93c0b9610b39e852b23e1e6b4a0490ffc0e89814c397b99d73",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0088.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0089.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0089.tar.gz",
+      "bytes": 796474439,
+      "sha256": "c06ea59e9dc57114d4a7d3ab587c4c6b0ad90cf31b4088442cbe5e1b7376ff24",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0089.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0090.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0090.tar.gz",
+      "bytes": 722176787,
+      "sha256": "2243ecdf2b3909ae244d8317bcce926222c44fe9c60a130a5f51ba250d852262",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0090.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0091.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0091.tar.gz",
+      "bytes": 757642642,
+      "sha256": "10311597a050b1f7ca02e8fc5aad875069aede99054e47c6cec4e28e78dd8057",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0091.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0092.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0092.tar.gz",
+      "bytes": 880925711,
+      "sha256": "e69dbc9fd6c86a26a59802c43e7afcbf5174025b8c24301bc7e1f628737536c1",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0092.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0093.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0093.tar.gz",
+      "bytes": 726362285,
+      "sha256": "c974a57e94c1d4a7a1497c52d6bd064da57ea528937faf0e324c175ed0b28762",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0093.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0094.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0094.tar.gz",
+      "bytes": 821551571,
+      "sha256": "70bf4c072a4dec5e4af97e89471f468050a35b4e594849f335abf5f6a7918fef",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0094.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0095.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0095.tar.gz",
+      "bytes": 721344591,
+      "sha256": "d5311b1e9c14b51d04e5f4c2c1ac4d1518522dbe5390eb7afc13777d4f005319",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0095.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0096.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0096.tar.gz",
+      "bytes": 730153830,
+      "sha256": "7ce20162a25aeb37d48b60b8dd0d43e1554338777ade09d6d590c041f28f564d",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0096.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0097.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0097.tar.gz",
+      "bytes": 789659167,
+      "sha256": "89b35445df7edec08e6e9cf99ff0b84f69809dd08312d368b95f41cd70986309",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0097.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0098.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0098.tar.gz",
+      "bytes": 747592977,
+      "sha256": "d6891135c6825e53281029cdb9cabb2cc6e8b45abab0b7ef9a01c85a8bdfa068",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0098.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0099.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0099.tar.gz",
+      "bytes": 1054851252,
+      "sha256": "47700d061ecfe9272d86320a8153c7781bcfb683f557b0ba0eabf04418d19812",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0099.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "embodied/embodied_part0100.tar.gz",
+      "relative_path": "archives/synthverse_train/embodied/embodied_part0100.tar.gz",
+      "bytes": 805787694,
+      "sha256": "002cbce1b185533265b0b5eba30eac272ed229e429812bc9b2f413bc790b3055",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/embodied/embodied_part0100.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0001.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0001.tar.gz",
+      "bytes": 1013217935,
+      "sha256": "936480b72218114bb5e3784977edd571ffb14e6c736dbaa15cd8171a132bf09e",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0001.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0002.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0002.tar.gz",
+      "bytes": 965500014,
+      "sha256": "9d87f467cd9c7d4bd8f2a14ed63f02ffd748665985d8c04fc9df2eda34b4732f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0002.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0003.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0003.tar.gz",
+      "bytes": 976381330,
+      "sha256": "bd3e61a9fce76faf3f2f31a4f2c47c83188732b58c5f75df0de95d3f3752f705",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0003.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0004.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0004.tar.gz",
+      "bytes": 990066207,
+      "sha256": "d10d79cca535878c0e6fdcd39151e3c1feb3734e2e7ad5ec66f314da99de5c07",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0004.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0005.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0005.tar.gz",
+      "bytes": 965402306,
+      "sha256": "61a678f2125b8aadeca9cca4e94cb9ad523754fb1931bd7b5896154927079dab",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0005.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0006.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0006.tar.gz",
+      "bytes": 964545442,
+      "sha256": "e973651ad8cdca901086d1a647edf7204b7c15c5c8996b946e062679fe3e1271",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0006.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0007.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0007.tar.gz",
+      "bytes": 979063409,
+      "sha256": "3a938c94ad61e94156131288c84bc7b468badad84ed7d3b52d5d1f01204011d9",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0007.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0008.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0008.tar.gz",
+      "bytes": 1003950751,
+      "sha256": "125738d1475bc59364e50de5e82e33e2a9aff82f720c34c9edcb765d39608c08",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0008.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0009.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0009.tar.gz",
+      "bytes": 1004034163,
+      "sha256": "b3a7f9c658a49bf86616500f4aafd6d406065e6ceb91aaae465ab750cf6bcb06",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0009.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0010.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0010.tar.gz",
+      "bytes": 1006405503,
+      "sha256": "35d68d5e568bf542ceec40198bc895f795b79eee007e5d9826812db236c11823",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0010.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "garments/enhance_cloth_part0011.tar.gz",
+      "relative_path": "archives/synthverse_train/garments/enhance_cloth_part0011.tar.gz",
+      "bytes": 864034073,
+      "sha256": "80d7940e861afafa108585759d067753c7009ae2821b2acc00ac5725198ba9b0",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/garments/enhance_cloth_part0011.tar.gz?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0001.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0001.tar",
+      "bytes": 11089233920,
+      "sha256": "4b6d6c1e4c8ef8b6ceaf5c5dcc5fb548f94559bdad1126e95c2a12db72a7ad20",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0001.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0002.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0002.tar",
+      "bytes": 25931806720,
+      "sha256": "cb7a63b81ae62ab60a921a67f6366e4648da9411b2eda331a265685038a79d63",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0002.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0003.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0003.tar",
+      "bytes": 16271585280,
+      "sha256": "b4c278ef047809339484ab5e2c6d35f36ec2cf2e6e5276cf266c21f82d59061e",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0003.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0004.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0004.tar",
+      "bytes": 7171891200,
+      "sha256": "3d5cbfdc5e4ad8d78e736a8c7906a7dde9190842b9547f924afe08194fef65f3",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0004.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0005.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0005.tar",
+      "bytes": 15649280000,
+      "sha256": "48c68e5394bcfdb383d0516b78f8eaf689f959ecd3e4ec2234d26cc617034e26",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0005.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0006.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0006.tar",
+      "bytes": 13111029760,
+      "sha256": "abb2f6a9a34f70041741b35cbe91ac4b203728799ad03c764930de83cbf0517f",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0006.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0007.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0007.tar",
+      "bytes": 20681605120,
+      "sha256": "e1cce8384081684b1622fe0624de76b8a389a1b013e65a8885c08b4f77ebde5d",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0007.tar?download=true"
+    },
+    {
+      "group": "train",
+      "repo_id": "InternRobotics/SynthVerse",
+      "revision": "97273f51ae8ece58774706e1b327286122524946",
+      "filename": "hand/hand_part0008.tar",
+      "relative_path": "archives/synthverse_train/hand/hand_part0008.tar",
+      "bytes": 16778414080,
+      "sha256": "fef7d6929c899acafe79815f57a1c4e36f149f1f0dcc594e810a202b3a33ea15",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse/resolve/97273f51ae8ece58774706e1b327286122524946/hand/hand_part0008.tar?download=true"
+    },
+    {
+      "group": "test_sv",
+      "repo_id": "InternRobotics/SynthVerse-Benchmark",
+      "revision": "09c5d390f267d7066282327dc626c5d47213f55f",
+      "filename": "interaction/hand_split.tar.gz",
+      "relative_path": "archives/synthverse_benchmark/interaction/hand_split.tar.gz",
+      "bytes": 6103946790,
+      "sha256": "c990fce113f85ba842be0ccb7709e4cf7f034a7a67c28d00b6eec3d64e2e1f8b",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/resolve/09c5d390f267d7066282327dc626c5d47213f55f/interaction/hand_split.tar.gz?download=true"
+    },
+    {
+      "group": "test_sv",
+      "repo_id": "InternRobotics/SynthVerse-Benchmark",
+      "revision": "09c5d390f267d7066282327dc626c5d47213f55f",
+      "filename": "objects/object_resort.tar.gz",
+      "relative_path": "archives/synthverse_benchmark/objects/object_resort.tar.gz",
+      "bytes": 3894703999,
+      "sha256": "141e8aeebb88437d82fb225803d4f1d5e23c649641d98007de1e190bd0249d99",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/resolve/09c5d390f267d7066282327dc626c5d47213f55f/objects/object_resort.tar.gz?download=true"
+    },
+    {
+      "group": "test_sv",
+      "repo_id": "InternRobotics/SynthVerse-Benchmark",
+      "revision": "09c5d390f267d7066282327dc626c5d47213f55f",
+      "filename": "embodied/embodied_sort.tar.gz",
+      "relative_path": "archives/synthverse_benchmark/embodied/embodied_sort.tar.gz",
+      "bytes": 5199164090,
+      "sha256": "ff16587a1b2a431b81ed467432f550cc1283102e5f841c2063924ebe67ba9b57",
+      "url": "https://huggingface.co/datasets/InternRobotics/SynthVerse-Benchmark/resolve/09c5d390f267d7066282327dc626c5d47213f55f/embodied/embodied_sort.tar.gz?download=true"
+    }
+  ]
+}

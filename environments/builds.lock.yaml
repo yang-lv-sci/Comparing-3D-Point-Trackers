@@ -1,0 +1,21 @@
+# No sudo, /usr/local, driver, WSL settings, interpreter/profile startup hook changes.
+platform: WSL2 Ubuntu22.04 / NVIDIA RTX4090
+cuda_toolkit:
+  home: ~/.cache/flow_labeling/toolchains/cuda-12.4
+  nvcc: 12.4.131
+  official_package_sha256: 8342cc8ca1d82923bf46ee42f6f61e53b7b0f16cc5189573259ab9a655b78997
+  cccl: 12.4.127.post1
+  headers_and_runtime: linked from selected model virtualenv, not system-installed
+pointops2:
+  source_commit: 4cb7e69a1687f67d56ec3e506768f51f2c581b46
+  relative_source: third_party/pointops2
+  torch: 2.4.1+cu124
+  arch: sm89
+  validation: compiled and native imported successfully
+megasam:
+  source_commit: 4cb7e69a1687f67d56ec3e506768f51f2c581b46
+  relative_source: third_party/megasam/base
+  method: audited setup.py build_ext --inplace; two setup calls avoid PEP517 metadata conflict
+  flags: runtime CUDAExtension wrapper selects only sm89, no source/math edits
+  outputs: [droid_backends, lietorch_backends]
+  validation: compiled and native imported successfully

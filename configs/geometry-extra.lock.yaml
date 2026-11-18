@@ -1,0 +1,12 @@
+DA3NESTED-GIANT-LARGE-1.1:
+  repo: depth-anything/DA3NESTED-GIANT-LARGE-1.1
+  revision: b2359bdf726fb44ef62acca04d629dcf158053e7
+  relative_directory: weights/geometry/DA3NESTED-GIANT-LARGE-1.1
+  files:
+    model.safetensors:
+      bytes: 6759558100
+      sha256: 8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c
+    config.json:
+      bytes: 3113
+      publisher_sha256: null
+      local_sha256_record: integrity.json

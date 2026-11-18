@@ -1,0 +1,9 @@
+# Fixed-commit DA3 import compatibility
+
+Pinned Track4World commit `1c2a0f814d8352d2750527b70a6c546e056c2c67` has an unconditional import at `track4world/nets/model.py:27` of `track4world.nets.external.pi3.models.pi3.Pi3`, but that commit's `nets/external` Git tree contains only `depth_anything_3` and `pi3x`. The name `Pi3` is never referenced in the model file. The active `pi3` option actually uses the distinct `Pi3X` class; this project selects DA3 only.
+
+The adapter's `prepare_da3_source` parses the pinned source, rejects it if `Pi3` is referenced, and replaces only that unused import line with a blank line **in memory**. Line numbers and all executable DA3 math are preserved. It also disables only the redundant TorchVision ConvNeXt pretrained initialization during constructor execution: the complete published Track4World checkpoint supplies that context encoder. After DA3+main staged loading, the adapter verifies the union covers every model parameter and no meta tensor remains; it never infers with random/missing weights. The original checkout stays unchanged and its Git/blob identity remains verifiable. No dummy Pi3 backend or fabricated prediction is provided.
+
+The pinned upstream also passes `use_ray=False` to an older published utils3d API that has z-depth semantics by default and no such keyword. The adapter removes only literal-false no-op keywords in memory; true/variable ray semantics are rejected. This preserves the original unprojection math and line numbers, without changing the shared utility package used by other models.
+
+The SHA256 of the exact executed source is saved in prediction metadata, and the adapter source hash is part of inference identity. Tests verify the missing unused import is safely omitted, while a genuinely referenced Pi3 is never silently disabled.

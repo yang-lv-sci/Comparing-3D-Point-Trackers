@@ -1,0 +1,42 @@
+# Upstream inference starting points. Bootstrap installs only the selected model.
+core:
+  python: '3.11'
+  requirements: [numpy, pillow, pyyaml, einops, nvidia-ml-py]
+arrow:
+  python: '3.11'
+  torch: '2.14.1'
+  cuda_index: 'https://download.pytorch.org/whl/cu130'
+  requirements: ['timm==1.0.29', 'numpy>=2.2,<3', 'einops>=0.8,<0.9', 'safetensors>=0.6,<1', 'huggingface-hub>=1,<2', 'pillow>=11,<13', 'av>=17.1,<18', 'cfgx>=0.6,<0.7', 'specbuild>=0.1,<0.2', 'onnxruntime>=1.20,<2', pyyaml]
+4rc:
+  python: '3.11'
+  torch: '2.14.1'
+  cuda_index: 'https://download.pytorch.org/whl/cu130'
+  note: 'README permits selecting Torch by CUDA version; inference-only dependencies, not the full training/viewer stack.'
+  requirements: [numpy, pillow, pyyaml, einops, safetensors, 'huggingface-hub==0.36.0', addict, roma, scipy, opencv-python-headless, timm, matplotlib, 'accelerate==1.15.0']
+point4d:
+  python: '3.10'
+  torch: '2.6.0'
+  cuda_index: 'https://download.pytorch.org/whl/cu124'
+  requirements: ['numpy==2.2.6', 'opencv-python==4.10.0.84', 'einops==0.8.1', 'omegaconf==2.3.0', 'addict==2.4.0', 'pillow==11.3.0', 'pyyaml==6.0.3', 'huggingface-hub==0.36.0', safetensors, 'accelerate==1.15.0']
+mose3:
+  python: '3.10'
+  torch: '2.6.0'
+  cuda_index: 'https://download.pytorch.org/whl/cu126'
+  requirements: [numpy, pillow, pyyaml, einops, opencv-python-headless, imageio, imageio-ffmpeg, safetensors, 'huggingface-hub==0.36.0', 'accelerate==1.15.0']
+tapip3d:
+  python: '3.10'
+  torch: '2.4.1'
+  cuda_index: 'https://download.pytorch.org/whl/cu124'
+  requirements: ['numpy==1.26.4', pillow, pyyaml, einops, av, 'opencv-python==4.10.0.84', omegaconf, hydra-core, 'huggingface-hub==0.36.0', safetensors, typed-argument-parser, scipy, tqdm, rich, h5py, line-profiler, matplotlib, 'xformers==0.0.28', 'accelerate==1.15.0', tensorboard, tensorboardX, torchmetrics, python-box, timm]
+  build_required: ['pointops2', 'MegaSaM CUDA extensions', 'torch-scatter compatible wheel', 'local geometric model loader paths']
+spatrackerv2:
+  python: '3.11'
+  torch: '2.4.1'
+  cuda_index: 'https://download.pytorch.org/whl/cu124'
+  requirements: ['numpy==1.26.4', pillow, pyyaml, einops, safetensors, 'huggingface-hub==0.36.0', 'xformers==0.0.28', 'pycolmap==3.11.1', 'pyceres==2.4', 'opencv-python==4.10.0.84', decord, timm, scipy, easydict, imageio, einx, matplotlib, jaxtyping, hydra-core, omegaconf, kornia, 'accelerate==1.15.0', imageio-ffmpeg, scikit-learn, mediapy, 'moviepy==1.0.3', rich, flow_vis]
+track4world:
+  python: '3.11'
+  torch: '2.5.1'
+  cuda_index: 'https://download.pytorch.org/whl/cu121'
+  requirements: ['numpy==1.26.4', pillow, pyyaml, einops, safetensors, 'huggingface-hub==0.36.0', timm, 'opencv-python==4.10.0.84', scipy, easydict, 'accelerate==1.15.0', omegaconf, matplotlib, imageio, plyfile, trimesh, 'transformers==4.57.3', evo, tensorboardX, einx, jaxtyping, 'moviepy==1.0.3', rich, hydra-core, addict, 'pycolmap==3.13.0']
+  build_required: ['Depth Anything 3 source/dependencies', 'utils3d', 'local DA3 nested pretrained folder']

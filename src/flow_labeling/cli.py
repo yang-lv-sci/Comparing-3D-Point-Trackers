@@ -1,0 +1,152 @@
+"""Command-line entry points; inspection never starts installs or downloads."""
+import argparse
+import json
+from pathlib import Path
+import sys
+from .config import Settings, MODEL_IDS, DOMAINS
+from .storage import atomic_json, validate_run_id
+from .inference.adapters.base import Blocked
+
+
+def selection(value, allowed):
+    result=list(allowed) if value=='all' else value.split(',')
+    if not result or any(item not in allowed for item in result):
+        raise ValueError('choose all or comma-separated '+','.join(allowed))
+    return result
+
+
+def audit_run_sources(settings,run):
+    from .datasets.evaluation_sources import audit_evaluation_sources
+    domains=set((run.get('suite') or run).get('domains',()))
+    for row in run['records']:
+        if row.get('kind')!='formal':continue
+        suite=run.get('suite')
+        if suite and (row['domain'] not in suite['domains'] or row['model'] not in suite['models']):
+            raise ValueError('archived record falls outside the resolved suite')
+        domains.add(row['domain'])
+    if domains:
+        audit=audit_evaluation_sources(settings,sorted(domains))
+        for domain,identity in run.get('source_audit',{}).items():
+            if domain not in audit or audit[domain]['frozen_manifest_sha256']!=identity['frozen_manifest_sha256']:
+                raise ValueError('frozen dataset identity changed since original run: '+domain)
+        return audit
+    return {}
+
+
+def parser():
+    root=argparse.ArgumentParser(prog='flow-labeling')
+    root.add_argument('--config',default='configs/paths.wsl.yaml')
+    commands=root.add_subparsers(dest='command',required=True)
+    doctor=commands.add_parser('doctor'); doctor.add_argument('--models',default='all')
+    data=commands.add_parser('datasets'); subs=data.add_subparsers(dest='action',required=True)
+    check=subs.add_parser('check'); check.add_argument('--all',action='store_true'); check.add_argument('--dataset',choices=DOMAINS)
+    freeze=subs.add_parser('freeze');freeze.add_argument('--dataset',choices=DOMAINS,required=True);freeze.add_argument('--refresh',action='store_true')
+    efficiency=subs.add_parser('efficiency');efficiency.add_argument('--run-id',required=True);efficiency.add_argument('--datasets',default='po')
+    prepare=subs.add_parser('prepare');prepare.add_argument('--scope',choices=('all','train','test'),default='all');prepare.add_argument('--execute',action='store_true')
+    run=commands.add_parser('run'); run.add_argument('--suite',default='public_baselines'); run.add_argument('--models'); run.add_argument('--datasets'); run.add_argument('--run-id'); run.add_argument('--resume',action='store_true'); run.add_argument('--limit',type=int);run.add_argument('--dry-run',action='store_true')
+    infer=commands.add_parser('infer'); infer.add_argument('--model',choices=MODEL_IDS,required=True); infer.add_argument('--dataset',choices=DOMAINS,required=True); infer.add_argument('--sequence',required=True); infer.add_argument('--smoke',action='store_true'); infer.add_argument('--run-id',default='single-sequence')
+    score=commands.add_parser('score'); score.add_argument('--run',required=True);score.add_argument('--suite')
+    report=commands.add_parser('report'); report.add_argument('--run',required=True); report.add_argument('--formats',default='csv,md,tex')
+    bench=commands.add_parser('benchmark'); bench.add_argument('--suite',default='table_e'); bench.add_argument('--device-profile',choices=('rtx4090','b300'),required=True); bench.add_argument('--manifest',required=True); bench.add_argument('--model',choices=MODEL_IDS,required=True)
+    return root
+
+
+def main(argv=None):
+    args=parser().parse_args(argv)
+    try:
+        settings=Settings.from_file(args.config)
+        if args.command=='doctor':
+            from .inference.doctor import doctor
+            result=doctor(settings,selection(args.models,MODEL_IDS)); code=0 if all(r['status']=='ready' for r in result['models'].values()) else 2
+        elif args.command=='datasets':
+            if args.action=='prepare':
+                from .datasets.prepare import prepare_data
+                result=prepare_data(settings,args.scope,args.execute);code=0
+            elif args.action=='freeze':
+                from .datasets.provenance import freeze_dataset
+                result=freeze_dataset(settings,args.dataset,refresh=args.refresh);code=0
+            elif args.action=='efficiency':
+                from .datasets.provenance import prepare_efficiency
+                from .datasets.evaluation_sources import audit_evaluation_sources
+                domains=selection(args.datasets,DOMAINS)
+                audit_evaluation_sources(settings,domains)
+                result=prepare_efficiency(settings,args.run_id,domains);code=0
+            else:
+                from .datasets import dataset_status
+                result={'datasets':[dataset_status(settings,domain) for domain in (DOMAINS if args.all else [args.dataset or 'adt'])]}
+                code=0 if all(r['status']=='ready' for r in result['datasets']) else 2
+        elif args.command=='run':
+            from .suite import load_suite
+            from .datasets.evaluation_sources import audit_evaluation_sources
+            resolved=load_suite(args.suite).resolve(models=args.models,domains=args.datasets,limit=args.limit)
+            audit=audit_evaluation_sources(settings,resolved['domains'])
+            if args.dry_run:
+                result={'status':'ready','will_run_inference':False,'suite':resolved,'source_audit':audit,
+                    'expected_video_tasks':len(resolved['models'])*sum(min(row['expected_sequences'],args.limit) if args.limit else row['expected_sequences'] for row in audit.values())}
+                code=0
+            else:
+                from .evaluation.runner import run_suite
+                result=run_suite(settings,run_id=args.run_id,resume=args.resume,suite_snapshot=resolved,source_audit=audit)
+                code=0 if all(r['status']=='success' for r in result['records']) else 2
+        elif args.command=='infer':
+            run=validate_run_id(args.run_id);root=settings.runs_root/run
+            if (root/'suite.json').exists() or (root/'run.json').exists():
+                raise ValueError('standalone infer cannot write into a reserved batch run ID')
+            if args.smoke:
+                from .datasets import domain_files
+                files=[p for p in domain_files(settings,args.dataset) if p.stem==args.sequence]
+                if len(files)!=1:raise ValueError('sequence not found uniquely in prepared data')
+                path=files[0]
+            else:
+                from .datasets.evaluation_sources import audit_evaluation_sources,audited_sequences
+                audit=audit_evaluation_sources(settings,[args.dataset])
+                entries=audited_sequences(settings,args.dataset,audit[args.dataset]['frozen_manifest_sha256'])['sequences']
+                if args.sequence not in entries:raise ValueError('sequence not in audited public set')
+                path=settings.resource_root/entries[args.sequence]['path']
+            from .evaluation.runner import run_one
+            result=run_one(settings,args.model,args.dataset,path,root/args.model/args.dataset/args.sequence,smoke=args.smoke)
+            code=0 if result['status']=='success' else 2
+        elif args.command=='score':
+            from .contracts import Prediction
+            from .datasets import load_sample
+            from .evaluation.protocols import score_prediction
+            from .storage import digest_file
+            run=validate_run_id(args.run); path=settings.runs_root/run/'run.json'; result=json.loads(path.read_text())
+            resolved=result.get('suite')
+            if args.suite:
+                from .suite import load_suite
+                replacement=load_suite(args.suite).resolve(limit=resolved.get('limit') if resolved else None)
+                for key in ('models','domains'):
+                    if replacement[key]!=(resolved or result).get(key):raise ValueError('score replacement suite cannot change original '+key)
+                result.setdefault('score_history',[]).append({'suite':resolved})
+                resolved=replacement;result['suite']=resolved
+            result['source_audit']=audit_run_sources(settings,result)
+            for row in result['records']:
+                if row.get('kind')!='formal' or not row.get('prediction'):continue
+                try:
+                    sample,gt=load_sample(row['domain'],row['source'],frame_indices=settings.dataset_options.get(row['domain'],{}).get('frame_indices'))
+                    from .datasets.provenance import verify_sample
+                    from .evaluation.rescore import archived_prediction
+                    proof=verify_sample(settings,row['domain'],row['source'],sample,gt)
+                    sample.metadata.update(kind='formal',provenance=proof)
+                    prediction=archived_prediction(sample,row)
+                    row['metrics']=score_prediction(row['domain'],sample,prediction,gt,settings.runtime_root,metrics=resolved['metrics'] if resolved else None)
+                    from .evaluation.identity import scoring_signature
+                    row['scoring_signature']=scoring_signature(digest_file(row['prediction']),proof['gt_sha256'],row['metrics']['recipe_sha256'])
+                    row['provenance']=proof
+                    row['status']='success';row.pop('reason',None)
+                except Exception as error:
+                    row.update(status=getattr(error,'status','failed'),reason=str(error));row.pop('metrics',None);row.pop('scoring_signature',None)
+                atomic_json(Path(row['prediction']).parent/'status.json',row)
+            atomic_json(path,result); code=0 if all(r['status']=='success' for r in result['records']) else 2
+        elif args.command=='report':
+            from .evaluation.reporting import write_reports
+            run=validate_run_id(args.run); result=json.loads((settings.runs_root/run/'run.json').read_text())
+            audit_run_sources(settings,result)
+            result=write_reports(settings.reports_root/run,result['records'],result.get('timings',[]),args.formats.split(','),settings.runtime_root,selection=result.get('suite')); code=0
+        else:
+            from .evaluation.benchmark import benchmark_worker
+            result=benchmark_worker(settings,args.model,args.manifest,args.device_profile); code=0 if result['status']=='success' else 2
+        print(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)); return code
+    except (ValueError,OSError,KeyError,Blocked) as error:
+        print(json.dumps({'status':getattr(error,'status','failed'),'reason':str(error)},ensure_ascii=False)); return 2

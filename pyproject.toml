@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flow-labeling"
+version = "0.1.0"
+description = "Reproducible seven-baseline monocular 3D tracking evaluation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "Pillow>=10", "PyYAML>=6", "einops>=0.8", "nvidia-ml-py>=12"]
+
+[project.scripts]
+flow-labeling = "flow_labeling.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

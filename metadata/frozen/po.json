@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "domain": "po",
+  "sequences": {
+    "cab_e_3rd_1": {
+      "path": "raw/test/worldtrack/po_mini/cab_e_3rd_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/cab_e_3rd_1.npz",
+          "sha256": "00296fdc7c6091de430b18be2ef5a0d2da80db377e48f3476fc14505543ea0ad"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "fb0c41412db9097681ec034fee00757f29f99d3ab02677675bc0b583ea936daf",
+      "gt_sha256": "4f69f32eaa5f6db673ea64dc2e5826846b98beb72a8c43746c94b2ebd82d4330"
+    },
+    "cab_e_3rd_12": {
+      "path": "raw/test/worldtrack/po_mini/cab_e_3rd_12.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/cab_e_3rd_12.npz",
+          "sha256": "20cf643d7e4bab46a9d3737560108fc45b03d6f31757466f78cc941ed497aa0e"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "77b7a5b053da809446f3657ebea5d53c3a1921b16b74ae4f31023dc1d94767e3",
+      "gt_sha256": "30e8dfe9cd1e635d9b5bd231fde5164005152ab6268a6e482442b1021b64bcb1"
+    },
+    "cab_e_3rd_13": {
+      "path": "raw/test/worldtrack/po_mini/cab_e_3rd_13.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/cab_e_3rd_13.npz",
+          "sha256": "42d544becff46958108f69c720c912f1acba16e1f5e1d5e1333b8f531eab2ef5"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "50e193cd1d9a6ff62439f776d4cd59244f35f7020c571d085d72045442cc9bf2",
+      "gt_sha256": "c4e3fbeb3ffb73cdc007036104a5c273a006eaaf4228366b09b8b2914863ca5f"
+    },
+    "cab_e_3rd_16": {
+      "path": "raw/test/worldtrack/po_mini/cab_e_3rd_16.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/cab_e_3rd_16.npz",
+          "sha256": "09473641d622795d4820595f6eee6b52752e8e0acc94a9c69ae9ccbb8ee2e0aa"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "4234b920bffb19723431b8940f522ee8db8c619b08219319540cbd04138cec84",
+      "gt_sha256": "f42a54e8457afe29ea286fe4d7e8bddbc13fbd6114a5b8e5a593b682c45c820a"
+    },
+    "cab_e_3rd_6": {
+      "path": "raw/test/worldtrack/po_mini/cab_e_3rd_6.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/cab_e_3rd_6.npz",
+          "sha256": "e7ccb56d2bc32d2a18a0f451b2c3406a20de63655dbd9aee01c70c44dac7f1d9"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "e0b169f500aa629505d3a5108088a6fd621ba83a4744f7257b40328cd852f3c3",
+      "gt_sha256": "889588a8000196a077a0e202af9265b36fdf326d2fbd86e516061238da30fb56"
+    },
+    "dancingroom1_3rd1_0": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_0.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_0.npz",
+          "sha256": "4786eb75eba735cae5fbf2b6420b38c2dc728c36369c285de8cbf6d835683199"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "e9e4db666c869c49e9e775da0b502fb4e45d39a2e39117b389bc752628d4403e",
+      "gt_sha256": "5053f96f15bc91df4f08d455140e1f65356166b24c0755c6042faa16d8df382e"
+    },
+    "dancingroom1_3rd1_14": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_14.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_14.npz",
+          "sha256": "f68699b589a382e8895132c63656c93b88d8c8f134bd1c4f1450adf35925b18f"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "6efbbb98248b5cd32eac16c82445c1a6a57802a5de1a9af4837363488a80f973",
+      "gt_sha256": "e27035c3cfe91355cfe76b5bcbd76a99ee500cf9608acd527335dd794b3e1b99"
+    },
+    "dancingroom1_3rd1_18": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_18.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_18.npz",
+          "sha256": "0ed451bf3e644ea0b940597da85a8b47ea0a51016b9432d8a29bab9705b1ad71"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "a2fbe591640d52c51bfac0e202127993800ca93091615c049d2682d1d859fac2",
+      "gt_sha256": "c9ed02cd7c6fe9bae58873d3da01663b72ca074f772cf7195d358568be4dc7e1"
+    },
+    "dancingroom1_3rd1_22": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_22.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_22.npz",
+          "sha256": "9474d4283906c37925d527b9cc85f8e2d7c00fe4f47618c61fc4fa3119638cf3"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "0c6e31854d7676031f3b63d9b920ed2b91d4e4964dc3af156d8613da9e977899",
+      "gt_sha256": "36f5151cc00e419e24f982180a7f95e2f17ebae7385864e5f47dc10c8928881a"
+    },
+    "dancingroom1_3rd1_23": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_23.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_23.npz",
+          "sha256": "ef65b5fee7e418186c38226d34290cca0c5fcc6b3e27cfe935fa8b9b06560bf7"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "b02535e65eab03d7825acb1fd9690b73210d0a295216db124cd8ce27860e2d32",
+      "gt_sha256": "1f516d93812a15ed2b80fbbaacecf9cd7c25c18a0686079cfdacfcadad9d106f"
+    },
+    "dancingroom1_3rd1_3": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd1_3.npz",
+          "sha256": "42ed819757395226dbd34d7cadcf8e8fd52654d377df897891fa7be5210c0b8f"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "29540c61ccdf51dc719c3ff936b7b34a7340849c2d80661784cc138f3fa7592a",
+      "gt_sha256": "4111da620e14b4bbdf7845fccd5e5413391ca48491d26577b90631239f03ebb4"
+    },
+    "dancingroom1_3rd2_11": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_11.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_11.npz",
+          "sha256": "f2159ca71fbe5b00fa281f1e2bb3660c7df6d35d6cc54148d21dda09075eb622"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "219a64c54eee1ed9cf9825c711af49cba211b9de6189fa6885ddee2802781d84",
+      "gt_sha256": "2c7cb04834bfd5574418f9de4a6e2a0365704eb00bc6ba40fee5cf5d554420e0"
+    },
+    "dancingroom1_3rd2_16": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_16.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_16.npz",
+          "sha256": "6ac6f5726463b963bef9d69c273396fada2ba936a1ed26a7ec5fc9deac6de432"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "5e99918edf3f2fe3c8f7f629797e3c0adc8210c09fe2e0642e40373edda0d455",
+      "gt_sha256": "d7df079752231a2887094779cf1bc7e551a91a4759742ccb42d9ad47f9cf7cfd"
+    },
+    "dancingroom1_3rd2_17": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_17.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_17.npz",
+          "sha256": "8663351316c3941774b6d0adde249eccbefaf3bdf2feda4a5af6b1e30016335f"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "bbab32ba6942c46ef51c03098ff2b1072cad738d9eda89f3444d0a7fcced846c",
+      "gt_sha256": "7a242b96fb3e6fcd4d998cdc4e7649966b37d57e50c4b5a1b73b6907cecb26e1"
+    },
+    "dancingroom1_3rd2_20": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_20.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_20.npz",
+          "sha256": "a3d6107449ae8c166b568242b38c17836666ab2b5878f4c07e8cc323e6df6d44"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "924e0a8186c4bf8293841dadb4ecd12e3052ae56c866b45157d32c0ca4800b99",
+      "gt_sha256": "4a6c281349d2562c643f9bc56dbb171693e88f25a6a3ca208a36fccace0a1ce7"
+    },
+    "dancingroom1_3rd2_24": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_24.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_24.npz",
+          "sha256": "dbccacc74cac7988d6ac430a18ef620960530273b9d3707448323e48155323f8"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "528a7bb826ab007cdd013619a2a72aa9e34efb1e4fd92797268bcb0679604916",
+      "gt_sha256": "cb7b6bf3ae6c05ce7bb12ff2c0d9f74e5e663ae49aa32a2c0e1a5a84437d708c"
+    },
+    "dancingroom1_3rd2_4": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_4.npz",
+          "sha256": "75dbe756268730912a83a3157b1d070c46c769dd036cf30c011739976ed7fd7c"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "010330df373b5e9c178ed2acfb7634288b8caadab18a2d2209573d75dac1666d",
+      "gt_sha256": "7af7dfd6cdff76d0da6b92dbe924c62fcca0164d841f64712f230e66a5b12cb4"
+    },
+    "dancingroom1_3rd2_5": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd2_5.npz",
+          "sha256": "1886b81430f6000fcd7ca93245f761f3cdf6032dd0c7ecb622fc9e24405463aa"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "19c88a1a5754480faa5442b33152b96f25103753a5ac98996c838f982142786e",
+      "gt_sha256": "e55f0ab481f3a5f75d1f3e547f2baa649ee581d95a2d7abb53f3dae06b9a9d42"
+    },
+    "dancingroom1_3rd_0": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_0.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_0.npz",
+          "sha256": "5cbabf00954eb79276ba0157f9827f8d2a65254c62dd5bc8866ca3659fa3e0f2"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "160a60c04a62ffd99240dfbfd81ed289099be97c8e124f18591d3a62bdf08288",
+      "gt_sha256": "fd50b9e8bf354ce13e32d23887644e524a933d66d88d1174adccbb8fb5b46b3c"
+    },
+    "dancingroom1_3rd_1": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_1.npz",
+          "sha256": "f38e71ee4ef5a06d541bb96311b53e8725d893a8b7f8abd2a96ddb8d7450f344"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "a71c3d9f802c0aef0867a73d377393c20c161b80182b43908c787c65dfb696b4",
+      "gt_sha256": "f04fe765ba963ea7a0094b6e30560128f7d788439af5c12ace7c76e53b71a719"
+    },
+    "dancingroom1_3rd_10": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_10.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_10.npz",
+          "sha256": "cf7e23b8b90d1623a8529965ca01198145424c7b8681d517ce6f1b7921ba04a1"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "e39baa1b50fd2e38e7e838b13ac016498d80e3394795366fa66dbc26c9a3af23",
+      "gt_sha256": "0e2d8a715d3fe6b3a3237bdb161546d7e281a8340e0596e3cdf1e27ff77fa76c"
+    },
+    "dancingroom1_3rd_16": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_16.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_16.npz",
+          "sha256": "3a81735fa3a13021cb22bc7a1f48df6a2f24c62924114abbed964fb97b30186d"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "f92d88ece107caf79efffed51e852807cb99c164dbaf0848e1d649f4f0b68ccc",
+      "gt_sha256": "c088c700f74b81a424bf41e19f58e509111710a2bde4271119d07ee92ea18af7"
+    },
+    "dancingroom1_3rd_2": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_2.npz",
+          "sha256": "6d19b7792272afaded60846d721cc244a6bc13bfc615c3943187d8c044669812"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "3568f6cb44490bc78ae1535c0810c9cce18472e9bda88e8218c3c30eb14597f6",
+      "gt_sha256": "165f7fd2e559c7b36ce9be4604f50655a29b536353a0cf675125dc7cdbf56ae9"
+    },
+    "dancingroom1_3rd_22": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_22.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_22.npz",
+          "sha256": "9765c6753b5e0c32b79bd3d0d9c474a52687abb8ac569c3a1f76f86ee0b771a0"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "2fb7643947f25e6f78ffc30197fafcb3f19b9f4ff8b4bafbe9513d06a56da297",
+      "gt_sha256": "bfcef804e31045bec12035d3acdc9220c660fa76d54276802e83582abde98378"
+    },
+    "dancingroom1_3rd_26": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_26.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_26.npz",
+          "sha256": "7bb688fb2a0949caa79eedc64d2cf57357f15b6b5a54a219c71d7ae82270bc51"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "73dd0263dbc0c2577a61882e71d4915165fe29d7ad35957cf14c347696a24b9c",
+      "gt_sha256": "72aef2bc547b5413a276f54c31768395996bbb8c4e075169b8538f4efb98fa3e"
+    },
+    "dancingroom1_3rd_30": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_30.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_30.npz",
+          "sha256": "1a3fc5f5eefd7be7c87618c1ed97c7b526afa62ccaaa899fa333b3027bf69819"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "73a6c915055c6c7df3943e915fc8194a0e942f8749d92ac466be73a029823d0f",
+      "gt_sha256": "ad3d9693f0e4aa15bc4fe19270b0d226ba1f1cfa7fc21ad17abb215d682cf4aa"
+    },
+    "dancingroom1_3rd_31": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_31.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_31.npz",
+          "sha256": "3752cb90a35a5dec7ef974117ba97714e0f927827493007cd42eda912b9063cb"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "fe056c4bf3d265fe23e6b0b0d7876259473ce6a61a3fc5d237868659f1bda52f",
+      "gt_sha256": "6e1da3ca5dd6fb45fd88997c0b62c46dabf3a09ead5b9a4178f06b7077f0b5b0"
+    },
+    "dancingroom1_3rd_32": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_32.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_32.npz",
+          "sha256": "ea62cd496f43f5b25dbee3b1d140700037597ab8b95f5a3c42fc541e14eaded9"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "66bc6963a059d4d3313b20d3e968d8b7937b914a880cec3e9540ecd3e19c131e",
+      "gt_sha256": "da668bc9be690502a2270ccc6cdf23aa427888b175522c1f7cc640783d934d43"
+    },
+    "dancingroom1_3rd_5": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_5.npz",
+          "sha256": "ff888035a39b5651296cf03fd7e753c1e71667af6a43d3284aa433f7aa0468eb"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "d956a1a786982d5b44480ac928040effde0bfde73183b425e9232b34a8917e94",
+      "gt_sha256": "a86e759446ba9b042325529f5ff3cb72f51fcf8d97c216f8fcbc80d9c24b7228"
+    },
+    "dancingroom1_3rd_7": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_7.npz",
+          "sha256": "d8c6bcb1259c3b433496cfc20fa3cd67409090a23b9db0a03bf92dc9906c867e"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "732f84113c3460fc160a72479f50031079814035efe7ca89799d2d63baacf8ee",
+      "gt_sha256": "6e3e56ad6c2d3987d8f637a7b2c22446430fb614748f824d9d9e7499d2917b6c"
+    },
+    "dancingroom1_3rd_8": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_8.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_8.npz",
+          "sha256": "d0afd11f3285312b99c221d32d87bbe39d867ab4f7ba1b8a072594cf3ede632b"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "b095c55aa0ee9a8b2f9d38b616ec8680f52b9ee3c189ce7964f354ec44b36155",
+      "gt_sha256": "4269f99a7d85dc30f4ca5fce6aff70433c2a7c6593de2f0607b29717d7f820bf"
+    },
+    "dancingroom1_3rd_9": {
+      "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_9.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/dancingroom1_3rd_9.npz",
+          "sha256": "6c73925027415850f7b19f695b642dc308ecdf1ec9cf1f02a0b4800ddf0f9465"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "a6f0e64740b37c81803e5880314a8c21bfd4126bc583558a9fdb041660594f98",
+      "gt_sha256": "1ec0184c8583fefd2e228d0ac9556b9618c806aa47395bbaa220fd4486352a2c"
+    },
+    "egobody_egocentric_1": {
+      "path": "raw/test/worldtrack/po_mini/egobody_egocentric_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/egobody_egocentric_1.npz",
+          "sha256": "625740a3d5792e56ee02e1d60c6edccacc9be61a5a03fec7017bd2ae2716357e"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "c6010dd7c38e40c483d5ac4d61a35b9ec9b48657c4b01ebe9d2be3b10e680577",
+      "gt_sha256": "1441843fde0c5286680598c8ffc73a37e1328fccb9a5c0c20e73cf037453fd71"
+    },
+    "egobody_egocentric_4": {
+      "path": "raw/test/worldtrack/po_mini/egobody_egocentric_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/egobody_egocentric_4.npz",
+          "sha256": "73285332ae232e65fed50301bd1556ef957330f308b31b5ad95c03216e66f30a"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "be2f6edd2df5887e8bcd577ae7159cdc645fec103df136bfdeaab3c01ce75f09",
+      "gt_sha256": "22db053a44bbf3dee4aaf7fdba15255258024a121c05ef6db2e903a460b97fe0"
+    },
+    "egobody_egocentric_7": {
+      "path": "raw/test/worldtrack/po_mini/egobody_egocentric_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/egobody_egocentric_7.npz",
+          "sha256": "dc5e006196f68b107ff584976c1050ab55de89a6888bc0ba94301a3d55dc61b4"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "46f003151063d57a11e02297b19897935621ffb92fb00f709ed8828c25dc27be",
+      "gt_sha256": "09702cf4ce9f7fb348a863d6be63367c227ae3b034bc7786ad5a80e2544c12c7"
+    },
+    "seminar_g110_0315_3rd_1": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_1.npz",
+          "sha256": "4a3759401ca7f9cb434f5470ddc3917ca8ba244b7a6b45c95e805f5a9f9f7a7e"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "13dd0d4406c5fbfeda9822d800016c4a035f446976b20ac0b90689cef5347a33",
+      "gt_sha256": "8531995f5c01338497076fecba717e361dd586e065375b853d164b869ea0f99d"
+    },
+    "seminar_g110_0315_3rd_12": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_12.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_12.npz",
+          "sha256": "0775a91b22bf69f0e7234bc0187cac0b34319600a3f0fb9a17b63394318e8058"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "db895c3e289d95133edd3709d5aa3180f1b7359b88590d63a5a932bb4335ecf7",
+      "gt_sha256": "b18806a9da96521a2d83b49e8634bc1e915899dbb22f0d61f33927e05d07e3da"
+    },
+    "seminar_g110_0315_3rd_4": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_4.npz",
+          "sha256": "b765dad8fbdabfab86763f389d9593273414372591aa26124dcedb8898fd33a8"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "a5846c989e13977feca939980c0ec9c899d3a949331edd28a46928f45a388f6e",
+      "gt_sha256": "56f966fb7c9560f4b61dec89ae7a147a94cd974ab97c5acf57ab7843084c5ae6"
+    },
+    "seminar_g110_0315_3rd_8": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_8.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_3rd_8.npz",
+          "sha256": "3b961af50fa4c43a3d02b670b24a03db5297627533924a8b3104180285efc57d"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "449b6bb629493934ce79e68a9628f66099d6a53b95fd1f54e6c5217f4396bcef",
+      "gt_sha256": "9e23e6541c9d8dbb996ba72ec1a6cc97499920dee1d419cef027797e37454e02"
+    },
+    "seminar_g110_0315_ego1_0": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_0.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_0.npz",
+          "sha256": "ab2fb1670cad361ae7768777bb8c03ae5ab40c89d8d18e1922864d8108c4b287"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "af15853d1cb1644478893c47731060719b672107d5ddf0854363c46caedf64c9",
+      "gt_sha256": "5131b3127cbd0259765b20a5bd897737dda3012ffd89cc54dcc9f3e3a993c6a5"
+    },
+    "seminar_g110_0315_ego1_12": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_12.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_12.npz",
+          "sha256": "b4553c5e8783c977fa3dc5dad5347e9ff65cb87b424b88569f6a240a8644d72c"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "46006e58630ee1b5c6cdaef4d036d160b4a33a7adb294081f285e324d61f5eba",
+      "gt_sha256": "d7bb1cf725e61868ec3ad08a9ecbb74c7abbe4398f70462158eb6d0f799b6bfd"
+    },
+    "seminar_g110_0315_ego1_14": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_14.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_14.npz",
+          "sha256": "f2fec0ed9d103d530e600a8f32946361b0e7aaad907ad55466881f87bd44cc89"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "328e1784de74c3b16013b4b62e79afc773e780844c67bdc65fec0bea3cb0db9f",
+      "gt_sha256": "642cbd21174e0779b0e6cc6841cd9411c1ea454c9f06c077dceb7ab20799fa54"
+    },
+    "seminar_g110_0315_ego1_15": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_15.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_15.npz",
+          "sha256": "699d21daf5b60dfa8e23abc35d51a87a01eff8a8698a6ab169c1be6813d66dc6"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "48e2208b0a949fcb1612f11d0b38d35eacb1573c534225afeed5504a85b26248",
+      "gt_sha256": "adca0cb945f9fcb16d5dd30c238a61e2768ed15be4f676605bd735ac1c0f944c"
+    },
+    "seminar_g110_0315_ego1_18": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_18.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_18.npz",
+          "sha256": "07c8133ba39b3f6de1c8207f15663b39e5e0626550f95be5039e63d056cccdf6"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "03a9af2460db6854f4ea7108f2942bbef33b104d0478bcb08a627a5e674eca6f",
+      "gt_sha256": "b77034af6a18dc827668bc5711290cd0ee8888380bc3addd15d9e6b3390a4236"
+    },
+    "seminar_g110_0315_ego1_2": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_2.npz",
+          "sha256": "8674aa31c4d9be5856da33bb8dc57f1f698b8cd6ec1be326135014ebe7b45dfd"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "6a6471fbc48328e10954346f0f4dc9d078237642f277b8613cd6a362703d71ec",
+      "gt_sha256": "621a8d993fc5503368b29fdba7b4a922f6f259cf66c9768ae1b1ee2824c85b9b"
+    },
+    "seminar_g110_0315_ego1_9": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_9.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego1_9.npz",
+          "sha256": "262bf5e01fae96978ba92f6cd6f82e2882d33a4087954cdaaf0c7f025c6cd14f"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "53ecbe4efcb60e164e1674fa0182eda2cce5317b720e76249659fc58beb38652",
+      "gt_sha256": "7190e62d7028b4b95730a7b464101cd4594b15fc972639f1358c933c7bbb7ffb"
+    },
+    "seminar_g110_0315_ego2_10": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_10.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_10.npz",
+          "sha256": "3fa7945431b645c2c9ce826ffdbb334ef62cc4418bc7b6f41da10c75b1c57b5a"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "90d181bf1b837f55a0695885754f4fb2297363847d6dc1bef6ce15649ae11af0",
+      "gt_sha256": "d5ec5aa39860a172e1819498d78df48524fafac09706302721a1bee73fac6f89"
+    },
+    "seminar_g110_0315_ego2_17": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_17.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_17.npz",
+          "sha256": "7945db7c5ba73771c9d53f160e638b596890b2661ab1582dffee1ca5e0d36701"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "3162f64cf83057a790ea1a4e63344c91fecc8c273e655132a42b46b7030f368c",
+      "gt_sha256": "4b118ca6e27a60f4f654f9562b5b3187a1bb96bfd72562663405b04f6fa0a9f1"
+    },
+    "seminar_g110_0315_ego2_2": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_2.npz",
+          "sha256": "125fd3e41370f8c89631d2f997a7ee52f60b54bf337e42b54c25265ca12d41db"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "64948d6de4690bd6ebcd89066fcfc7c0f457b724435bfbf4a8cf1d5dd3b4782f",
+      "gt_sha256": "e201a6cbf54d83f11e18589e18048c6a67ea5c783ea0be1e919650712ae6f329"
+    },
+    "seminar_g110_0315_ego2_3": {
+      "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/worldtrack/po_mini/seminar_g110_0315_ego2_3.npz",
+          "sha256": "677086b367ec8f237f7616262d064a04ed087e04c35ac30e59faa43c61a2b5d7"
+        }
+      ],
+      "rgb_provenance": "approved exact published NPZ hash",
+      "input_sha256": "72a0bbb02a095a28e78e891e8fb5f7b197746a5ea6c773f5fc9046bda6dd2406",
+      "gt_sha256": "86f4693a71c01dfbc7b833debca123251516383892eb25f3483dd806fdadea0b"
+    }
+  },
+  "source_manifest_sha256": "5c8d8a5fb5538f554bb9bc765ac3a05395e07c9e48cbb03dc5eba0b20c0bdf6d",
+  "loader_sha256": "91891c3ef3c136af3ecce1efc8ffb64753659259e116d8bf91ebcbbdc4ca032f",
+  "authority": "published archive/annotation or prior approved downloaded-file hashes; not self-declared formal metadata"
+}

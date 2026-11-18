@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "domain": "adt",
+  "sequences": {
+    "Apartment_release_clean_seq140_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_clean_seq140_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_clean_seq140_3.npz",
+          "sha256": "b9e73563367a24cac21ab3412deeb8a0269e130d1c18ec89c538dd9ded82f2d8"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "abc1182b24f915f85b63ea07e1da8902edc483fd579a79f3c576b0a54d57eef8",
+      "gt_sha256": "966ed67bc43217dbe65284b5d0195b6fb369771f8b6543ea85be34b546d4ea56"
+    },
+    "Apartment_release_clean_seq145_7": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_clean_seq145_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_clean_seq145_7.npz",
+          "sha256": "e7b00c0dab70d638461624c143097a7a00dc956681541107343573299c376b58"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "072fcbc34636b793d88ed5d9ae5537a9374f9a188001f4032a7a6e53bb10e653",
+      "gt_sha256": "84470c6d0fc619e54ef09cbef1e3d45d32a1366d17b126505e6514ab9ed89c40"
+    },
+    "Apartment_release_decoration_seq133_6": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_decoration_seq133_6.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_decoration_seq133_6.npz",
+          "sha256": "8448bd72f9fb32473508b4010a559363f75fc1801103274ac3f303bba596f8a5"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "e76c539174179926faab4fe5f1c2a7f4a2c0cf650889815cffc77e21b4240d0a",
+      "gt_sha256": "df1205af74709371c53be6b5792bcf18bd40b5bb5d80f0a6187ccc52e43458e1"
+    },
+    "Apartment_release_decoration_seq135_7": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_decoration_seq135_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_decoration_seq135_7.npz",
+          "sha256": "275b4756a287acb3ae3218061400cf5dea772060e17f25cdc77db6b11c0b565e"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "7348eb72fb0d9c91f2bb4a907cb4101385046ece1470bd67dd4483a1320d9a9c",
+      "gt_sha256": "31dd1967caecf9d78a183bead5d504b29d18c4713480c34ca2b7102597f44c2e"
+    },
+    "Apartment_release_decoration_seq138_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_decoration_seq138_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_decoration_seq138_5.npz",
+          "sha256": "5300b57141fba6f8495146b95ab79aea46abfae44bf61e58f381dc50a5a88ea4"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "84747451acb926f4238b265ebe0e89ee4eb553d900d21c1d8ef1fa0186e91241",
+      "gt_sha256": "ccc180fc0a1267a0b35d4ee13785563c2b8628e3174106e0677ac30c50ab6154"
+    },
+    "Apartment_release_decoration_seq138_6": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_decoration_seq138_6.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_decoration_seq138_6.npz",
+          "sha256": "baa0fa27ddc3eb1b17adef4c43aaf6d758f9c976a57a3364c710e8a8e2f03560"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "e4e0bbd9e9159d19607f58db50cc9bbfd856e137cd7c52818d6b97f741562532",
+      "gt_sha256": "fd708424c2e4aeb154a17705fc70ad3aaae1ad364c8468d48d216fe4c8290f60"
+    },
+    "Apartment_release_decoration_skeleton_seq134_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_decoration_skeleton_seq134_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_decoration_skeleton_seq134_4.npz",
+          "sha256": "13a649903337f0f32a230d40bb45923a9cd492e92e3b90805fa41d528b23edbc"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "1e94ee49a839e3df428220db4bc0dad2433784f70538ff4e6073e316b09e486e",
+      "gt_sha256": "993cd1eecd1cc6bd4613986eaadd97d204bcbb8347b949e79df7b776f921441a"
+    },
+    "Apartment_release_meal_seq132_7": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq132_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq132_7.npz",
+          "sha256": "f30be3da611412d56237cbb80a03629b40edc4fc395a2a7b31e091a026b7655c"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "922afd676edc409fc489199b3129192f8d43a22d2c9103c54b9edef177f93ad6",
+      "gt_sha256": "3d41e20eb8dc911e69916f9885074852961d450dedde982904f19fc8884ac293"
+    },
+    "Apartment_release_meal_seq133_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq133_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq133_5.npz",
+          "sha256": "724736a958778f7e11f59276b7a2d58d0da979930ca9c13b1dc42f2ef5149c6a"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "097461e6279beae4e7f4f0a978650d9a051c5eab9fa025e9f21869cb8365fea2",
+      "gt_sha256": "ddd94a7730842808397239dd12af28cc6a3207a849abeaf63dcf704f63ec9fc6"
+    },
+    "Apartment_release_meal_seq136_2": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq136_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq136_2.npz",
+          "sha256": "c9c19de73eaa7ab71da32fc7702c471cac8b47b3ec5ded0796fd5cc73eeb86b1"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "9782f6ef618390f1af3396a3836ab50b608e0113928c3afdec3507d88f669667",
+      "gt_sha256": "3f3bbd409e6287731ad5000a2bbd229a0aa9e78246e0ff12c3a932ecd72b66ca"
+    },
+    "Apartment_release_meal_seq136_8": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq136_8.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq136_8.npz",
+          "sha256": "bc0a9beed86105c4b4125ae7a9f4099c76020441e4c56c4472f4c95a0e4e4a0a"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "f873bd78fd8457eba9bd869cdf922ce52ef313e0a2554ba7588682736d412748",
+      "gt_sha256": "632b26d893fb150be14385157eae5446ab3422ba615c080cc4718e8c80fc9b47"
+    },
+    "Apartment_release_meal_seq138_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq138_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq138_4.npz",
+          "sha256": "d64c03b08c10f9ed624998790e0955e30a0f31e1bd8ffc27874f8e8ba2e4fe17"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "f563f5d97debb70bafd16e53d062cbec6b11d9cab0f615ba01a211c07b20585f",
+      "gt_sha256": "2d6e55d975a35aad5a669ed6b37a3458de6fbafff0c74d1b3fa791c8286ae89c"
+    },
+    "Apartment_release_meal_seq139_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq139_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq139_3.npz",
+          "sha256": "540d8ca4f8bc611ef82212677b6843248f9e3f88770e25aff96823b15d7b7126"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "8d47c282526d4c73f743e9d330a2a14afe12c5557c9120d786091d75603c8916",
+      "gt_sha256": "dc86583c11cea8e0aca7159d77a9b882697db6a1e6678527e5e5e26a4a2c4a3c"
+    },
+    "Apartment_release_meal_seq147_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_meal_seq147_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_meal_seq147_3.npz",
+          "sha256": "ae7b1e4b20e16988c5da02dc1677e3bf7f5e19499c7bc63af28ef7636aca1f86"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "0ff9c17d0f1ecbedf4b9b34adc435c1433a1267bf24f4183ab678f99854ed62d",
+      "gt_sha256": "96b5e2b31c863d9e126f493ab659980016b3a8cfce03c8ccb3d4209de8b5575a"
+    },
+    "Apartment_release_multiskeleton_party_seq117_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiskeleton_party_seq117_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiskeleton_party_seq117_4.npz",
+          "sha256": "0e7b90e910717664256bbcf140b601f0871e3aeb3f853c8f8fd2dd9105e34adb"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "c97da8579b08f67ca28cf963a547482f01542fcb07c9aef9b8af629ad306649c",
+      "gt_sha256": "69f5b263f6fdb4c7aa5d5a78de1a97e630a0bf02c571431c5a9a5474ef75a220"
+    },
+    "Apartment_release_multiskeleton_party_seq121_1": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiskeleton_party_seq121_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiskeleton_party_seq121_1.npz",
+          "sha256": "6f2bd0648e203040a8f0b3f4176111fb2c2cfad39cd3810986688d01bc74f4c5"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "ceedfe1e27eeeb4db8f3ade46a7c87ed2a2de1201d7ef87155a7edae570102c3",
+      "gt_sha256": "1e1ff781e6e2fff560c9d80012be1c54e0cfb00eec1c21394af3ea43a54c67a7"
+    },
+    "Apartment_release_multiskeleton_party_seq121_2": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiskeleton_party_seq121_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiskeleton_party_seq121_2.npz",
+          "sha256": "755e0cedd6f80bd9785dbdc86a800b22bf7d680ac19a0ec0049bf905491575fd"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "2f243a72c059d4cbebfec29c62851e8a28331c43716dd86ab170cefdc99b288b",
+      "gt_sha256": "50e488c19cd031e6adfd7ebe50b399e14930163654ae13b626ba6aa12c5c92d7"
+    },
+    "Apartment_release_multiskeleton_party_seq122_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiskeleton_party_seq122_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiskeleton_party_seq122_5.npz",
+          "sha256": "9ab4139b14e77319df9c5f29970ae2b57c193fd8aaec1bae94cdf04803b5436e"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "d40ad58c0b559c47b249e1b7eb7b7d6c5122f81efe58d83bdb05eb8a47c69dba",
+      "gt_sha256": "219eebb7f1b2c582f82bb12f79d181fccaaa79f81f10040cc4f9d9c19ef204aa"
+    },
+    "Apartment_release_multiskeleton_party_seq126_8": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiskeleton_party_seq126_8.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiskeleton_party_seq126_8.npz",
+          "sha256": "336623dad415eaaef68b7f1f6a87b4f09148d06214dfdabc5b7c9ad8661f2b74"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "fe478dac951566e6a7454013ac5f41d728f7c94df564a6acc443fa9be251ff80",
+      "gt_sha256": "4fdfa9f45558c1e53c6759114de45f228f76d071c6417454fc4951c94e6fa89e"
+    },
+    "Apartment_release_multiuser_clean_seq114_0": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_clean_seq114_0.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_clean_seq114_0.npz",
+          "sha256": "6b0fdbf84d3b0687e3d8beca2404e022116c55fe48848b4f5c218d3bb98d360e"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "d08b83d7920f3841108989b9b078ff363b77f25e967d119dddb5075dc5acc5eb",
+      "gt_sha256": "43de88340cd78895b93180194273a0983010d3b32ef8e9f317df7dd03563d062"
+    },
+    "Apartment_release_multiuser_clean_seq119_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_clean_seq119_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_clean_seq119_4.npz",
+          "sha256": "13546b8ba36b5f588881ef1de06b74e77a5903b0e088bffc6d8ff08f8f819c29"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "769b17092d975d1a67f3c16d0261b5af7c4d6ae95ee136e7c4028bb1a2de50bd",
+      "gt_sha256": "07767588db00d9ac8339299a2e6c641fc18744a958039a224bf4ad896ac9245f"
+    },
+    "Apartment_release_multiuser_clean_seq120_0": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_clean_seq120_0.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_clean_seq120_0.npz",
+          "sha256": "faab31d830d3697e8f09f6f14a9cc67f86462d1f039e932323717d20a720e913"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "e4e5ca47880aa9ace4729501e93e12c70284d96202c356d44d64907ae85dbfbe",
+      "gt_sha256": "41c7cb05240f7c93c4bc212defb0d0beb16fc104d8c42bdfdfaab5311c74bb74"
+    },
+    "Apartment_release_multiuser_cook_seq111_7": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_cook_seq111_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_cook_seq111_7.npz",
+          "sha256": "dfca7eea1607913da6fbc6a30fd49d26a5b2bbc1161784c97f09d515da560573"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "aaed64ed15458d8299fc1db6d6db339e58a9039554a2b26df84f074ade616d4d",
+      "gt_sha256": "3be795b4f4caeef3a8276d8d15e7cf3679e2e4dcf96dd3737de404a64b8bbc8c"
+    },
+    "Apartment_release_multiuser_cook_seq115_8": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_cook_seq115_8.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_cook_seq115_8.npz",
+          "sha256": "82e1275a81af68c996b095bf21b644c4e692460ed8deffae5faaa6f662536b13"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "f6fffb1a49a1a1a17a64c1d28b25803c23493e4d302ab2a7c19fc08876d49083",
+      "gt_sha256": "895cec34faa97bdd41bc1c23c489a71828c25780106778642517874d4b74dbac"
+    },
+    "Apartment_release_multiuser_cook_seq117_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_cook_seq117_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_cook_seq117_4.npz",
+          "sha256": "3dc1f6379ac47cd4030b3e95b898e5fc93f6972100a9ed05c7d6aa44dba61759"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "67d8753ee08d1d55a7260bf07cb50ff25f119d0e107450b2feabc9aa118f27fa",
+      "gt_sha256": "fd56eab90af371d29fe2bc33387114191b417e750f29ea3a616ab91dcfd52129"
+    },
+    "Apartment_release_multiuser_cook_seq118_8": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_cook_seq118_8.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_cook_seq118_8.npz",
+          "sha256": "764dee70f623ac779326762fb371692af42a168a24047f9ece640c625df7bac8"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "88b7bf640a5973e3fa0b884eab042d180792ab770824c5a1dd285ecc2c53bf0b",
+      "gt_sha256": "fc2aab144fdd151c91874f91773f05c6db1ea3e8d260118d8d711752e47edeb3"
+    },
+    "Apartment_release_multiuser_cook_seq144_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_cook_seq144_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_cook_seq144_4.npz",
+          "sha256": "7cf7451b35e8f340be6f4b152db220da7f332322409619d724c4815419251952"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "a6eca58287b97a0d2115de23b08c49908788c752b1c00b33e698043506bcba1c",
+      "gt_sha256": "90fe1310b0494e8d0e7b9d7a3a5a4ec9e518a5f3911ef28f1fa602c2da011aee"
+    },
+    "Apartment_release_multiuser_meal_seq134_0": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_meal_seq134_0.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_meal_seq134_0.npz",
+          "sha256": "5d17b64b8817f48e77446e4da507e3a705bd5fe5698f4ca0b6f7e946559c425e"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "c08a9dfcd39b8868496db1827f4d8262a7cc9a383cf85f7f3c418630c9291b40",
+      "gt_sha256": "462f0c94a05c6f186a744fee14ec76eaa6b83a613b9cbd3a4f13be3e8b34d4bb"
+    },
+    "Apartment_release_multiuser_meal_seq139_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_meal_seq139_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_meal_seq139_5.npz",
+          "sha256": "98463d9155ace3ea7517be2ad880a46b10319919624df18a684e5cd7561755a4"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "c70e8220cd7cb1b6f0f16da47c30e75f05b7f609b16e6dceef3137523f7fadb7",
+      "gt_sha256": "12791a78f73247c3bf0f8d16448026f8de08ab37f4ae8cb11c69eab008734453"
+    },
+    "Apartment_release_multiuser_party_seq133_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_party_seq133_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_party_seq133_3.npz",
+          "sha256": "df0dfd3c2acfdf5cccbe96a688bc4a3387fc2a5ffbad1267caa8b21d79657d6f"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "2fd1db5743b565df6503034d4e22a28c4f9839cbccca03adf9ef8566dfda4f19",
+      "gt_sha256": "35ac844aabea893221c27ad5ca7611773df2844ab9d1c190322330592c20dadd"
+    },
+    "Apartment_release_multiuser_party_seq134_7": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_multiuser_party_seq134_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_multiuser_party_seq134_7.npz",
+          "sha256": "2c94c28ee47d0c0eeb80e0f1b5d84e2b4683dc861cf7506f7ae10a403efd0cc4"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "3c9b678b7616e39f682a1819329e48d385f3f688ac0f0d6962ee854821400619",
+      "gt_sha256": "4e92b34879aeb69f4b108bd7bed130669462b27ab61978581dbfc044f68d8e0b"
+    },
+    "Apartment_release_work_seq106_2": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_seq106_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_seq106_2.npz",
+          "sha256": "1fd3fc95c900385293cadd7dfad27188ff09d367529f595913d46b0d85928a75"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "a52ca8286cc9a9d5a4bc4148d8ee0a18a3af31d3007c92689e324baa0feea9f8",
+      "gt_sha256": "da31130cd938a9da1156a43086eed1bade0b4a71fa1f6d284d525b2f5c2a42bd"
+    },
+    "Apartment_release_work_seq107_4": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_seq107_4.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_seq107_4.npz",
+          "sha256": "f5ed6caaec91712f5cc47e49a8cf6d4160c63a700fd05462fd33dd844e76c7c6"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "159269bee751616c9a861d4e2a9f39cc9087b37ea561983a83c568adae7b596b",
+      "gt_sha256": "5d7d3bb4184f36de5daf4def4a2a6a91c36a6458ac980947ba4de1f322bce24a"
+    },
+    "Apartment_release_work_seq108_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_seq108_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_seq108_5.npz",
+          "sha256": "b48d3fec57648a7e8f3130ee5cd084672f4b1b6fa455d68d50157a1d3eb95bb6"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "7e1a56e2a1b7314055e52016d95f115ddc9716992fd39c8c0492223113642d6e",
+      "gt_sha256": "43c71a6a5488bcecd00a1a43d756bb34b76d5fb8a9454b56efe5d384b517a53b"
+    },
+    "Apartment_release_work_seq109_7": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_seq109_7.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_seq109_7.npz",
+          "sha256": "0cb94bd16465ab36e9c305de52eb063231deee4f697122025ccef37a8ae351e4"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "3bafe070e51e3374877f1b507c532b87a17a344a863e04d7be3f19abf6396e53",
+      "gt_sha256": "3d43e7933d4b581b12c6b8dc3adce3c6124f078fc53090290028278256a600bd"
+    },
+    "Apartment_release_work_seq140_1": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_seq140_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_seq140_1.npz",
+          "sha256": "7aca664643f8644257d1e9e2c1a0330a23b4028ec93cf43b92e1c23ac105b757"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "385819fa011b330450614b287fb30637f3d7aeab3e804419864be2019126dfbb",
+      "gt_sha256": "11a8de22eb74b73209a81d7ab6645d18ecb69e921cac3e1ca7a2b9e64f9cd00f"
+    },
+    "Apartment_release_work_skeleton_seq136_2": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_skeleton_seq136_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_skeleton_seq136_2.npz",
+          "sha256": "74be0b786e16a86aae6ff08b05b17c1f8934f0be1cefa252af1950c48bf797be"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "039fafd44b58e6ee9aca0549a7e053d70ce7fa4feeff682cc13a59762c4fd90e",
+      "gt_sha256": "4e0f91dc2636e5832494b30768b4d9825dac4f3a528d6e9f72d776d24498ccbb"
+    },
+    "Apartment_release_work_skeleton_seq138_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_skeleton_seq138_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_skeleton_seq138_3.npz",
+          "sha256": "ba117283896f596a031e69ba885a2eca75a09f4b4bcfad7ee707681f907e6386"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "a1d48a278f056a243ea4c67283e5f6aca79027df748c379dd60cd203f5d7c0e6",
+      "gt_sha256": "c22985f40abb6472fcaf26c2f9e8c01c738e5cb35eda32fa11e0ec888fe0a5c6"
+    },
+    "Apartment_release_work_skeleton_seq138_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Apartment_release_work_skeleton_seq138_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Apartment_release_work_skeleton_seq138_5.npz",
+          "sha256": "913868b4ce786113e2bff11a8a87c3e1bddc65ae228b282a60ecad2153ba0670"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "3c6f38a4669ba5b443f100337dbbe3657ab1967f5851a10c7191c397d04a1159",
+      "gt_sha256": "a3d47040bc2056243b074e0a68a4252fb6528f415133948311bf41881e9ebe54"
+    },
+    "Lite_release_recognition_BirdHouseToy_seq030_6": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_BirdHouseToy_seq030_6.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_BirdHouseToy_seq030_6.npz",
+          "sha256": "ef0d5da147b0a04df51e33555e1a71d311f0fe8b9874231046059ca289d4707e"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "ca754ea7e3e8fc11fd472773450774592696d089838ff0959dcfc7bd509baf02",
+      "gt_sha256": "0f658be5ca513c20462ad8ed0719557808d1bf0eb23231e75689f3f4bdfe369d"
+    },
+    "Lite_release_recognition_BlackCeramicBowl_seq033_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_BlackCeramicBowl_seq033_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_BlackCeramicBowl_seq033_3.npz",
+          "sha256": "1ebd0893ed2eef453086ae7205af9be467edd28684687fdebd28bb890f4f09cb"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "04b989854abc9b2bae1fe9dd2f6be78fab2a4f1506faf45e280b6b8d4b319423",
+      "gt_sha256": "87e4e8e02bfd734e796d97197b6273071152d23cc848711336efee7f871e4bb3"
+    },
+    "Lite_release_recognition_BookDeepLearning_seq032_1": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_BookDeepLearning_seq032_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_BookDeepLearning_seq032_1.npz",
+          "sha256": "c0b4cd4e5b94b0034f4c3e2f09e94b933f390e44412293e71cdd5246fe6443f6"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "865ac2bad04cc8724fd0437f67a5c74fcc0631d1489f2dd0c69c252b10f9809b",
+      "gt_sha256": "f5191a5d80d4c5c42465928aedaeb77c355a4f46b3f4bd887f6ab584d07eda74"
+    },
+    "Lite_release_recognition_BookDeepLearning_seq032_5": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_BookDeepLearning_seq032_5.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_BookDeepLearning_seq032_5.npz",
+          "sha256": "c9f61ffb225b2d503c70a64370aced5f981eb2422b6b5c924e82a4c5556aea0b"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "9d9fb3327e54f4dda31e3f1af68422363e3d01309bbb576dd946b192915e56eb",
+      "gt_sha256": "43e43fe1861be416d6c66a8eb1f88986038e9d140c30183f936c743289d875b6"
+    },
+    "Lite_release_recognition_DinoToy_seq031_3": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_DinoToy_seq031_3.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_DinoToy_seq031_3.npz",
+          "sha256": "575674210d004216c9c2db7cf760af9410a608332f9e970ab3368b8678e57de7"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "13c9f579494293db464a65c6dd8a7214b68f83389539cc68d8e55fb436d8c617",
+      "gt_sha256": "c00996f4d22d9093835dcfa39bcf7250d00276c9c2b02249d0a0aac005884f50"
+    },
+    "Lite_release_recognition_Flask_seq033_2": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_Flask_seq033_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_Flask_seq033_2.npz",
+          "sha256": "f67cd77d35a42650b4697a8a175c3be22c0d9e5fe6aa56a68f7b3ed5dc06ce4a"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "3a83688538802729e340bf5ad6935ef3be5773a8be005c40c7b37d17eb19bb98",
+      "gt_sha256": "809124cf353b5c1a3738a900ba23570cb133cfe2d1d00f806a1eea2d587e9810"
+    },
+    "Lite_release_recognition_GreenDecorationTall_seq031_6": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_GreenDecorationTall_seq031_6.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_GreenDecorationTall_seq031_6.npz",
+          "sha256": "bf87252ef50dc52d006ace5b1cf4ab7f51365cc093724860c01fbd8522616123"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "5a5f3521a4c7c828943c75af065ef6d09039a3cc525a1a7ea9bb9d5141201883",
+      "gt_sha256": "d732cb4596b934b1f7de5dac4d983b61998f678e9f458a29f82f183b32c5f304"
+    },
+    "Lite_release_recognition_WoodenBowl_seq032_1": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_WoodenBowl_seq032_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_WoodenBowl_seq032_1.npz",
+          "sha256": "39450c588f32b9fc18cd67a23737e34e0c28b5a7275ee4ebf4f63f18486b3c4c"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "9f7d76f40464e096471739017bd16ba6a4f3ea562f408380599621cbac23c6dc",
+      "gt_sha256": "9bffe50099b0a8f75449992730ef6d0a10f5d4a1bd77dc6b2f1f7d40fbe05edb"
+    },
+    "Lite_release_recognition_WoodenBoxSmall_seq031_2": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_WoodenBoxSmall_seq031_2.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_WoodenBoxSmall_seq031_2.npz",
+          "sha256": "0ea1e035d0a74e34bf15fac61a67312dd528549a25138b8f7d1d3658f5330ab4"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "53fbc3c043371eb3f88298dffb71f13963aa6839afc8982ee0d6968f5281df13",
+      "gt_sha256": "4916a4cd3ce18d423fd3c4864a321bb8854e795a2b99de9fb87cee4cd9d7d3f7"
+    },
+    "Lite_release_recognition_WoodenBoxSmall_seq033_1": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_WoodenBoxSmall_seq033_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_WoodenBoxSmall_seq033_1.npz",
+          "sha256": "1bd7d2fdedcc4a0e3164d02b11802d73ad17bda08b8f48999c8e401ae36b95a0"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "5af39148e0a495761a027f5516f9b79aaa97e17a4ed045d57b4c7636ec2b322d",
+      "gt_sha256": "50639f08ca34a40389aa997694713341ea9b74fee384be7728d0e4ed825797b9"
+    },
+    "Lite_release_recognition_WoodenFork_seq032_1": {
+      "path": "raw/test/tapvid3d/adt/minival/Lite_release_recognition_WoodenFork_seq032_1.npz",
+      "source_files": [
+        {
+          "path": "raw/test/tapvid3d/adt/minival/tmp/Lite_release_recognition_WoodenFork_seq032_1.npz",
+          "sha256": "1f9ded9ed630ba96f356f2289d4dd5fce588a6f1cfacbb7a8d41c6e83ba81db2"
+        }
+      ],
+      "rgb_provenance": "generated annotation+means checked",
+      "input_sha256": "c5bc53d0ac1db11d9af95aff361b2d621457f2778234e061d91e6042acd6acec",
+      "gt_sha256": "b06f0e59d80505c3bd993d9c824183600b8c23b574ea0f151de2dbf7f0bda3fd"
+    }
+  },
+  "source_manifest_sha256": "5c8d8a5fb5538f554bb9bc765ac3a05395e07c9e48cbb03dc5eba0b20c0bdf6d",
+  "loader_sha256": "176c15e5be53e78a8f6ca811ec0d527e4786b7513733ab51f81e0c73bf9ba96f",
+  "authority": "published archive/annotation or prior approved downloaded-file hashes; not self-declared formal metadata"
+}

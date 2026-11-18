@@ -1,0 +1,24 @@
+utils3d:
+  repo: EasternJournalist/utils3d
+  commit: d3a577acf0a9ad7e513a1416449a07b6f47d967f
+  role: SpatialTrackerV2/Track4World geometry utilities
+  local: ~/.cache/flow_labeling/dependencies/utils3d
+dinov2:
+  repo: facebookresearch/dinov2
+  commit: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+  role: code-only backbone construction, pretrained=False, full existing DAv1/MoGe weights loaded strictly
+  local: ~/.cache/flow_labeling/dependencies/dinov2
+nvcc:
+  version: 12.4.131
+  source: https://conda.anaconda.org/nvidia/linux-64/cuda-nvcc-12.4.131-0.tar.bz2
+  bytes: 65674958
+  sha256: 8342cc8ca1d82923bf46ee42f6f61e53b7b0f16cc5189573259ab9a655b78997
+  local: ~/.cache/flow_labeling/toolchains/cuda-12.4
+  system_changes: false
+cccl:
+  package: nvidia-cuda-cccl-cu12
+  version: 12.4.127.post1
+  note: base12.4.127 wheel omitted nv/target; post1 required for native compilation
+torch_scatter:
+  version: 2.1.2+pt24cu124
+  source: https://data.pyg.org/whl/torch-2.4.0+cu124.html

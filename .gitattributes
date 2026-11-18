@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve pinned manifest bytes and tab-delimited empty fields.
+metadata/** -text
+metadata/*.tsv -whitespace
+src/flowbench/datasets/__init__.py -text
