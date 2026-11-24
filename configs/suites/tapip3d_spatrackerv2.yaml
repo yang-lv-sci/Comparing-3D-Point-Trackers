@@ -1,0 +1,32 @@
+# Two trackers, five audited public columns. The DR candidate is not approved.
+models: [tapip3d, spatrackerv2]
+domains: [adt, interaction, objects, embodied, po]
+metrics:
+  # Ten required accuracy and diagnostic metrics.
+  - apd3d
+  - epe3d
+  - mse_pos_xyz
+  - rmse_pos_3d
+  - fde3d
+  - mse_pos_xyz_terminal
+  - p50
+  - p90
+  - flow_epe3d
+  - mse_flow_xyz
+  # Measured inference costs.
+  - seconds_per_video
+  - peak_vram_bytes
+  # N/A with reason when native visibility or the scoring protocol is unavailable.
+  - aj3d
+  - oa
+protocols:
+  adt: tapvid3d_median_depth_adaptive
+  interaction: tapip3d_compatible
+  objects: tapip3d_compatible
+  embodied: tapip3d_compatible
+  po: arrow_worldtrack_median
+formal_results_require:
+  - complete_expected_sequence_coverage
+  - verified_source_and_weight_identity
+  - official_metric_parity
+  - no_synthetic_or_smoke_inputs

@@ -44,6 +44,8 @@ def parser():
     efficiency=subs.add_parser('efficiency');efficiency.add_argument('--run-id',required=True);efficiency.add_argument('--datasets',default='po')
     prepare=subs.add_parser('prepare');prepare.add_argument('--scope',choices=('all','train','test'),default='all');prepare.add_argument('--execute',action='store_true')
     run=commands.add_parser('run'); run.add_argument('--suite',default='public_baselines'); run.add_argument('--models'); run.add_argument('--datasets'); run.add_argument('--run-id'); run.add_argument('--resume',action='store_true'); run.add_argument('--limit',type=int);run.add_argument('--dry-run',action='store_true')
+    run.add_argument('--calibrate-only',action='store_true',help='run seven timing cases within the full two-tracker suite, then stop')
+    run.add_argument('--eta-reference',type=Path,help='timing-panel JSON with successful task wall times from the same hardware')
     infer=commands.add_parser('infer'); infer.add_argument('--model',choices=MODEL_IDS,required=True); infer.add_argument('--dataset',choices=DOMAINS,required=True); infer.add_argument('--sequence',required=True); infer.add_argument('--smoke',action='store_true'); infer.add_argument('--run-id',default='single-sequence')
     score=commands.add_parser('score'); score.add_argument('--run',required=True);score.add_argument('--suite')
     report=commands.add_parser('report'); report.add_argument('--run',required=True); report.add_argument('--formats',default='csv,md,tex')
@@ -79,14 +81,23 @@ def main(argv=None):
             from .suite import load_suite
             from .datasets.evaluation_sources import audit_evaluation_sources
             resolved=load_suite(args.suite).resolve(models=args.models,domains=args.datasets,limit=args.limit)
+            if args.calibrate_only:
+                from .evaluation.runner import require_calibration_scope
+                require_calibration_scope(resolved)
+                if not args.dry_run and not args.run_id:
+                    raise ValueError('calibration requires an explicit --run-id for full-run resume')
             audit=audit_evaluation_sources(settings,resolved['domains'])
             if args.dry_run:
                 result={'status':'ready','will_run_inference':False,'suite':resolved,'source_audit':audit,
                     'expected_video_tasks':len(resolved['models'])*sum(min(row['expected_sequences'],args.limit) if args.limit else row['expected_sequences'] for row in audit.values())}
+                if args.calibrate_only:
+                    from .evaluation.runner import CALIBRATION_CASES
+                    result['calibration_tasks']=len(CALIBRATION_CASES)
                 code=0
             else:
                 from .evaluation.runner import run_suite
-                result=run_suite(settings,run_id=args.run_id,resume=args.resume,suite_snapshot=resolved,source_audit=audit)
+                result=run_suite(settings,run_id=args.run_id,resume=args.resume,suite_snapshot=resolved,source_audit=audit,
+                                 calibrate_only=args.calibrate_only,eta_reference=args.eta_reference)
                 code=0 if all(r['status']=='success' for r in result['records']) else 2
         elif args.command=='infer':
             run=validate_run_id(args.run_id);root=settings.runs_root/run

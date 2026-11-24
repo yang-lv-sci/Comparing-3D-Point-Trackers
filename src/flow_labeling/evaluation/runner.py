@@ -1,9 +1,12 @@
 """Sequential isolated workers and resumable per-sequence prediction/scoring tasks."""
+from contextlib import nullcontext
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 from ..inference.adapters.base import Blocked
@@ -50,6 +53,23 @@ def model_identity(settings, model, *, verify_content=True):
             'shared_code':{relative:implementation_digest(path) for relative,path in shared_files.items()}}
 
 
+def run_worker_process(command, *, env, log, timeout):
+    """On WSL/Linux, a worker and its geometry children own one process group."""
+    with subprocess.Popen(command, cwd=PROJECT_ROOT, env=env, stdout=log,
+                          stderr=subprocess.STDOUT, start_new_session=True) as worker:
+        try:
+            return worker.wait(timeout=timeout)
+        except BaseException:
+            # subprocess.run's timeout kills only the leader. Signal its own
+            # group before reaping it, rather than searching by process name.
+            try:
+                os.killpg(worker.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass  # The group already exited.
+            worker.wait()
+            raise
+
+
 def checked_worker_response(returncode,response):
     if returncode and response.get('status')=='success':
         raise Blocked('failed','Worker crashed despite a stale success response (exit '+str(returncode)+')')
@@ -68,7 +88,7 @@ def guard_rescore(sample,identity,directory,status):
 def run_one(settings, model_name, domain, path, directory, *, smoke=False, resume=True, expected_sequences=None,metrics=None):
     model=settings.models[model_name]; directory=Path(directory); directory.mkdir(parents=True,exist_ok=True)
     status={'model':model_name,'domain':domain,'sequence':Path(path).stem,'kind':'smoke' if smoke else 'formal',
-            'expected_sequences':expected_sequences,'status':'failed','source':str(path)}
+            'expected_sequences':expected_sequences,'status':'failed','source':str(path),'prediction_reused':False}
     try:
         if not smoke:
             from ..datasets.provenance import index_path
@@ -98,7 +118,8 @@ def run_one(settings, model_name, domain, path, directory, *, smoke=False, resum
         identity=model_identity(settings,model,verify_content=not smoke)
         status['model_identity']=identity
         signature=inference_signature(sample,identity)
-        if not (resume and valid_prediction(directory,signature)):
+        status['prediction_reused']=bool(resume and valid_prediction(directory,signature))
+        if not status['prediction_reused']:
             diagnostic=check_model(settings,model)
             if diagnostic['status']!='ready' and not (smoke and diagnostic['status']=='source_unverified'):
                 raise Blocked(diagnostic['status'],json.dumps(diagnostic,ensure_ascii=False))
@@ -109,12 +130,16 @@ def run_one(settings, model_name, domain, path, directory, *, smoke=False, resum
             atomic_json(directory/'request.json',request)
             from ..inference.runtime import offline_environment
             env=offline_environment(dict(os.environ,PYTHONPATH=str(PROJECT_ROOT/'src')))
+            timeout = model.options.get('timeout', 7200)
             with (directory/'worker.log').open('w') as log:
-                process=subprocess.run([str(model.python_executable),'-m','flow_labeling.inference.worker',str(directory/'request.json')],
-                    cwd=PROJECT_ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=model.options.get('timeout',7200))
+                try:
+                    returncode = run_worker_process([str(model.python_executable), '-m', 'flow_labeling.inference.worker',
+                        str(directory/'request.json')], env=env, log=log, timeout=timeout)
+                except subprocess.TimeoutExpired as error:
+                    raise Blocked('timeout', f'Worker timed out after {timeout} seconds; its process group was stopped. See worker.log.') from error
             if not (directory/'response.json').exists():raise Blocked('failed','Worker exited without response; see worker.log')
             response=json.loads((directory/'response.json').read_text())
-            checked_worker_response(process.returncode,response)
+            checked_worker_response(returncode,response)
             prediction=Prediction.load(directory/'worker_output.npz')
             prediction.metadata.update(frame_ids=sample.frame_ids.tolist(),point_ids=sample.point_ids.tolist(),
                 query_sha256=hashlib.sha256(sample.queries.tobytes()).hexdigest())
@@ -132,9 +157,97 @@ def run_one(settings, model_name, domain, path, directory, *, smoke=False, resum
     return status
 
 
-def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resume=False, limit=None,suite_snapshot=None,source_audit=None):
+CALIBRATION_CASES = (
+    ('spatrackerv2', 'adt', 'Apartment_release_clean_seq140_3'),
+    *((model, 'embodied', seq) for seq in ('0604', '6004', '1800')
+      for model in ('tapip3d', 'spatrackerv2')),
+)
+
+
+def is_full_two_tracker_suite(suite):
+    return bool(suite and suite.get('limit') is None
+                and set(suite['models']) == {'tapip3d', 'spatrackerv2'}
+                and set(suite['domains']) == {'adt', 'interaction', 'objects', 'embodied', 'po'})
+
+
+def require_calibration_scope(suite):
+    if not is_full_two_tracker_suite(suite):
+        raise ValueError('calibration requires the full two-tracker suite without --limit')
+
+
+@dataclass(frozen=True)
+class EvaluationCase:
+    model: str
+    domain: str
+    path: Path | None
+    expected: int | None
+    entry: dict | None = None
+
+    @property
+    def key(self):
+        return self.model, self.domain, self.path.stem if self.path is not None else ''
+
+
+def evaluation_cases(settings, models, domains, limit, entries):
+    cases = []
+    for domain in domains:
+        if entries is not None:
+            files = []
+            for sequence, entry in sorted(entries[domain].items()):
+                path = settings.resource_root / entry['path']
+                # Dataset readers and verification identify the sample by its path stem.
+                if path.stem != sequence:
+                    raise ValueError(f'frozen sequence ID differs from input basename: {domain}/{sequence} vs {path.stem}')
+                files.append((path, entry))
+            expected = len(files)
+        else:
+            from ..datasets.provenance import expected_sequence_ids
+            files = [(path, None) for path in domain_files(settings, domain)]
+            frozen_ids = expected_sequence_ids(settings.runtime_root, domain)
+            expected = len(frozen_ids) or (50 if domain in {'adt', 'po', 'dr'} else None)
+        cases.append((domain, expected, files[:limit] if limit else files))
+    return [EvaluationCase(model, domain, path, expected, entry)
+            for model in models for domain, expected, files in cases
+            for path, entry in (files or [(None, None)])]
+
+
+def suite_progress(settings, root, cases, *, resume, calibrate_only, eta_reference, scope):
+    from .progress import RunProgress, load_reference, timing_group
+    groups = {'/'.join(case.key): timing_group(case.model, case.domain, case.entry, settings.resource_root)
+              for case in cases}
+    rates = load_reference(eta_reference, groups) if eta_reference is not None else {}
+    path = root/'progress.json'
+    progress_identity = hashlib.sha256(json.dumps({'run_directory': str(root.resolve()),
+        'scope': scope, 'groups': groups}, sort_keys=True).encode('utf-8')).hexdigest()
+    previous = json.loads(path.read_text(encoding='utf-8')) if resume and path.is_file() else None
+    if previous is not None:
+        if not isinstance(previous, dict) or previous.get('version') != 1:
+            raise ValueError('unsupported saved evaluation progress format')
+        if previous.get('identity') != progress_identity:
+            raise ValueError('saved progress belongs to another run or frozen suite')
+    return RunProgress(path, groups, rates, previous=previous, identity=progress_identity,
+                       phase='calibrating' if calibrate_only else 'running')
+
+
+def dispatch_suite_case(settings, root, case, *, resume, metrics):
+    model, domain, sequence = case.key
+    if case.path is not None:
+        return run_one(settings, model, domain, case.path, root/model/domain/sequence,
+                       resume=resume, expected_sequences=case.expected, metrics=metrics)
+    row = {'model':model,'domain':domain,'kind':'formal','status':'dataset_not_ready',
+           'reason':'No prepared dataset files','expected_sequences':case.expected}
+    atomic_json(root/model/domain/'status.json', row)
+    return row
+
+
+def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resume=False, limit=None,
+              suite_snapshot=None, source_audit=None, calibrate_only=False, eta_reference=None):
+    if calibrate_only:
+        require_calibration_scope(suite_snapshot)
+        if not run_id:
+            raise ValueError('calibration requires an explicit --run-id for full-run resume')
     run_id=validate_run_id(run_id or datetime.now(timezone.utc).strftime('baselines-%Y%m%dT%H%M%SZ'))
-    root=settings.runs_root/run_id;records=[]
+    root=settings.runs_root/run_id;records=[];entries=None
     if suite_snapshot is not None:
         models=suite_snapshot['models'];domains=suite_snapshot['domains'];limit=suite_snapshot.get('limit')
         identity={k:suite_snapshot.get(k) for k in ('models','domains','metrics','protocols','limit')}
@@ -147,24 +260,54 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
             if old.get('source_audit')!=source_audit:raise ValueError('run ID dataset split identities changed; use a new run ID')
         from ..datasets.evaluation_sources import audited_sequences
         entries={domain:audited_sequences(settings,domain,source_audit[domain]['frozen_manifest_sha256'])['sequences'] for domain in domains}
+    cases=evaluation_cases(settings,models,domains,limit,entries)
+    selected=cases
+    if calibrate_only:
+        if (root/'run.json').exists():
+            raise ValueError('this run already has a finalized manifest; resume the full run instead')
+        by_key={case.key:case for case in cases}
+        if not all(key in by_key for key in CALIBRATION_CASES):
+            raise ValueError('calibration cases are missing from the frozen suite')
+        selected=[by_key[key] for key in CALIBRATION_CASES]
+    progress = None
+    metrics = None
+    if suite_snapshot is not None:
+        metrics = suite_snapshot['metrics']
+        progress = suite_progress(settings, root, cases, resume=resume,
+                                  calibrate_only=calibrate_only, eta_reference=eta_reference,
+                                  scope={'suite': identity, 'source_audit': source_audit})
+        if is_full_two_tracker_suite(suite_snapshot) and not calibrate_only:
+            missing = [group for group, rate in progress.snapshot()['timing_groups'].items()
+                       if rate['seconds_per_task'] is None]
+            if missing:
+                raise ValueError('full run ETA is missing timing groups: ' + ', '.join(missing)
+                                 + '; use --eta-reference and calibrate under the same run ID with --resume')
         atomic_json(config_path,{'suite':suite_snapshot,'source_audit':source_audit})
-    for model in models:
-        for domain in domains:
-            if suite_snapshot is not None:
-                files=[settings.resource_root/entry['path'] for _,entry in sorted(entries[domain].items())]
-                expected=len(files)
-            else:
-                files=domain_files(settings,domain)
-                from ..datasets.provenance import expected_sequence_ids
-                frozen_ids=expected_sequence_ids(settings.runtime_root,domain)
-                expected=len(frozen_ids) or (50 if domain in {'adt','po','dr'} else None)
-            if not files:
-                row={'model':model,'domain':domain,'kind':'formal','status':'dataset_not_ready','reason':'No prepared dataset files','expected_sequences':expected}
-                atomic_json(root/model/domain/'status.json',row); records.append(row); continue
-            for path in (files[:limit] if limit else files):
-                records.append(run_one(settings,model,domain,path,root/model/domain/path.stem,resume=resume,expected_sequences=expected,
-                    metrics=suite_snapshot['metrics'] if suite_snapshot else None))
-    manifest={'run_id':run_id,'records':records,'models':list(models),'domains':list(domains)}
-    if suite_snapshot is not None:manifest.update(suite=suite_snapshot,source_audit=source_audit)
-    atomic_json(root/'run.json',manifest)
+        progress.publish()
+    try:
+        with progress.heartbeat() if progress is not None else nullcontext():
+            for case in selected:
+                if progress is not None:
+                    progress.begin('/'.join(case.key))
+                    progress.publish()
+                row = dispatch_suite_case(settings, root, case, resume=resume, metrics=metrics)
+                records.append(row)
+                if progress is not None:
+                    progress.finish(row)
+                    progress.publish()
+        manifest={'run_id':run_id,'records':records,'models':list(models),'domains':list(domains)}
+        if suite_snapshot is not None:manifest.update(suite=suite_snapshot,source_audit=source_audit)
+        failed = any(row['status'] != 'success' for row in records)
+        if calibrate_only:
+            phase = 'calibration_failed' if failed else 'calibrated'
+            manifest['phase'] = phase
+        else:
+            phase = 'incomplete' if failed else 'completed'
+            atomic_json(root/'run.json',manifest)
+    except BaseException:
+        if progress is not None:
+            progress.publish('interrupted')
+        raise
+    if progress is not None:
+        progress.publish(phase)
     return manifest
