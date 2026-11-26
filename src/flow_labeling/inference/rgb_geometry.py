@@ -14,26 +14,42 @@ from .adapters.base import Blocked,child_python_offline
 
 def geometry_commands(context,work,resolution):
     source=context.source/'third_party/megasam'
+    bounded=context.options.get('bounded_megasam', False)
+    native_attention=context.options.get('unidepth_native_attention', False)
+    if type(bounded) is not bool or type(native_attention) is not bool:
+        raise ValueError('bounded_megasam and unidepth_native_attention must be booleans')
+    scripts=Path(__file__).parent
     def command(script,args,pythonpath):
         return {'script':str(script),'args':args,'pythonpath':str(pythonpath),'cwd':str(work)}
+    unidepth=source/'UniDepth/scripts/demo_mega-sam.py'
+    unidepth_args=['--scene-name','test','--img-path','images/test','--outdir','UniDepth/outputs']
+    if native_attention:
+        unidepth,unidepth_args=scripts/'unidepth_native_attention.py',[str(unidepth),*unidepth_args]
     result=[
         command(source/'Depth-Anything/run_videos.py',['--encoder','vitl','--localhub','--load-from',str(context.weight('geometry/DepthAnythingV1/checkpoints/depth_anything_vitl14.pth')),
             '--img-path','images/test','--outdir','Depth-Anything/video_visualization/test'],source/'Depth-Anything'),
-        command(source/'UniDepth/scripts/demo_mega-sam.py',['--scene-name','test','--img-path','images/test','--outdir','UniDepth/outputs'],source/'UniDepth')]
+        command(unidepth,unidepth_args,source/'UniDepth')]
     mode=context.options.get('depth_model','dav1')
     depth_dir='Depth-Anything/video_visualization'
     if mode=='moge':
         result.append(command(source/'MoGe/run_videos.py',['--img-path','images/test','--outdir','MoGe/video_visualization/test','--fov_x',''],source/'MoGe'))
         depth_dir='MoGe/video_visualization'
     elif mode!='dav1':raise Blocked('protocol_unsupported','Audited geometry supports dav1 or moge only')
+    camera_args=[str(source/'camera_tracking_scripts/test_demo.py')]
+    if bounded:
+        camera_args.append('--flow-labeling-bounded-geometry')
+    cvd=source/'cvd_opt/cvd_opt.py'
+    cvd_args=['--scene_name','test','--w_grad','2.0','--w_normal','5.0']+(['--freeze_shift'] if mode=='moge' else [])
+    if bounded:
+        cvd,cvd_args=scripts/'cvd_bounded.py',[str(cvd),*cvd_args]
     result.extend([
-        command(Path(__file__).with_name('megasam_camera.py'),[str(source/'camera_tracking_scripts/test_demo.py'),
+        command(scripts/'megasam_camera.py',[*camera_args,
             '--datapath=images/test','--weights='+str(context.weight('geometry/megasam_final.pth')),
             '--scene_name','test','--mono_depth_path','Depth-Anything/video_visualization','--metric_depth_path','UniDepth/outputs',
             '--disable_vis','--fov_x','','--depth_for_cvd',depth_dir,'--resolution',str(resolution)],source),
         command(source/'cvd_opt/preprocess_flow.py',['--datapath=images/test','--model='+str(context.weight('geometry/raft-things.pth')),
             '--scene_name','test','--mixed_precision','--resolution',str(resolution)],source),
-        command(source/'cvd_opt/cvd_opt.py',['--scene_name','test','--w_grad','2.0','--w_normal','5.0']+(['--freeze_shift'] if mode=='moge' else []),source)])
+        command(cvd,cvd_args,source)])
     return result
 
 
@@ -63,6 +79,14 @@ def estimate_rgb_geometry(context,video):
         for index,rgb in enumerate(video):Image.fromarray(rgb).save(images/f'{index:08d}.jpg')
         from .runtime import offline_environment
         env=offline_environment(dict(os.environ,HF_HUB_CACHE=str(cache),FLOW_LABELING_DINOV2_SOURCE=str(dependency)))
+        if str(context.device).startswith('cuda'):
+            from .inference_cost import _cuda_gpu_identity
+            _,gpu_uuid=_cuda_gpu_identity(context.device)
+            # A child using logical cuda:0 then uses the same GPU as the parent.
+            env['CUDA_VISIBLE_DEVICES']=gpu_uuid
+        if context.options.get('unidepth_native_attention') is True:
+            env.update(XFORMERS_DISABLED='1', XFORMERS_FORCE_DISABLE_TRITON='1',
+                       XFORMERS_ENABLE_TRITON='0', WANDB_MODE='disabled')
         for step in geometry_commands(context,work,video.shape[1]*video.shape[2]):
             subprocess.run([str(launcher),step['script'],*step['args']],cwd=work,
                 env={**env,'PYTHONPATH':os.pathsep.join([step['pythonpath'],

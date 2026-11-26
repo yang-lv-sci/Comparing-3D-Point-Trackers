@@ -1,5 +1,6 @@
 """Launch the pinned MegaSaM camera script with bounded correlation and BA scratch."""
 import argparse
+from contextlib import contextmanager
 from pathlib import Path
 import runpy
 import sys
@@ -113,12 +114,55 @@ def bounded_corr_index_forward(native,volume,coords,radius,*,index_limit=INDEX_L
     return [torch.cat(batches,dim=0)]
 
 
+@contextmanager
+def bounded_graph_storage(enabled):
+    if not enabled:
+        yield
+        return
+    import factor_graph as graph_module
+    from droid_frontend import DroidFrontend
+    from modules.corr import CorrBlock
+    from trajectory_filler import PoseTrajectoryFiller
+
+    # This child inherits only the pinned upstream PYTHONPATH. Load our
+    # adjacent compatibility helpers without changing that search order.
+    here = Path(__file__).parent
+    make_cat = runpy.run_path(str(here/'trajectory_corr.py'))['make_cat']
+    install_net = runpy.run_path(str(here/'megasam_net_storage.py'))['install']
+    install_front = runpy.run_path(str(here/'megasam_paged_frontend.py'))['install_frontend']
+    orig_net = install_net(graph_module.FactorGraph)
+    orig_front = DroidFrontend.__call__
+    orig_fill = PoseTrajectoryFiller._PoseTrajectoryFiller__fill
+    orig_cat = CorrBlock.cat
+
+    def fill(filler, *args, **kwargs):
+        CorrBlock.cat = make_cat(orig_cat)
+        try:
+            return orig_fill(filler, *args, **kwargs)
+        finally:
+            CorrBlock.cat = orig_cat
+
+    try:
+        install_front(DroidFrontend, graph_module, CorrBlock)
+        PoseTrajectoryFiller._PoseTrajectoryFiller__fill = fill
+        yield
+    finally:
+        for name, method in orig_net.items():
+            setattr(graph_module.FactorGraph, name, method)
+        DroidFrontend.__call__ = orig_front
+        PoseTrajectoryFiller._PoseTrajectoryFiller__fill = orig_fill
+
+
 def main():
     # Preserve native BA progress lines even when the outer worker times out
     # with stdout redirected to a file.
     sys.stdout.reconfigure(line_buffering=True)
     script=Path(sys.argv[1]).resolve()
-    sys.argv = [str(script), *bounded_camera_args(sys.argv[2:])]
+    args=sys.argv[2:]
+    bounded='--flow-labeling-bounded-geometry' in args
+    if bounded:
+        args.remove('--flow-labeling-bounded-geometry')
+    sys.argv = [str(script), *bounded_camera_args(args)]
     print(f'MegaSaM GPU frame buffer: {sys.argv[-1]} slots', flush=True)
     sys.path[0]=str(script.parent)
     # Match test_demo.py's import path before loading its pinned DepthVideo.
@@ -155,7 +199,8 @@ def main():
     DepthVideo.__init__ = depth_video_init
     droid_backends.corr_index_forward=forward
     try:
-        runpy.run_path(str(script),run_name='__main__')
+        with bounded_graph_storage(bounded):
+            runpy.run_path(str(script),run_name='__main__')
     finally:
         droid_backends.corr_index_forward=native
         DepthVideo.__init__ = native_depth_video_init

@@ -16,22 +16,22 @@ def execute(request):
         import torch
         samples=[SequenceInput.load(Path(path)) for path in request['inputs']]
         validate_manifest(samples)
-        gpu=torch.cuda.get_device_name()
+        gpu=torch.cuda.get_device_name(context.device)
         expected='4090' if request['device_profile']=='rtx4090' else 'B300'
         if expected not in gpu:
             raise Blocked('protocol_unsupported','requested hardware '+expected+' but found '+gpu)
         with offline_guard():
             from .inference_cost import DeviceMeter
-            adapter=adapter_class(request['model'])(context);meter=DeviceMeter()
+            adapter=adapter_class(request['model'])(context);meter=DeviceMeter(context.device)
             adapter.load()
-            result=measure(adapter,samples,sync=torch.cuda.synchronize,meter=meter)
-        result.update(status='success',gpu=gpu,torch=torch.__version__)
+            result=measure(adapter,samples,sync=lambda:torch.cuda.synchronize(meter.device),meter=meter)
+        result.update(status='success',gpu=gpu,gpu_uuid=meter.uuid,torch=torch.__version__)
         return result
     sample=SequenceInput.load(Path(request['input']))
     with offline_guard():
         adapter=adapter_class(request['model'])(context)
         from .inference_cost import DeviceMeter
-        meter=DeviceMeter()
+        meter=DeviceMeter(context.device)
         print('phase=load_start model='+request['model'],flush=True)
         adapter.load()
         print('phase=load_done',flush=True)
@@ -43,7 +43,8 @@ def execute(request):
         prediction.metadata['runtime']={'python':platform.python_version(),
             'packages':{name:importlib.metadata.version(name) for name in ('torch','numpy','Pillow','safetensors')}}
         import torch
-        if torch.cuda.is_available():prediction.metadata['runtime'].update(gpu=torch.cuda.get_device_name(),cuda=torch.version.cuda)
+        if torch.cuda.is_available():
+            prediction.metadata['runtime'].update(gpu=torch.cuda.get_device_name(meter.device),gpu_uuid=meter.uuid,cuda=torch.version.cuda)
         prediction.save(Path(request['output']))
     return {'status':'success','metadata':prediction.metadata,'coordinate_frame':prediction.coordinate_frame}
 

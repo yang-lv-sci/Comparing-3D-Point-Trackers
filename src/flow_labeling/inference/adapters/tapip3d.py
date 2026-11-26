@@ -61,8 +61,10 @@ class TapipAdapter(Adapter):
         depth,K,c2w=estimate_rgb_geometry(self.context,video)
         xyz=lift_queries(queries,depth,K,c2w)
         device=self.context.device
-        with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
-            tracks,visible=inference(model=self.model,video=torch.from_numpy(video.copy()).permute(0,3,1,2).float().to(device)/255,
+        from ..tapip_tracking_memory import tracking_inference
+        with torch.inference_mode(), torch.autocast('cuda',dtype=torch.bfloat16), \
+                tracking_inference(inference,video.shape,self.context.options) as track:
+            tracks,visible=track(model=self.model,video=torch.from_numpy(video.copy()).permute(0,3,1,2).float().to(device)/255,
                 depths=torch.as_tensor(depth,device=device),intrinsics=torch.as_tensor(K,device=device),
                 extrinsics=torch.as_tensor(np.linalg.inv(c2w).copy(),device=device),query_point=torch.as_tensor(xyz,dtype=torch.float32,device=device),
                 num_iters=self.context.options.get('num_iters',6),grid_size=self.context.options.get('support_grid_size',16))

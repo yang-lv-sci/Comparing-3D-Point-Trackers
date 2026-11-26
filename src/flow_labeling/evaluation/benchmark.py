@@ -54,7 +54,7 @@ def measure(adapter, samples, *, sync, clock=time.perf_counter, memory_read=None
 def benchmark_worker(settings,model_name,manifest_path,profile):
     import json,os,subprocess
     from pathlib import Path
-    from ..config import PROJECT_ROOT
+    from ..config import PROJECT_ROOT, model_resources
     from ..storage import atomic_json,validate_run_id
     model=settings.models[model_name]
     from ..datasets.provenance import verify_benchmark_manifest
@@ -70,7 +70,7 @@ def benchmark_worker(settings,model_name,manifest_path,profile):
     run_id=validate_run_id(manifest['run_id'])
     output=settings.runs_root/run_id/'efficiency'/profile/model_name
     output.mkdir(parents=True,exist_ok=True)
-    request={'mode':'benchmark','model':model_name,'source':str(model.source),'resource_root':str(settings.resource_root),
+    request={'mode':'benchmark','model':model_name,'source':str(model.source),'resource_root':str(model_resources(settings)),
         'inputs':paths,'device_profile':profile,'options':{**model.options,'use_geometry_cache':False},
         'response':str(output/'response.json')}
     atomic_json(output/'request.json',request)

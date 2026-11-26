@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import subprocess
 
+from ..config import model_resources
+
 
 def has_source_changes(status):
     for line in status.splitlines():
@@ -36,8 +38,9 @@ def source_identity(model):
 
 def check_model(settings, model, *, probe_environment=True):
     missing=[]
+    assets=model_resources(settings)
     for row in model.weights:
-        path=settings.resource_root/row['relative_path']
+        path=assets/row['relative_path']
         if not path.is_file() or path.stat().st_size!=int(row['bytes']):
             missing.append(row['relative_path'])
     source=source_identity(model) if model.source.is_dir() else {'verified':False,'reason':'source absent'}
@@ -66,4 +69,5 @@ def check_model(settings, model, *, probe_environment=True):
 
 def doctor(settings, names):
     return {'models':{name:check_model(settings,settings.models[name]) for name in names},
-            'resource_root':str(settings.resource_root),'cuda_execution':'not attempted by doctor'}
+            'resource_root':str(settings.resource_root),'model_resource_root':str(model_resources(settings)),
+            'cuda_execution':'not attempted by doctor'}

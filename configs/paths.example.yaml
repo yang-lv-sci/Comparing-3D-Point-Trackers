@@ -1,6 +1,10 @@
 # Copy to configs/paths.wsl.yaml and edit the resource paths before running.
 # Run from the repository root so ./metadata resolves to the version manifests.
 resource_root: /data/flow_labeling
+# Optional for read-only evaluation data: keep model assets and writes separate.
+# model_resource_root: /data/flow_labeling_assets  # contains weights/ and integrity records
+# input_cache_root: /scratch/flow_labeling/inputs  # writable RGB/query bundles
+# runs_root: /scratch/flow_labeling/runs
 runtime_root: ~/.cache/flow_labeling
 metadata_root: ./metadata
 reports_root: ./results
@@ -13,3 +17,10 @@ models:
     options:
       depth_model: dav1
       hf_cache: ~/.cache/flow_labeling/hf
+      # bounded_megasam: true
+      # unidepth_native_attention: true
+      # managed_allocator_library: /path/to/tapip_managed_allocator.so
+      # managed_allocator_sha256: <sha256-of-that-library>
+  # spatrackerv2:
+  #   options:
+  #     offload_front: true

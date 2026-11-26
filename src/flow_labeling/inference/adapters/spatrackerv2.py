@@ -154,6 +154,31 @@ def decode_depth_taps(native, saved, images, patch_start_idx, frames_chunk_size=
     return torch.cat(depth, dim=1), torch.cat(conf, dim=1)
 
 
+def _query_rank_safe_forward_source(source):
+    """Keep one uncertainty value per query, including a singleton window."""
+    from textwrap import dedent
+
+    source = dedent(source)
+    native = 'pts_q_unc = sample_features5d(unc_metric[None], pts_q).squeeze()'
+    if source.count(native) != 1:
+        raise ValueError('unexpected pinned SpatialTrackerV2 query confidence selection')
+    # A scalar boolean index adds a dimension to pts_q; a length-one mask
+    # instead selects only along its actual query axis.
+    return source.replace(native, native.replace('.squeeze()', '.reshape(pts_q.shape[2])'), 1)
+
+
+def _configure_query_rank(tracker):
+    from inspect import getsource
+    from types import MethodType
+
+    stream = tracker.spatrack
+    native = stream.forward.__func__
+    source = _query_rank_safe_forward_source(getsource(native))
+    patched = {}
+    exec(compile(source, '<SpatialTrackerV2 query-rank-safe forward>', 'exec'), native.__globals__, patched)
+    stream.forward = MethodType(patched['forward'], stream)
+
+
 def _configure_tracker_memory(tracker, chunk_size):
     from functools import partial
     from inspect import getsource
@@ -229,6 +254,7 @@ class SpaTrackerAdapter(Adapter):
         if type(chunk_size) is not int or not 1 <= chunk_size <= 4096:
             raise ValueError('tracker_point_batch must be an integer in 1..4096')
         _configure_tracker_memory(self.tracker, chunk_size)
+        _configure_query_rank(self.tracker)
         self.parameter_count=parameters(self.front,self.tracker.spatrack)
 
     def predict(self,sample):
@@ -239,11 +265,19 @@ class SpaTrackerAdapter(Adapter):
         video=preprocess_image(video,target_size=self.context.options.get('front_size',518),keep_ratio=False)
         h,w=video.shape[-2:]
         queries=sample.queries.copy();queries[:,1]=(queries[:,1]+.5)*w/old_w-.5;queries[:,2]=(queries[:,2]+.5)*h/old_h-.5
+        offload = self.context.options.get('offload_front', False)
+        if type(offload) is not bool:
+            raise ValueError('offload_front must be a boolean')
+        if offload:
+            self.front.to(self.context.device)
         with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
             geometry=self.front(video[None].to(self.context.device)/255)
         depth,K,poses,uncertainty=unpack_front_geometry(geometry,len(sample.video))
         del geometry
-        print('phase=spatrackerv2_geometry_done',flush=True)
+        # Tracker input is host geometry; the front-end weights are no longer used.
+        if offload:
+            self.front.to('cpu')
+        print('phase=spatrackerv2_geometry_done' + (' front_offloaded=cpu' if offload else ''),flush=True)
         with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
             output=invoke_native_tracker(self.tracker,video,depth,K,poses,uncertainty,queries)
         t,n=len(sample.video),len(queries)

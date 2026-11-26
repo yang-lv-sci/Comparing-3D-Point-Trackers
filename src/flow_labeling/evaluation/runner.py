@@ -10,7 +10,7 @@ import signal
 import subprocess
 import sys
 from ..inference.adapters.base import Blocked
-from ..config import PROJECT_ROOT, MODEL_IDS, DOMAINS
+from ..config import PROJECT_ROOT, MODEL_IDS, DOMAINS, input_cache_path, model_resources
 from ..contracts import Prediction
 from ..datasets import domain_files, load_sample
 from ..inference.doctor import check_model
@@ -26,10 +26,11 @@ def model_identity(settings, model, *, verify_content=True):
     source_state=source_identity(model) if model.source.is_dir() else {'verified':False,'reason':'source missing'}
     if verify_content and model.source.is_dir() and not source_state['verified']:
         raise Blocked('source_unverified',source_state.get('reason','source checkout changed'))
-    approved=local_resource_hashes(settings.resource_root)
+    assets=model_resources(settings)
+    approved=local_resource_hashes(assets)
     weights=[]
     for row in model.weights:
-        path=settings.resource_root/row['relative_path']
+        path=assets/row['relative_path']
         expected=row['sha256'] or row.get('approved_local_sha256') or approved.get(row['relative_path'])
         actual=verified_weight_digest(path,expected,settings.runtime_root/'hash_audit') if verify_content and path.is_file() else None
         weights.append({'path':row['relative_path'],'publisher_sha256':row['sha256'] or None,'actual_sha256':actual,
@@ -46,7 +47,13 @@ def model_identity(settings, model, *, verify_content=True):
     shared_files={name:package_root/name for name in ('geometry.py','contracts.py')}
     shared_files.update({name:inference_root/name for name in
                          ('adapters/base.py','worker.py','rgb_geometry.py','offline_startup.py','runtime.py')})
-    if model.name=='tapip3d':shared_files['megasam_camera.py']=inference_root/'megasam_camera.py'
+    if model.name=='tapip3d':
+        helper_names=['megasam_camera.py','tapip_tracking_memory.py']
+        if model.options.get('bounded_megasam'):
+            helper_names.extend(('trajectory_corr.py','megasam_net_storage.py','megasam_paged_frontend.py','cvd_bounded.py'))
+        if model.options.get('unidepth_native_attention'):
+            helper_names.append('unidepth_native_attention.py')
+        shared_files.update({name:inference_root/name for name in helper_names})
     return {'environment_metadata_sha256':environment_digest.hexdigest(),'name':model.name,'commit':model.commit,'source_identity':source_state,'source_lock_sha256':digest_file(lock) if lock.exists() else None,
             'weights':weights,'options':model.options,'python':str(model.python_executable),
             'adapter_sha256':implementation_digest(inference_root/'adapters'/({'4rc':'arc4'}.get(model.name,model.name)+'.py')),
@@ -123,8 +130,8 @@ def run_one(settings, model_name, domain, path, directory, *, smoke=False, resum
             diagnostic=check_model(settings,model)
             if diagnostic['status']!='ready' and not (smoke and diagnostic['status']=='source_unverified'):
                 raise Blocked(diagnostic['status'],json.dumps(diagnostic,ensure_ascii=False))
-            bundle=shared_input(settings.resource_root/'cache/flow_labeling/inputs',sample)
-            request={'model':model_name,'source':str(model.source),'resource_root':str(settings.resource_root),
+            bundle=shared_input(input_cache_path(settings),sample)
+            request={'model':model_name,'source':str(model.source),'resource_root':str(model_resources(settings)),
                      'input':str(bundle),'output':str(directory/'worker_output.npz'),
                      'response':str(directory/'response.json'),'options':model.options}
             atomic_json(directory/'request.json',request)

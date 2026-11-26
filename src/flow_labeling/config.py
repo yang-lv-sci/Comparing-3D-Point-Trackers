@@ -19,6 +19,16 @@ def resolve_path(value):
     return Path(text)
 
 
+def model_resources(settings):
+    """Root containing weights/ and the corresponding integrity files."""
+    return getattr(settings, 'model_resource_root', None) or settings.resource_root
+
+
+def input_cache_path(settings):
+    """Writable per-sample input cache; the dataset path need not be writable."""
+    return getattr(settings, 'input_cache_root', None) or settings.resource_root/'cache/flow_labeling/inputs'
+
+
 @dataclass
 class ModelConfig:
     name: str
@@ -39,11 +49,15 @@ class Settings:
     reports_root: Path
     models: dict[str, ModelConfig]
     dataset_options: dict = field(default_factory=dict)
+    model_resource_root: Path | None = None
+    input_cache_root: Path | None = None
 
     @classmethod
     def from_file(cls, path):
         values = yaml.safe_load(Path(path).read_text(encoding='utf-8')) or {}
         resource = resolve_path(values['resource_root'])
+        model_root = resolve_path(values['model_resource_root']) if values.get('model_resource_root') else None
+        cache_root = resolve_path(values['input_cache_root']) if values.get('input_cache_root') else None
         runtime = resolve_path(values.get('runtime_root', '~/.cache/flow_labeling'))
         meta = resolve_path(values.get('metadata_root', PROJECT_ROOT.parent/'resource_metadata_20261116/3D_Flow_Resources'))
         revisions = json.loads((meta/'code_revisions.json').read_text())
@@ -59,7 +73,7 @@ class Settings:
                 selected += [row for row in weights if row['group'] == 'support']
             if name=='track4world':
                 folder='weights/geometry/DA3NESTED-GIANT-LARGE-1.1'
-                identity=resource/folder/'integrity.json'
+                identity=(model_root or resource)/folder/'integrity.json'
                 local_identity=json.loads(identity.read_text()) if identity.is_file() else {}
                 selected += [dict(group='extra_support',relative_path=folder+'/model.safetensors',bytes='6759558100',
                     sha256='8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c',
@@ -77,4 +91,5 @@ class Settings:
                 resolve_path(override.get('source', default_source)),
                 resolve_path(override.get('python', runtime/'envs'/name/'bin/python')), selected, override.get('options', {}))
         return cls(resource, runtime, meta, resolve_path(values.get('runs_root', resource/'runs/baselines')),
-                   resolve_path(values.get('reports_root', PROJECT_ROOT.parent/'results')), models, values.get('datasets', {}))
+                   resolve_path(values.get('reports_root', PROJECT_ROOT.parent/'results')), models, values.get('datasets', {}),
+                   model_root, cache_root)
