@@ -25,6 +25,8 @@ def prepare_observations(sample,max_side):
 
 class ArrowAdapter(Adapter):
     def load(self):
+        from ..memory_profile import expect_configured_allocator
+        expect_configured_allocator('arrow', self.context.options)
         from arrow import ARROW
         with sequential_safetensors():
             self.model = ARROW.from_pretrained(str(self.context.weight('ARROW')), device=self.context.device, local_files_only=True)

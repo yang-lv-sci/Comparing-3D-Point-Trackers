@@ -57,6 +57,9 @@ def benchmark_worker(settings,model_name,manifest_path,profile):
     from ..config import PROJECT_ROOT, model_resources
     from ..storage import atomic_json,validate_run_id
     model=settings.models[model_name]
+    from ..inference.native_execution import resolve_native_execution
+    if resolve_native_execution(model_name,model.options) is not None:
+        return {'status':'protocol_unsupported','reason':'native team routing is not a Table E benchmark path'}
     from ..datasets.provenance import verify_benchmark_manifest
     from ..inference.doctor import check_model
     from .runner import model_identity

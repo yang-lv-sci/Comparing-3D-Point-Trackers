@@ -57,6 +57,34 @@ sha256sum tapip_managed_allocator.so
 - 设备采样峰值与父进程 Torch 分配峰值不是同一个量。启用托管内存时，逻辑分配可能包含主存页、超过物理显存。请保留日志中的测量口径，勿将其写为物理峰值。
 - 未解决的模型预测深度空洞不填值、不删除查询，仍记录失败。保留模型源码锁、数据审核、遮挡条件及完整覆盖门槛。这个更新不是对全部片段都成功或任意环境都能运行的声明。
 
+## Week2 五模型的整段推理路径
+
+| 模型 | 生产改动 | 启用方式 |
+|---|---|---|
+| Track4World | DA3 两路导出与完整相关金字塔放入主存，ConvNeXt 按独立帧处理；保持原生 128 帧组、16 帧窗口和 8 帧步长，按原查询起始帧计算正反向，真正的双帧分支只回写原生目标。 | `week2_native_v2`，1 张卡，仍需本地 Track4World 和 DA3 权重。 |
+| 4RC | 主存存放完整归一化 RGB 和 DINO 特征；完整 FP32 全局注意力按独立头分队，所有 key 保留在同一 softmax 中，按原始查询锚点恢复轨迹。 | `week2_native_v2`，3 张卡；需原生 FP32 efficient SDPA。 |
+| MoSE3 | 主存保留完整序列的编码和解码状态；原生 BF16 Flash attention 仍处理完整的几何/追踪键值，保留模型原生可见性。 | `week2_native_v2`，2 张卡；需 BF16 Flash SDPA。 |
+| Point4D | 固定源码的反投影在单个查询点时保留长度为 1 的点轴，原生滑窗、相机协议不变。 | 无新增开关；仍需兼容的 PyTorch/CUDA 模型环境。 |
+| ARROW | 显式选择 `expandable_segments`，在新模型进程导入 Torch 前设置 allocator；不改推理算法、权重或 WorldTrack 评分。 | 可选 `memory_profile: {allocator: expandable_segments}`。 |
+
+三个原生路径均不截断 RGB、不替换查询或降低精度。GT 留在评测父进程用于核验与评分，不进入模型工作进程；未导出原生可见性的模型不报 AJ3D/OA。缺少所需硬件、主存、显存或锁定源码时记录失败，不退回另一条路。原规格全零诊断仅证明执行路径；锁定版本另经真实多起始帧样本和首批正式任务验证，不能据此宣称任意环境或整个测试集都已跑通。
+
+复制 `configs/paths.example.yaml` 为本机配置，设置数据、权重、冻结索引及模型解释器。对要启用的模型填写 `models.<id>.options.native_route: week2_native_v2` 和有序的 `native_gpu_uuids`，用 `nvidia-smi --query-gpu=uuid --format=csv,noheader` 查实际 UUID。第一项是该模型的逻辑 `cuda:0`，不是宿主机 0 号卡。不要同时填写不同的 `memory_profile`。可选 `native_min_free_mib` 是本机每张卡的冷启动门槛；不填则仅使用模型自己的内存保护，不表示任意显存都够。核验兼容 Blackwell 的 Torch/CUDA 构建和可用算子；仅能看到 GPU 或使用较早的 CUDA 配方不代表支持本路径。需要较多主存，同时检查容器可用主存。
+
+```bash
+# 公共清单和以上可选配置的只读预检；不加载模型，也不占卡。
+flow-labeling --config /path/to/local-paths.yaml run --suite public_baselines \
+  --models track4world,4rc,point4d,mose3,arrow --dry-run
+
+# 正式单段示例，使用完整冻结输入；也可用现有 run 命令执行多个片段。
+flow-labeling --config /path/to/local-paths.yaml infer \
+  --model track4world --dataset interaction --sequence 0052 --run-id native-example
+```
+
+- 外层 `CUDA_VISIBLE_DEVICES` 应未设置，或已经是包含所配置队伍的完整 UUID 列表；整数掩码或隐藏卡不能被原生入口放宽。WSL/Linux 的子进程在 `runtime_root/gpu-leases/` 获取 UUID 锁并核对实际 CUDA/NVML 身份。这只协调共用同一运行根的进程，不替代宿主机资源调度；本仓库不内置私有七卡拓扑、路径或历史 ETA。
+- 原生 `infer` 不支持 `--smoke`，也不进入 Table E 的驻留 worker。路径、选项、代码身份及有序队伍会保存在本次结果；变更时使用新的 run ID，不能把从旧安装得到的预测重新签为新产物。
+- 队伍计时同步每张分配设备；`peak_vram_bytes` 仍是最大的单卡 NVML 增量，`team_peak_vram_bytes` 为同一采样时刻的整队增量峰值，逐 UUID 记录基线、实际设备峰值和分配峰值。并行的非本任务占用可能影响 NVML 统计；不能把整队峰值当作单卡显存。
+
 ## HTML 实验记录
 
 在有 `run.json` 的终态双模型五列批次上导出。只读取已验证的预测和评分；若有失败，显式标部分覆盖。`--media` 可选，用本地 FFmpeg 生成整段 MSE 极值片段，不推理和不重新打分。

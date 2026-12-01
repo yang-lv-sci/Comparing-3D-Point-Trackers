@@ -59,6 +59,8 @@ def verify_staged_coverage(required,initial,final):
 
 class Track4WorldAdapter(Adapter):
     def load(self):
+        from ..memory_profile import expect_configured_allocator, install_native_memory
+        expect_configured_allocator('track4world', self.context.options)
         local=self.context.options.get('da3_path')
         if not local or not Path(local).is_dir():
             raise Blocked('missing_weights','Local DA3NESTED-GIANT-LARGE-1.1 directory required; checkpoint does not bypass constructor initialization')
@@ -101,9 +103,13 @@ class Track4WorldAdapter(Adapter):
         verify_staged_coverage({name for name,_ in self.model.named_parameters()},self.initial_keys,remapped)
         if any(parameter.is_meta for parameter in self.model.parameters()):raise Blocked('missing_weights','Unloaded meta parameters remain after both checkpoints')
         self.model=self.model.eval().to(self.context.device)
+        self.memory_modules=install_native_memory('track4world', self.model, self.context.source, self.context.options)
         self.parameter_count=parameters(self.model)
 
     def predict(self,sample):
+        if getattr(self,'track4world_formal_infer',None) is not None:
+            from ..track4world_formal import predict_formal
+            return predict_formal(self,sample)
         import torch
         import torch.nn.functional as F
         t,h,w,_=sample.video.shape
@@ -134,6 +140,7 @@ class Track4WorldAdapter(Adapter):
                 sampled=sample_dense(dense,native_queries[ids,1:])
                 if target=='camera0':sampled=transform_points(sampled,np.linalg.inv(poses[0])@poses[:len(indices)])
                 tracks[indices[:,None],ids[None,:]]=sampled
+                del output, _, frames, dense, poses
         return self.checked(sample,Prediction(tracks,None,target,{'native_padding':[(-native_h)%64,(-native_w)%64],'minimum_input_hw':list(native_hw),
             'visibility':'not_exported_visconf_is_not_calibrated_visibility','output':'flow_3d endpoints, not displacement','runtime_source_sha256':self.runtime_patch_sha256,
             'runtime_source_patch':'omit unused unpublished Pi3 import + redundant ConvNeXt preload; strict staged coverage ensures final trained weights unchanged'}))

@@ -90,6 +90,9 @@ def main(argv=None):
             if args.dry_run:
                 result={'status':'ready','will_run_inference':False,'suite':resolved,'source_audit':audit,
                     'expected_video_tasks':len(resolved['models'])*sum(min(row['expected_sequences'],args.limit) if args.limit else row['expected_sequences'] for row in audit.values())}
+                from .inference.native_execution import native_suite_execution
+                native=native_suite_execution(settings,resolved['models'])
+                if native:result['native_execution']=native
                 if args.calibrate_only:
                     from .evaluation.runner import CALIBRATION_CASES
                     result['calibration_tasks']=len(CALIBRATION_CASES)
@@ -100,9 +103,13 @@ def main(argv=None):
                                  calibrate_only=args.calibrate_only,eta_reference=args.eta_reference)
                 code=0 if all(r['status']=='success' for r in result['records']) else 2
         elif args.command=='infer':
+            from .inference.native_execution import native_suite_execution
             run=validate_run_id(args.run_id);root=settings.runs_root/run
             if (root/'suite.json').exists() or (root/'run.json').exists():
                 raise ValueError('standalone infer cannot write into a reserved batch run ID')
+            native=native_suite_execution(settings,[args.model]).get(args.model)
+            if args.smoke and native is not None:
+                raise Blocked('protocol_unsupported','native full-sequence routing is not a smoke path')
             if args.smoke:
                 from .datasets import domain_files
                 files=[p for p in domain_files(settings,args.dataset) if p.stem==args.sequence]
@@ -115,7 +122,13 @@ def main(argv=None):
                 if args.sequence not in entries:raise ValueError('sequence not in audited public set')
                 path=settings.resource_root/entries[args.sequence]['path']
             from .evaluation.runner import run_one
-            result=run_one(settings,args.model,args.dataset,path,root/args.model/args.dataset/args.sequence,smoke=args.smoke)
+            directory=root/args.model/args.dataset/args.sequence
+            status_path=directory/'status.json'
+            if status_path.is_file():
+                previous=json.loads(status_path.read_bytes()).get('model_identity',{})
+                if previous and previous.get('native_execution')!=native:
+                    raise ValueError('case native profile or ordered GPU team changed; use a new run ID')
+            result=run_one(settings,args.model,args.dataset,path,directory,smoke=args.smoke)
             code=0 if result['status']=='success' else 2
         elif args.command=='score':
             from .contracts import Prediction

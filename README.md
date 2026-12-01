@@ -31,7 +31,7 @@ cp -n configs/paths.example.yaml configs/paths.wsl.yaml
 
 修改 `configs/paths.wsl.yaml` 的 `resource_root`，指向数据和权重目录。数据只读或权重单独挂载时，可用 `model_resource_root`、`input_cache_root` 和 `runs_root` 分离模型资源及可写位置。使用 Track4World 时也修改 `models.track4world.options.da3_path`。如自建配置，从模板保留 `metadata_root: ./metadata` 和 `reports_root: ./results`，并将 `--config` 放在子命令之前。视频可视化另需 `uv pip install imageio-ffmpeg`，或使用 `--ffmpeg` 指定本地程序。
 
-[5090 评测改动与复现](docs/portable-runtime.md)记录了与旧版的差异、可选低显存参数、CUDA UUID 测量、队列 ETA 和 HTML 实验记录的独立导出。
+[5090 评测改动与复现](docs/portable-runtime.md)记录了低显存选项、五个模型的长片改动、原生多卡路径的显式 UUID 配置、CUDA 成本口径和实验记录导出。默认运行方式不变。
 
 ## 2. 准备上游模型和数据
 

@@ -13,6 +13,21 @@ models:
     options:
       # Update this path too if resource_root changes.
       da3_path: /data/flow_labeling/weights/geometry/DA3NESTED-GIANT-LARGE-1.1
+      # Optional full-sequence route. Replace every placeholder with an actual GPU UUID.
+      # native_route: week2_native_v2
+      # native_gpu_uuids: ['<full GPU UUID>']
+      # native_min_free_mib: <optional local positive integer in MiB>
+  # 4rc:
+  #   options:
+  #     native_route: week2_native_v2
+  #     native_gpu_uuids: ['<owner UUID>', '<second UUID>', '<third UUID>']
+  # mose3:
+  #   options:
+  #     native_route: week2_native_v2
+  #     native_gpu_uuids: ['<owner UUID>', '<second UUID>']
+  # arrow:
+  #   options:
+  #     memory_profile: {allocator: expandable_segments}
   tapip3d:
     options:
       depth_model: dav1

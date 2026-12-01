@@ -1,8 +1,42 @@
 """Point4D official long-track API, including predicted geometry for camera outputs."""
+from contextlib import contextmanager
+from hashlib import sha256
+import inspect
+from pathlib import Path
+from threading import RLock
+
 import numpy as np
 from .base import Adapter, Blocked, parameters
 from ...contracts import Prediction
 from ...geometry import transform_points, align_predicted_anchor
+
+
+_POINT4D_GEOMETRY_SHA256 = 'aa1c4a54f65960920c0cfe61ebcf9833c89f36fea32f265441ab46188a815c84'
+_UNPROJECTION_BINDING_LOCK = RLock()
+
+
+@contextmanager
+def _preserve_unprojection_query_axis(longtrack):
+    """Keep the N=1 point axis in the locked Point4D grid-sample helper."""
+    with _UNPROJECTION_BINDING_LOCK:
+        bindings = inspect.unwrap(longtrack).__globals__
+        native = bindings.get('unproject_uv')
+        filename = inspect.getsourcefile(native) if inspect.isfunction(native) else None
+        if filename is None or sha256(Path(filename).read_bytes()).hexdigest() != _POINT4D_GEOMETRY_SHA256:
+            raise Blocked('source_unverified', 'Point4D unprojection source differs from the verified revision')
+        text, first_line = inspect.getsourcelines(native)
+        source = ''.join(text)
+        old = 'align_corners=True).squeeze().cpu().numpy()'
+        if source.count(old) != 1:
+            raise Blocked('source_unverified', 'Cannot uniquely locate Point4D query-axis conversion')
+        fixed = source.replace(old, 'align_corners=True).reshape(-1).cpu().numpy()')
+        local = {}
+        exec(compile('\n' * (first_line-1) + fixed, filename, 'exec'), native.__globals__, local)
+        bindings['unproject_uv'] = local['unproject_uv']
+        try:
+            yield
+        finally:
+            bindings['unproject_uv'] = native
 
 
 class Point4DAdapter(Adapter):
@@ -23,6 +57,10 @@ class Point4DAdapter(Adapter):
 
     def predict(self,sample):
         from point4d.inference.longtrack import track_long_video, LongTrackConfig
+        with _preserve_unprojection_query_axis(track_long_video):
+            return self._predict_longtrack(sample, track_long_video, LongTrackConfig)
+
+    def _predict_longtrack(self,sample,track_long_video,LongTrackConfig):
         t,h,w,_=sample.video.shape
         cfg=LongTrackConfig()
         if self.context.options.get('image_hw'):

@@ -65,6 +65,7 @@ class Settings:
             weights = list(csv.DictReader(handle, delimiter='\t'))
         folders = {'tapip3d': ['TAPIP3D'], 'spatrackerv2': ['SpatialTrackerV2_Front', 'SpatialTrackerV2_Offline'],
                    'track4world': ['Track4World'], '4rc': ['4RC'], 'point4d': ['Point4D'], 'mose3': ['MoSE3'], 'arrow': ['ARROW']}
+        from .inference.native_execution import effective_model_options, resolve_native_execution
         models = {}
         for name in MODEL_IDS:
             override = values.get('models', {}).get(name, {})
@@ -87,9 +88,13 @@ class Settings:
             verified_source = runtime/'source'/name/revisions[name]['commit']
             git_source=runtime/'git_source'/name
             default_source = git_source if (git_source/'.git').exists() else (verified_source if (verified_source/'.source.json').is_file() else (candidates[0] if candidates else runtime/'repos'/name))
+            options = override.get('options', {})
+            if type(options) is not dict:
+                raise ValueError(f'{name}: model options must be a mapping')
+            options = effective_model_options(options, resolve_native_execution(name, options))
             models[name] = ModelConfig(name, revisions[name]['repo'], revisions[name]['commit'],
                 resolve_path(override.get('source', default_source)),
-                resolve_path(override.get('python', runtime/'envs'/name/'bin/python')), selected, override.get('options', {}))
+                resolve_path(override.get('python', runtime/'envs'/name/'bin/python')), selected, options)
         return cls(resource, runtime, meta, resolve_path(values.get('runs_root', resource/'runs/baselines')),
                    resolve_path(values.get('reports_root', PROJECT_ROOT.parent/'results')), models, values.get('datasets', {}),
                    model_root, cache_root)

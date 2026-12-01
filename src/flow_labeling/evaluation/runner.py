@@ -1,5 +1,5 @@
 """Sequential isolated workers and resumable per-sequence prediction/scoring tasks."""
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -9,11 +9,15 @@ from pathlib import Path
 import signal
 import subprocess
 import sys
+from uuid import uuid4
 from ..inference.adapters.base import Blocked
 from ..config import PROJECT_ROOT, MODEL_IDS, DOMAINS, input_cache_path, model_resources
 from ..contracts import Prediction
 from ..datasets import domain_files, load_sample
 from ..inference.doctor import check_model
+from ..inference.memory_profile import memory_profile_sources, memory_worker_environment
+from ..inference.native_execution import (effective_model_options, native_input_spec, native_source_files,
+                                          native_suite_execution, native_worker_environment, resolve_native_execution)
 from ..implementation_identity import implementation_digest
 from .protocols import score_prediction
 from ..storage import atomic_json, digest_file, inference_signature, save_prediction, valid_prediction, validate_run_id, shared_input
@@ -54,10 +58,17 @@ def model_identity(settings, model, *, verify_content=True):
         if model.options.get('unidepth_native_attention'):
             helper_names.append('unidepth_native_attention.py')
         shared_files.update({name:inference_root/name for name in helper_names})
-    return {'environment_metadata_sha256':environment_digest.hexdigest(),'name':model.name,'commit':model.commit,'source_identity':source_state,'source_lock_sha256':digest_file(lock) if lock.exists() else None,
-            'weights':weights,'options':model.options,'python':str(model.python_executable),
+    native=resolve_native_execution(model.name,model.options)
+    options=effective_model_options(model.options,native)
+    helpers=memory_profile_sources(model.name,options)
+    if native is not None:helpers+=native_source_files(model.name)
+    shared_files.update({name:inference_root/name for name in helpers})
+    identity={'environment_metadata_sha256':environment_digest.hexdigest(),'name':model.name,'commit':model.commit,'source_identity':source_state,'source_lock_sha256':digest_file(lock) if lock.exists() else None,
+            'weights':weights,'options':options,'python':str(model.python_executable),
             'adapter_sha256':implementation_digest(inference_root/'adapters'/({'4rc':'arc4'}.get(model.name,model.name)+'.py')),
             'shared_code':{relative:implementation_digest(path) for relative,path in shared_files.items()}}
+    if native is not None:identity['native_execution']=native
+    return identity
 
 
 def run_worker_process(command, *, env, log, timeout):
@@ -92,8 +103,28 @@ def guard_rescore(sample,identity,directory,status):
     return Prediction.load(Path(directory)/'prediction.npz')
 
 
+@contextmanager
+def _case_output_lock(directory):
+    import fcntl
+
+    # Hold through verification, scoring and publication, not just CUDA work.
+    with (directory/'.case.lock').open('a+b') as lock:
+        try:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise Blocked('case_busy','another evaluation is writing this case; choose a different run ID') from error
+        yield
+
+
 def run_one(settings, model_name, domain, path, directory, *, smoke=False, resume=True, expected_sequences=None,metrics=None):
-    model=settings.models[model_name]; directory=Path(directory); directory.mkdir(parents=True,exist_ok=True)
+    directory=Path(directory); directory.mkdir(parents=True,exist_ok=True)
+    with _case_output_lock(directory) if os.name=='posix' else nullcontext():
+        return _run_case(settings,model_name,domain,path,directory,smoke=smoke,resume=resume,
+                         expected_sequences=expected_sequences,metrics=metrics)
+
+
+def _run_case(settings,model_name,domain,path,directory,*,smoke,resume,expected_sequences,metrics):
+    model=settings.models[model_name]
     status={'model':model_name,'domain':domain,'sequence':Path(path).stem,'kind':'smoke' if smoke else 'formal',
             'expected_sequences':expected_sequences,'status':'failed','source':str(path),'prediction_reused':False}
     try:
@@ -123,6 +154,9 @@ def run_one(settings, model_name, domain, path, directory, *, smoke=False, resum
             sample.metadata.update(kind='formal',provenance=proof)
             status.update(provenance=proof,expected_sequences=len(proof['expected_sequence_ids']))
         identity=model_identity(settings,model,verify_content=not smoke)
+        native=identity.get('native_execution')
+        if native is not None and smoke:
+            raise Blocked('protocol_unsupported','native full-sequence routing requires audited formal inputs, not smoke mode')
         status['model_identity']=identity
         signature=inference_signature(sample,identity)
         status['prediction_reused']=bool(resume and valid_prediction(directory,signature))
@@ -131,27 +165,51 @@ def run_one(settings, model_name, domain, path, directory, *, smoke=False, resum
             if diagnostic['status']!='ready' and not (smoke and diagnostic['status']=='source_unverified'):
                 raise Blocked(diagnostic['status'],json.dumps(diagnostic,ensure_ascii=False))
             bundle=shared_input(input_cache_path(settings),sample)
-            request={'model':model_name,'source':str(model.source),'resource_root':str(model_resources(settings)),
-                     'input':str(bundle),'output':str(directory/'worker_output.npz'),
-                     'response':str(directory/'response.json'),'options':model.options}
-            atomic_json(directory/'request.json',request)
             from ..inference.runtime import offline_environment
             env=offline_environment(dict(os.environ,PYTHONPATH=str(PROJECT_ROOT/'src')))
-            timeout = model.options.get('timeout', 7200)
-            with (directory/'worker.log').open('w') as log:
+            options=effective_model_options(model.options,native)
+            request={'model':model_name,'source':str(model.source),'resource_root':str(model_resources(settings)),
+                     'input':str(bundle),'output':str(directory/'worker_output.npz'),
+                     'response':str(directory/'response.json'),'options':options}
+            module='flow_labeling.inference.worker'
+            request_path=directory/'request.json'
+            if native is None:
+                env=memory_worker_environment(model_name,options,env)
+            else:
+                env=native_worker_environment(native,env)
+                attempt=uuid4().hex
+                scratch=directory/'attempts'/attempt
+                request_path=scratch/'request.json'
+                request.update(native_execution=native,runtime_root=str(settings.runtime_root),
+                               input_spec=native_input_spec(sample,proof),attempt_id=attempt,
+                               output=str(scratch/'worker_output.npz'),response=str(scratch/'response.json'))
+                status['native_attempt']=str(scratch)
+                module='flow_labeling.inference.native_worker'
+            atomic_json(request_path,request)
+            timeout = options.get('timeout', 7200)
+            worker_log=request_path.with_name('worker.log')
+            with worker_log.open('w') as log:
                 try:
-                    returncode = run_worker_process([str(model.python_executable), '-m', 'flow_labeling.inference.worker',
-                        str(directory/'request.json')], env=env, log=log, timeout=timeout)
+                    returncode = run_worker_process([str(model.python_executable), '-m', module,
+                        str(request_path)], env=env, log=log, timeout=timeout)
                 except subprocess.TimeoutExpired as error:
-                    raise Blocked('timeout', f'Worker timed out after {timeout} seconds; its process group was stopped. See worker.log.') from error
-            if not (directory/'response.json').exists():raise Blocked('failed','Worker exited without response; see worker.log')
-            response=json.loads((directory/'response.json').read_text())
+                    raise Blocked('timeout', f'Worker timed out after {timeout} seconds; its process group was stopped. See {worker_log}.') from error
+            response_path=Path(request['response'])
+            if not response_path.exists():raise Blocked('failed',f'Worker exited without response; see {worker_log}')
+            response=json.loads(response_path.read_text())
+            if native is not None and response.get('attempt_id')!=request['attempt_id']:
+                raise Blocked('invalid_receipt','no response for this native worker attempt')
             checked_worker_response(returncode,response)
-            prediction=Prediction.load(directory/'worker_output.npz')
+            output=Path(request['output'])
+            if native is not None and response.get('output_sha256')!=digest_file(output):
+                raise Blocked('invalid_receipt','native worker output differs from its response')
+            prediction=Prediction.load(output)
             prediction.metadata.update(frame_ids=sample.frame_ids.tolist(),point_ids=sample.point_ids.tolist(),
                 query_sha256=hashlib.sha256(sample.queries.tobytes()).hexdigest())
             if prediction.tracks.shape[:2]!=(len(sample.video),len(sample.queries)):raise ValueError('prediction coverage mismatch')
             save_prediction(directory,prediction,signature)
+            if native is not None:
+                atomic_json(directory/'request.json',request)  # canonical pointer for archived rescoring
         prediction=Prediction.load(directory/'prediction.npz')
         status.update(status='success',inference_signature=signature,prediction=str(directory/'prediction.npz'))
         if not smoke:
@@ -257,6 +315,11 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
     root=settings.runs_root/run_id;records=[];entries=None
     if suite_snapshot is not None:
         models=suite_snapshot['models'];domains=suite_snapshot['domains'];limit=suite_snapshot.get('limit')
+    native=native_suite_execution(settings,models)
+    if native and suite_snapshot is None:
+        raise ValueError('native batch prediction requires an audited suite')
+    native_scope={'native_execution':native} if native else {}
+    if suite_snapshot is not None:
         identity={k:suite_snapshot.get(k) for k in ('models','domains','metrics','protocols','limit')}
         config_path=root/'suite.json'
         for old_path in (config_path,root/'run.json'):
@@ -265,6 +328,8 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
             if old_suite is None or {k:old_suite.get(k) for k in identity}!=identity:
                 raise ValueError('run ID already belongs to another suite selection; use a new run ID')
             if old.get('source_audit')!=source_audit:raise ValueError('run ID dataset split identities changed; use a new run ID')
+            if old.get('native_execution',{})!=native:
+                raise ValueError('run ID native profile or ordered GPU team changed; use a new run ID')
         from ..datasets.evaluation_sources import audited_sequences
         entries={domain:audited_sequences(settings,domain,source_audit[domain]['frozen_manifest_sha256'])['sequences'] for domain in domains}
     cases=evaluation_cases(settings,models,domains,limit,entries)
@@ -282,14 +347,14 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
         metrics = suite_snapshot['metrics']
         progress = suite_progress(settings, root, cases, resume=resume,
                                   calibrate_only=calibrate_only, eta_reference=eta_reference,
-                                  scope={'suite': identity, 'source_audit': source_audit})
+                                  scope={'suite': identity, 'source_audit': source_audit, **native_scope})
         if is_full_two_tracker_suite(suite_snapshot) and not calibrate_only:
             missing = [group for group, rate in progress.snapshot()['timing_groups'].items()
                        if rate['seconds_per_task'] is None]
             if missing:
                 raise ValueError('full run ETA is missing timing groups: ' + ', '.join(missing)
                                  + '; use --eta-reference and calibrate under the same run ID with --resume')
-        atomic_json(config_path,{'suite':suite_snapshot,'source_audit':source_audit})
+        atomic_json(config_path,{'suite':suite_snapshot,'source_audit':source_audit,**native_scope})
         progress.publish()
     try:
         with progress.heartbeat() if progress is not None else nullcontext():
@@ -303,7 +368,7 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
                     progress.finish(row)
                     progress.publish()
         manifest={'run_id':run_id,'records':records,'models':list(models),'domains':list(domains)}
-        if suite_snapshot is not None:manifest.update(suite=suite_snapshot,source_audit=source_audit)
+        if suite_snapshot is not None:manifest.update(suite=suite_snapshot,source_audit=source_audit,**native_scope)
         failed = any(row['status'] != 'success' for row in records)
         if calibrate_only:
             phase = 'calibration_failed' if failed else 'calibrated'
