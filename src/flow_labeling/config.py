@@ -9,6 +9,7 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODEL_IDS = ('tapip3d', 'spatrackerv2', 'track4world', '4rc', 'point4d', 'mose3', 'arrow')
+INFERENCE_MODEL_IDS = (*MODEL_IDS, 'pi4')
 DOMAINS = ('adt', 'interaction', 'objects', 'embodied', 'po', 'dr')
 
 
@@ -27,6 +28,19 @@ def model_resources(settings):
 def input_cache_path(settings):
     """Writable per-sample input cache; the dataset path need not be writable."""
     return getattr(settings, 'input_cache_root', None) or settings.resource_root/'cache/flow_labeling/inputs'
+
+
+def _check_pi4_metadata(meta, source, weights):
+    message = f'pi4: incomplete metadata in {meta}; use metadata_root pointing to the Pi4 version manifests'
+    if not isinstance(source, dict) or not source.get('repo') or not re.fullmatch(r'[0-9a-f]{40}', str(source.get('commit', ''))):
+        raise ValueError(message + ' (missing pinned source revision)')
+    if len(weights) != 1 or weights[0]['relative_path'] != 'weights/Pi4/model.safetensors':
+        raise ValueError(message + ' (expected one Pi4 model.safetensors row)')
+    weight = weights[0]
+    if (not weight.get('repo_id') or not re.fullmatch(r'[0-9a-f]{40}', weight.get('revision') or '')
+            or not re.fullmatch(r'[0-9a-f]{64}', weight.get('sha256') or '')
+            or not re.fullmatch(r'[1-9][0-9]*', weight.get('bytes') or '')):
+        raise ValueError(message + ' (weight revision, bytes and SHA-256 are required)')
 
 
 @dataclass
@@ -59,17 +73,25 @@ class Settings:
         model_root = resolve_path(values['model_resource_root']) if values.get('model_resource_root') else None
         cache_root = resolve_path(values['input_cache_root']) if values.get('input_cache_root') else None
         runtime = resolve_path(values.get('runtime_root', '~/.cache/flow_labeling'))
-        meta = resolve_path(values.get('metadata_root', PROJECT_ROOT.parent/'resource_metadata_20261116/3D_Flow_Resources'))
+        meta = resolve_path(values.get('metadata_root', PROJECT_ROOT/'metadata'))
         revisions = json.loads((meta/'code_revisions.json').read_text())
         with (meta/'model_weights.tsv').open(encoding='utf-8-sig') as handle:
             weights = list(csv.DictReader(handle, delimiter='\t'))
         folders = {'tapip3d': ['TAPIP3D'], 'spatrackerv2': ['SpatialTrackerV2_Front', 'SpatialTrackerV2_Offline'],
-                   'track4world': ['Track4World'], '4rc': ['4RC'], 'point4d': ['Point4D'], 'mose3': ['MoSE3'], 'arrow': ['ARROW']}
+                   'track4world': ['Track4World'], '4rc': ['4RC'], 'point4d': ['Point4D'], 'mose3': ['MoSE3'], 'arrow': ['ARROW'],
+                   'pi4': ['Pi4']}
         from .inference.native_execution import effective_model_options, resolve_native_execution
         models = {}
-        for name in MODEL_IDS:
-            override = values.get('models', {}).get(name, {})
+        overrides = values.get('models', {})
+        for name in INFERENCE_MODEL_IDS:
+            if name not in MODEL_IDS and name not in overrides:
+                continue
+            override = overrides.get(name, {})
+            if not isinstance(override, dict):
+                raise ValueError(f'{name}: models.{name} must be a mapping')
             selected = [row for row in weights if row['relative_path'].split('/')[1] in folders[name]]
+            if name == 'pi4':
+                _check_pi4_metadata(meta, revisions.get(name), selected)
             if name == 'tapip3d':
                 selected += [row for row in weights if row['group'] == 'support']
             if name=='track4world':
@@ -91,6 +113,8 @@ class Settings:
             options = override.get('options', {})
             if type(options) is not dict:
                 raise ValueError(f'{name}: model options must be a mapping')
+            if 'finite_extension' in options and (name != 'pi4' or options['finite_extension'] != 'edge-depth-ray-v1'):
+                raise ValueError('finite_extension only supports pi4: edge-depth-ray-v1')
             options = effective_model_options(options, resolve_native_execution(name, options))
             models[name] = ModelConfig(name, revisions[name]['repo'], revisions[name]['commit'],
                 resolve_path(override.get('source', default_source)),

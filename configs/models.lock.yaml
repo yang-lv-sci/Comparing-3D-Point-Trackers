@@ -8,6 +8,7 @@ models:
   point4d: {repo: point-4d/Point4D, commit: 4da8153711a4d37afbdea9cdc789db20ac9d3f4a}
   mose3: {repo: mose3-tracker/MoSE3, commit: bfd2ab3dbda6b2808473855567137d37cd6413d4}
   arrow: {repo: ifradlin/arrow, commit: e0e1a76a1681bbdc88a9fa7f0231ffb68c261cc7}
+  pi4: {repo: yyfz/Pi4, commit: ee0d1f041b3b7cf5a7164d23722ec03673eb2e67}
 scorers:
   tapnet: {repo: google-deepmind/tapnet, commit: c2cbab81cc06092b5f05bfe2da7bfec54e2079c9}
   synthverse: tapip3d/evaluation/tapvid3d_metrics.py

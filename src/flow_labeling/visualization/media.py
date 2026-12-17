@@ -44,7 +44,8 @@ def _frame(sample, view, index, *, title, scale, trail, font, font_small):
     canvas.paste(_panel(rgb,view.gt_xy,view.gt_visible,view.point_ids,index,trail,font_small),(w+gutter,header))
     draw = ImageDraw.Draw(canvas)
     draw.text((10,6),title,fill=INK,font=font)
-    draw.text((10,31),f'EVALUATION REVIEW | Frozen GT camera | saved scale {scale:.6g}',fill=INK,font=font_small)
+    camera_label = 'Native prediction K / GT camera' if view.native_camera else 'Frozen GT camera'
+    draw.text((10,31),f'EVALUATION REVIEW | {camera_label} | saved scale {scale:.6g}',fill=INK,font=font_small)
     draw.text((10,58),'PREDICTION (aligned)',fill=INK,font=font)
     draw.text((w+gutter+10,58),'GROUND TRUTH',fill=INK,font=font)
     visibility = '' if view.has_pred_visibility else ' | prediction visibility unavailable'

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "flow-labeling"
 version = "0.1.0"
-description = "Reproducible seven-baseline monocular 3D tracking evaluation"
+description = "Monocular 3D tracking and flow evaluation across eight models and five public benchmark domains"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "Pillow>=10", "PyYAML>=6", "einops>=0.8", "nvidia-ml-py>=12"]
 

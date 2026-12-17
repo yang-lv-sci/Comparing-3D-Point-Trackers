@@ -26,5 +26,9 @@
   "arrow": {
     "repo": "ifradlin/arrow",
     "commit": "e0e1a76a1681bbdc88a9fa7f0231ffb68c261cc7"
+  },
+  "pi4": {
+    "repo": "yyfz/Pi4",
+    "commit": "ee0d1f041b3b7cf5a7164d23722ec03673eb2e67"
   }
 }

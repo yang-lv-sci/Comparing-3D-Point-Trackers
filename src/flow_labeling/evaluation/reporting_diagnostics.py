@@ -27,6 +27,8 @@ def diagnostic_tables(records,verified_cells=(),selection=None):
         values.update(metrics)
         values.update({key:row.get(key) for key in ('model','domain','sequence','status','reason')})
         if mismatch:values.update(status='scorer_mismatch',reason='saved score does not match suite metrics; run score again')
+        if row.get('model') == 'pi4':
+            values['pi4_mode'] = row.get('pi4_mode')
         per_video.append(values)
     verified={(r['model'],r['domain']):r for r in verified_cells}
     summary=[]
@@ -41,6 +43,8 @@ def diagnostic_tables(records,verified_cells=(),selection=None):
             value={'model':model,'domain':domain,'scope':'complete' if gate.get('coverage_verified') or gate.get('status')=='success' else 'partial',
                    'status':gate.get('status','unverified'),'evaluated_sequences':len(valid),'expected_sequences':expected or None,
                    'failed_sequences':len(rows)-len(valid)}
+            if model == 'pi4':
+                value['pi4_mode'] = gate.get('pi4_mode')
             if selection:value['metric_panel']='full' if set(FIELDS)<=set(fields) else 'reduced'
             signatures={(r['metrics'].get('recipe_sha256'),r['metrics'].get('metric_sha256'),r['metrics'].get('protocol'),
                          r['metrics'].get('distance_unit',r['metrics'].get('units')),

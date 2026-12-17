@@ -1,10 +1,45 @@
 """Read-only preflight: never installs, loads huge weights, extracts or downloads."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 
 from ..config import model_resources
+
+
+# FlexGEMM queries CUDA at import; check package metadata without importing it.
+_PI4_ENVIRONMENT_PROBE = """
+from importlib.metadata import PackageNotFoundError, version
+from importlib.util import find_spec
+
+required = (
+    ('torch', 'torch', '2.12.1'),
+    ('triton', 'triton', '3.7.1'),
+    ('safetensors', 'safetensors', None),
+    ('flex-gemm', 'flex_gemm', None),
+    ('huggingface-hub', 'huggingface_hub', None),
+    ('nvidia-ml-py', 'pynvml', None),
+)
+issues = []
+for name, module, expected in required:
+    try:
+        installed = version(name)
+    except PackageNotFoundError:
+        issues.append(f'missing {name}')
+        continue
+    release = installed.partition('+')[0] if name == 'torch' else installed
+    if expected is not None and release != expected:
+        issues.append(f'{name} {installed}; expected {expected}')
+    elif find_spec(module) is None:
+        issues.append(f'{name} has metadata but no {module} package')
+if issues:
+    raise SystemExit('Pi4 offline dependencies: ' + ' | '.join(issues))
+import torch, numpy, PIL, yaml
+if torch.version.cuda is None:
+    raise SystemExit('Pi4 requires a CUDA-enabled PyTorch wheel')
+print(f'Pi4: PyTorch {torch.__version__} (CUDA {torch.version.cuda}), Triton {version("triton")}; native forward not attempted')
+"""
 
 
 def has_source_changes(status):
@@ -48,7 +83,12 @@ def check_model(settings, model, *, probe_environment=True):
     env_error=''
     if env_ok and probe_environment:
         try:
-            probe=subprocess.run([str(model.python_executable),'-c','import torch,numpy,PIL,yaml; print(torch.__version__,torch.cuda.is_available())'],capture_output=True,text=True,timeout=30)
+            if model.name == 'pi4':
+                env = {**os.environ, 'CUDA_VISIBLE_DEVICES': ''}
+                command = [str(model.python_executable), '-B', '-c', _PI4_ENVIRONMENT_PROBE]
+                probe = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
+            else:
+                probe=subprocess.run([str(model.python_executable),'-c','import torch,numpy,PIL,yaml; print(torch.__version__,torch.cuda.is_available())'],capture_output=True,text=True,timeout=30)
             env_ok=probe.returncode==0; env_error=(probe.stdout+probe.stderr)[-1200:]
         except (OSError,subprocess.TimeoutExpired) as error:
             env_ok=False; env_error=str(error)

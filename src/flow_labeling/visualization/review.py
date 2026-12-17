@@ -23,6 +23,7 @@ class Overlay:
     gt_xy: np.ndarray
     gt_visible: np.ndarray
     has_pred_visibility: bool
+    native_camera: bool = False
 
 
 def _spread_points(queries, point_ids, count):
@@ -50,10 +51,20 @@ def _pixels(xyz, K, h, w):
     return xy, good
 
 
-def review_overlays(sample, gt, prediction, scale, camera_from_camera0, *, points):
+def review_overlays(sample, gt, prediction, scale, camera_from_camera0, *, points, native_k=None):
     """Use archived aligned metric-space tracks, then project into original video pixels."""
     target = gt.metadata['coordinate_frame']
-    if prediction.coordinate_frame != target or sample.metadata['target_coordinate_frame'] != target:
+    tracks = prediction.tracks
+    if prediction.coordinate_frame == 'world' and target in ('camera', 'camera0'):
+        # Match scoring: model C2W defines the prediction frame, not the GT extrinsics.
+        poses = np.asarray(prediction.metadata.get('camera_to_world'), dtype=float)
+        if poses.shape != (len(tracks),4,4) or not np.isfinite(poses).all():
+            raise ValueError('world prediction requires native poses for every frame')
+        transforms = np.linalg.inv(poses) if target == 'camera' else np.broadcast_to(np.linalg.inv(poses[0]),poses.shape)
+        tracks = transform_points(tracks, transforms)
+    elif prediction.coordinate_frame != target:
+        raise ValueError('review requires saved prediction and GT in the same audited evaluation reference')
+    if sample.metadata['target_coordinate_frame'] != target:
         raise ValueError('review requires saved prediction and GT in the same audited evaluation reference')
     if not math.isfinite(scale) or scale <= 0 or points < 1:
         raise ValueError('invalid saved alignment scale or point count')
@@ -61,7 +72,7 @@ def review_overlays(sample, gt, prediction, scale, camera_from_camera0, *, point
     if gt.tracks.shape != (t, len(sample.queries), 3) or prediction.tracks.shape != gt.tracks.shape:
         raise ValueError('prediction/GT/queries do not cover the same video')
     indices = _spread_points(sample.queries, sample.point_ids, points)
-    pred = prediction.tracks[:, indices] * scale
+    pred = tracks[:, indices] * scale
     truth = gt.tracks[:, indices]
     if target == 'camera0':
         if np.shape(camera_from_camera0) != (t, 4, 4):
@@ -71,14 +82,20 @@ def review_overlays(sample, gt, prediction, scale, camera_from_camera0, *, point
     elif target != 'camera':
         raise ValueError('unsupported review coordinate frame: '+target)
 
-    pred_xy, pred_in_image = _pixels(pred, gt.intrinsics, h, w)
+    if native_k is not None:
+        if target != 'camera' or native_k.shape != (t,len(sample.queries),3,3):
+            raise ValueError('native reprojection requires per-frame camera-space tracks and matched intrinsics')
+        pred_xy, pred_in_image = _pixels(pred[:,:,None,:], native_k[:,indices], h, w)
+        pred_xy, pred_in_image = pred_xy[:,:,0], pred_in_image[:,:,0]
+    else:
+        pred_xy, pred_in_image = _pixels(pred, gt.intrinsics, h, w)
     gt_xy, gt_in_image = _pixels(truth, gt.intrinsics, h, w)
     after_query = np.arange(t)[:, None] >= sample.queries[indices, 0][None, :]
     pred_view = pred_in_image & after_query
     if prediction.visibility is not None:
         pred_view &= prediction.visibility[:, indices]
     gt_view = gt_in_image & after_query & gt.visibility[:, indices] & gt.valid[:, indices]
-    return Overlay(sample.point_ids[indices], pred_xy, pred_view, gt_xy, gt_view, prediction.visibility is not None)
+    return Overlay(sample.point_ids[indices], pred_xy, pred_view, gt_xy, gt_view, prediction.visibility is not None, native_k is not None)
 
 
 def trail_segments(xy, shown, start, stop):

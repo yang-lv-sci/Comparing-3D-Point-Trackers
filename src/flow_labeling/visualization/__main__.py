@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 from ..inference.adapters.base import Blocked
-from ..config import DOMAINS, MODEL_IDS, Settings
+from ..config import DOMAINS, INFERENCE_MODEL_IDS, Settings
 from ..contracts import Prediction
 from ..datasets import load_sample
 from ..datasets.evaluation_sources import audit_evaluation_sources, audited_sequences
@@ -34,7 +34,7 @@ def _review_sources(settings, rows):
     for row in rows:
         if row.get('kind')!='formal' or row.get('status')!='success' or not row.get('prediction'):continue
         model,domain,sequence = _identity(row)
-        if model not in MODEL_IDS or domain not in DOMAINS:raise ValueError('invalid model or dataset ID')
+        if model not in INFERENCE_MODEL_IDS or domain not in DOMAINS:raise ValueError('invalid model or dataset ID')
         validate_run_id(sequence)
         entry = frozen[domain].get(sequence)
         proof = row.get('provenance',{})
@@ -72,24 +72,33 @@ def load_case(settings,row):
     return sample,gt,prediction,camera
 
 
-def _render(ffmpeg,settings,row,output,*,points,fps,trail):
+def _render(ffmpeg,settings,row,output,*,points,fps,trail,native_camera=False):
     model,domain,sequence = _identity(row)
     relative = Path(model)/domain/sequence
     directory = output/relative
     directory.mkdir(parents=True,exist_ok=False)
     sample,gt,pred,camera = load_case(settings,row)
     scale = row['metrics']['scale']
-    overlay = review_overlays(sample,gt,pred,scale,camera,points=points)
+    k = None
+    if native_camera:
+        from .native_camera import load_intrinsics
+        k = load_intrinsics(row, sample, pred)
+    overlay = review_overlays(sample,gt,pred,scale,camera,points=points,native_k=k)
+    mode = pred.metadata.get('finite_extension', 'native') if model == 'pi4' else None
+    if mode and row.get('pi4_mode',mode) != mode:
+        raise ValueError('Pi4 mode differs from archived prediction')
+    title = model + (' ('+mode+')' if mode else '')
     video,poster = relative/'comparison.mp4',relative/'poster.png'
     width,height = encode_comparison(ffmpeg,sample,overlay,output/video,output/poster,fps=fps,trail=trail,
-                                     title=f'{model} / {domain} / {sequence}',scale=scale)
+                                     title=f'{title} / {domain} / {sequence}',scale=scale)
     return {**dict(zip(CASE_FIELDS,(model,domain,sequence))), 'video':video.as_posix(),'poster':poster.as_posix(),
             'frames':len(sample.video),'eval_queries':len(sample.queries),'display_point_ids':overlay.point_ids.tolist(),
             'fps_preview':fps, 'encoded_width':width,'encoded_height':height,'saved_alignment_scale':scale,
-            'mode':'evaluation review with frozen GT camera; never used as a model input',
+            'mode':'native prediction K / GT camera' if native_camera else 'evaluation review with frozen GT camera; never used as a model input',
+            'pi4_mode':mode, 'scoring_signature':row['scoring_signature'],
             'prediction_visibility_available':overlay.has_pred_visibility,
             'distance_unit':row['metrics'].get('distance_unit',row['metrics'].get('units')),
-            'metrics':{k:row['metrics'].get(k) for k in CONTEXT_FIELDS}}
+            'metrics':{k:row['metrics'].get(k) for k in (*CONTEXT_FIELDS,'mse_pos_xyz','mse_flow_xyz')}}
 
 
 def _write_csv(path, cols, rows):
@@ -107,7 +116,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',default='configs/paths.wsl.yaml')
     modes = parser.add_subparsers(dest='mode',required=True)
-    for name in ('case','worst'):
+    for name in ('case','worst','gallery'):
         cmd = modes.add_parser(name)
         cmd.add_argument('--run',required=True)
         cmd.add_argument('--output',type=Path,help='new review directory')
@@ -116,16 +125,21 @@ def main(argv=None):
         cmd.add_argument('--trail',type=_positive,default=12)
         cmd.add_argument('--ffmpeg',help='path to a local executable; default: bundled imageio-ffmpeg')
         if name=='case':
-            cmd.add_argument('--model',choices=MODEL_IDS,required=True)
+            cmd.add_argument('--model',choices=INFERENCE_MODEL_IDS,required=True)
             cmd.add_argument('--dataset',choices=DOMAINS,required=True)
             cmd.add_argument('--sequence',required=True)
+            cmd.add_argument('--native-camera', action='store_true', help='project using archived native intrinsics (camera-space cases)')
+        elif name=='gallery':
+            cmd.add_argument('--models', help='comma-separated participants; default: all models in this run')
         else:
             cmd.add_argument('--top-k',type=_positive,default=5)
     args=parser.parse_args(argv)
     try:
         settings = Settings.from_file(args.config)
         run = validate_run_id(args.run)
-        rows = json.loads((settings.runs_root/run/'run.json').read_bytes())['records']
+        manifest = json.loads((settings.runs_root/run/'run.json').read_bytes())
+        rows = manifest['records']
+        coverage = None
         if args.mode=='case':
             sequence = validate_run_id(args.sequence)
             rows = [r for r in rows if r.get('kind')=='formal' and
@@ -136,6 +150,19 @@ def main(argv=None):
             tables = failures = None
             label = f'case-{args.model}-{args.dataset}-{sequence}'
             _review_sources(settings,rows)
+        elif args.mode=='gallery':
+            from .gallery import paired_extremes, write_index
+            from ..suite import choose
+            models = choose(args.models if args.models is not None else manifest['models'], manifest['models'], 'models')
+            rows = [r for r in rows if r.get('model') in models]
+            expected = _review_sources(settings, rows)
+            if not expected:
+                raise ValueError('no formal cases in gallery selection')
+            extremes, coverage, failures = paired_extremes(rows, expected, models)
+            by_case = {_identity(row):row for row in rows if row.get('kind')=='formal' and row.get('sequence')}
+            selected = [by_case[key] for key in extremes]
+            tables = None
+            label = 'gallery'
         else:
             expected = _review_sources(settings,rows)
             tables, failures = rank_worst(rows,expected,top_k=args.top_k)
@@ -152,7 +179,10 @@ def main(argv=None):
         output.mkdir(parents=True,exist_ok=False)
         videos = []
         for row in selected:
-            video = _render(ffmpeg,settings,row,output,points=args.points,fps=args.fps,trail=args.trail)
+            options = {'native_camera':True} if getattr(args,'native_camera',False) else {}
+            video = _render(ffmpeg,settings,row,output,points=args.points,fps=args.fps,trail=args.trail,**options)
+            if coverage is not None:
+                video.update(extremes[_identity(row)])
             videos.append(video)
             print('rendered '+video['video'],flush=True)
         if tables is not None:
@@ -164,7 +194,10 @@ def main(argv=None):
                 _write_csv(output/f'worst_{metric}.csv',RANK_COLUMNS,table)
             _write_csv(output/'unscored.csv',(*CASE_FIELDS,'status','reason'),failures)
         atomic_json(output/'review.json',{'run_id':run,'mode':args.mode,'videos':videos,'rankings':tables,'unscored':failures,
+            **({'paired_coverage':coverage,'models':models} if coverage is not None else {}),
             'note':'Partial rankings compare only verified completed cases of the same model and dataset. No score was recomputed.'})
+        if coverage is not None:
+            write_index(output,run,videos,coverage)
         print(json.dumps({'output':str(output),'videos':len(videos),'unscored_rows':len(failures or [])},ensure_ascii=False),flush=True)
     except (Blocked,ImportError,RuntimeError,OSError,ValueError,KeyError) as error:
         print(str(error),file=sys.stderr)

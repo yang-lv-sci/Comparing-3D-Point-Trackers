@@ -17,14 +17,21 @@ models:
       # native_route: week2_native_v2
       # native_gpu_uuids: ['<full GPU UUID>']
       # native_min_free_mib: <optional local positive integer in MiB>
+      # For the three native routes below, these switches are optional:
+      # adt_speed_revision: 2  # formal ADT only; never crops frames or queries
+      # export_camera: true    # camera-parameters.npz per prediction
   # 4rc:
   #   options:
   #     native_route: week2_native_v2
   #     native_gpu_uuids: ['<owner UUID>', '<second UUID>', '<third UUID>']
+  #     adt_speed_revision: 2
+  #     export_camera: true
   # mose3:
   #   options:
   #     native_route: week2_native_v2
   #     native_gpu_uuids: ['<owner UUID>', '<second UUID>']
+  #     adt_speed_revision: 2
+  #     export_camera: true
   # arrow:
   #   options:
   #     memory_profile: {allocator: expandable_segments}
@@ -39,3 +46,13 @@ models:
   # spatrackerv2:
   #   options:
   #     offload_front: true
+  # Register Pi4 for --suite eight_models. The default public_baselines still runs seven.
+  # Uses runtime_root/git_source/pi4, runtime_root/envs/pi4/bin/python and
+  # weights/Pi4/model.safetensors under model_resource_root (or resource_root).
+  pi4: {}
+  # To override defaults, REPLACE the line above (do not add a second pi4 key):
+  # pi4:
+  #   source: /path/to/verified/Pi4
+  #   python: /path/to/envs/pi4/bin/python
+  #   options:
+  #     finite_extension: edge-depth-ray-v1  # non-native; use a new run ID

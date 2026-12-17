@@ -152,6 +152,7 @@ def project_endpoints(model,flow2,flow3,anchor,poses,*,device,tile_frames,max_ho
         with torch.autocast(dev.type,dtype=torch.float16,enabled=dev.type=='cuda'):
             if scale is not None:xyz=xyz*scale
             k=intrinsics(focal/2*diag/aspect,focal/2*diag,.5,.5).repeat(1,right-left,1,1)
+            if left==0:model.week4_endpoint_K=k[0,0].detach().clone()
             # Original known-DA3 branch has a float32 zero depth shift.
             forward_depth=xyz[...,2]+torch.zeros((1,1,1,1),dtype=torch.float32,device=dev)
             xy[...,0]/=w;xy[...,1]/=h

@@ -24,13 +24,14 @@ def combine_efficiency_profiles(model,records):
 
 def _score_matches_prediction(row):
     from .identity import scoring_signature
-    from ..storage import digest_file
+    from ..storage import digest_file, valid_prediction
     try:
         path=Path(row['prediction'])
-        marker=json.loads((path.parent/'prediction.done.json').read_text())
+        if path.name != 'prediction.npz' or not valid_prediction(path.parent, row['inference_signature']):
+            return False
         sha=digest_file(path)
         expected=scoring_signature(sha,row['provenance']['gt_sha256'],row['metrics']['recipe_sha256'])
-        return marker['sha256']==sha and marker['signature']==row['inference_signature'] and row['scoring_signature']==expected
+        return row['scoring_signature']==expected
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
@@ -50,6 +51,11 @@ def render_tables(records, timings, runtime_root=None,selection=None):
             cell = {'model': model, 'domain': domain, 'apd3d': None, 'epe3d': None,
                     'completed_sequences': len(complete), 'expected_sequences': expected or None,
                     'status': 'pending' if primary_requested else 'not_requested', 'reason': ''}
+            if model == 'pi4' and complete:
+                modes = {row.get('pi4_mode') for row in complete.values()}
+                if len(modes) != 1 or None in modes:
+                    raise ValueError('cannot aggregate mixed or unmarked Pi4 modes')
+                cell['pi4_mode'] = modes.pop()
             if selection and any(not matches_requested_metrics(row,metric_fields) for row in complete.values()):
                 cell.update(status='scorer_mismatch',reason='saved scores do not match suite metrics; run score again')
             elif expected and len(complete)==expected and len(selected)==len(complete):
@@ -119,6 +125,10 @@ def write_reports(output, records, timings=(), formats=('csv', 'md', 'tex'),runt
         CONDITIONAL=tuple(x for x in CONDITIONAL if x in selection['metrics'])
         COST=tuple(x for x in COST if x in selection['metrics'])
     tables.update(diagnostic_tables(records,tables['accuracy'],selection=selection))
+    pi4_modes = {row['pi4_mode'] for row in tables['accuracy'] if row.get('pi4_mode')}
+    if len(pi4_modes) > 1:
+        raise ValueError('cannot mix Pi4 modes in one report')
+    extended = 'edge-depth-ray-v1' in pi4_modes
     atomic_json(output/'tables.json',tables)
     for name, rows in tables.items():
         if 'csv' in formats:
@@ -133,6 +143,8 @@ def write_reports(output, records, timings=(), formats=('csv', 'md', 'tex'),runt
     lines += ['', 'APD3D ↑ / EPE3D ↓; benchmark-specific units and alignment. No cross-domain average.',
               'ADT EPE is supplemental, not an official TAPVid-3D return value.',
               '', '## Efficiency', '', '| Model | Status | 4090 s/video | B300 |', '|---|---|---|---|']
+    if extended:
+        lines.insert(1, '\nPi4: edge-depth-ray-v1 (non-native extrapolation).')
     for row in tables['efficiency']:
         lines.append(f"| {row['model']} | {row['status']} | {row['rtx4090_seconds'] if row['rtx4090_seconds'] is not None else '—'} | {row['b300_seconds'] if row['b300_seconds'] is not None else 'not measured'} |")
     panel='full ten-metric panel' if not selection or set(CORE_FIELDS)<=set(selection['metrics']) else 'reduced metric panel'
@@ -159,7 +171,8 @@ def write_reports(output, records, timings=(), formats=('csv', 'md', 'tex'),runt
         tex=['% Generated from validated run records; missing cells remain --.', '\\begin{tabular}{l'+'c'*len(domains)+'}', '\\hline', 'Model & '+' & '.join(domains)+r' \\']
         for model in models:
             cells=[next(r for r in tables['accuracy'] if r['model']==model and r['domain']==d) for d in domains]
-            tex.append(model.replace('_',r'\_')+' & '+' & '.join(f"{r['apd3d']:.2f}/{r['epe3d']:.4f}" if r['status']=='success' else '--' for r in cells)+r' \\')
+            label = 'pi4 (edge-depth-ray-v1)' if extended and model == 'pi4' else model
+            tex.append(label.replace('_',r'\_')+' & '+' & '.join(f"{r['apd3d']:.2f}/{r['epe3d']:.4f}" if r['status']=='success' else '--' for r in cells)+r' \\')
         tex += ['\\hline','\\end{tabular}']
         (output/'accuracy.tex').write_text('\n'.join(tex)+'\n',encoding='utf-8')
         efficiency_tex=['% Measured hardware profiles only. -- means not measured.',r'\begin{tabular}{lrrr}',r'\hline',r'Model & Parameters & 4090 s/video & B300 s/video \\']
@@ -174,16 +187,17 @@ def write_reports(output, records, timings=(), formats=('csv', 'md', 'tex'),runt
         diagnostics_tex=['% '+panel,r'\begin{tabular}{llll'+'r'*len(FIELDS)+'}',r'\hline',
                          ' & '.join(('Model','Domain','Coverage','Distance / squared unit',*(escape(key) for key in FIELDS)))+r' \\']
         conditional_tex=[r'\begin{tabular}{ll'+'r'*(len(CONDITIONAL)+len(COST))+'p{8cm}}',r'\hline',
-                         ' & '.join(('Model','Domain',*(escape(key) for key in (*CONDITIONAL,*COST)),'N/A / memory scope'))+r' \\']
+                         ' & '.join(('Model','Domain',*(escape(key) for key in (*CONDITIONAL,*COST)),'Coverage / N/A / memory scope'))+r' \\']
         for row in tables['diagnostics']:
             if not row['evaluated_sequences']:continue
             values=['--' if row.get(key) is None else f'{row[key]:.6g}' for key in FIELDS]
             units=escape(row.get('distance_unit','unverified'))+' / '+escape(row.get('squared_unit','unverified'))
             coverage=str(row['evaluated_sequences'])+'/'+str(row['expected_sequences'])+' ('+row['scope']+')'
-            diagnostics_tex.append(' & '.join((row['model'],row['domain'],coverage,units,*values))+r' \\')
+            label = row['model'] + (' ('+escape(row['pi4_mode'])+')' if row.get('pi4_mode') else '')
+            diagnostics_tex.append(' & '.join((label,row['domain'],coverage,units,*values))+r' \\')
             conditional=['--' if row.get(key) is None else f'{row[key]:.6g}' for key in (*CONDITIONAL,*COST)]
             reasons='; '.join(row[key] for key in ('position_reason','terminal_reason','flow_reason','query_end_reason','aj3d_reason','oa_reason','accs_reason','accr_reason','survival_reason','cost_reason','memory_scope') if row.get(key))
-            conditional_tex.append(' & '.join((row['model'],row['domain'],*conditional,escape(reasons)))+r' \\')
+            conditional_tex.append(' & '.join((label,row['domain'],*conditional,escape('; '.join(filter(None, (coverage,reasons))))))+r' \\')
         diagnostics_tex += [r'\hline',r'\end{tabular}']
         conditional_tex += [r'\hline',r'\end{tabular}']
         (output/'diagnostics.tex').write_text('\n'.join(diagnostics_tex)+'\n',encoding='utf-8')

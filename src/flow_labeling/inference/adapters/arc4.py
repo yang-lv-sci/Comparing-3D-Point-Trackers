@@ -50,6 +50,9 @@ class ArcAdapter(Adapter):
             # Arc._postprocess_output adds world_points[q] to track offsets and
             # exports predicted C2W as extrinsic. No GT Sim3 is needed here.
             tracks[:,ids]=convert_arc_output(predictions,sample.queries[ids,1:],target)
+            if getattr(self, 'capture_camera', False):
+                from ..week4_camera_export import capture_arc
+                capture_arc(self,predictions,qtime)
             del predictions, output
         return self.checked(sample,Prediction(tracks,None,target,{'native_padding':[(-h)%patch,(-w)%patch],
             'no_frame_subsampling':True,'no_oom_resolution_fallback':True,'visibility':'not_available'}))

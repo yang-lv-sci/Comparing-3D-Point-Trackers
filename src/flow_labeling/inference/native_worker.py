@@ -39,7 +39,14 @@ def execute(request):
         adapter.load()
         routes = attach_formal_model(model, adapter, team=team, policy=policy, device=meter.devices[0])
         print('phase=load_done', flush=True)
-        prediction, cost = meter.measure(lambda: adapter.predict(sample))
+        if plan.get('export_camera'):
+            adapter.capture_camera = True
+            adapter.week4_cameras = []
+        if 'adt_speed_revision' in plan:
+            from .week2_adt_fast_route import predict
+            prediction, cost = meter.measure(lambda: predict(model, adapter, sample, enabled=True))
+        else:
+            prediction, cost = meter.measure(lambda: adapter.predict(sample))
         check_formal_prediction(model, prediction, spec, routes, cost)
         adapter.checked(sample, prediction)
         import torch
@@ -50,6 +57,9 @@ def execute(request):
                      'packages': {p: metadata.version(p) for p in ('torch', 'numpy', 'Pillow', 'safetensors')}},
         )
         output = Path(request['output'])
+        if plan.get('export_camera'):
+            from .week4_camera_export import save
+            save(adapter, sample, prediction, request)
         prediction.save(output)
         output_sha = digest_file(output)
         print('phase=predict_done', flush=True)

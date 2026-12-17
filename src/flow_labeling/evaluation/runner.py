@@ -61,7 +61,9 @@ def model_identity(settings, model, *, verify_content=True):
     native=resolve_native_execution(model.name,model.options)
     options=effective_model_options(model.options,native)
     helpers=memory_profile_sources(model.name,options)
-    if native is not None:helpers+=native_source_files(model.name)
+    if model.name == 'pi4' and options.get('finite_extension') == 'edge-depth-ray-v1':
+        helpers = (*helpers, 'pi4_finite_extension.py')
+    if native is not None:helpers+=native_source_files(model.name,native)
     shared_files.update({name:inference_root/name for name in helpers})
     identity={'environment_metadata_sha256':environment_digest.hexdigest(),'name':model.name,'commit':model.commit,'source_identity':source_state,'source_lock_sha256':digest_file(lock) if lock.exists() else None,
             'weights':weights,'options':options,'python':str(model.python_executable),
@@ -207,10 +209,19 @@ def _run_case(settings,model_name,domain,path,directory,*,smoke,resume,expected_
             prediction.metadata.update(frame_ids=sample.frame_ids.tolist(),point_ids=sample.point_ids.tolist(),
                 query_sha256=hashlib.sha256(sample.queries.tobytes()).hexdigest())
             if prediction.tracks.shape[:2]!=(len(sample.video),len(sample.queries)):raise ValueError('prediction coverage mismatch')
+            if native and native.get('export_camera'):
+                camera = output.with_name('camera-parameters.npz')
+                if digest_file(camera) != prediction.metadata['native_camera_file']['sha256']:
+                    raise Blocked('invalid_receipt','native camera file differs from the prediction')
+                camera.replace(directory/'camera-parameters.npz')
             save_prediction(directory,prediction,signature)
             if native is not None:
                 atomic_json(directory/'request.json',request)  # canonical pointer for archived rescoring
         prediction=Prediction.load(directory/'prediction.npz')
+        if native and native.get('export_camera'):
+            status['camera'] = dict(path=str(directory/'camera-parameters.npz'), **prediction.metadata['native_camera_file'])
+        if model_name == 'pi4':
+            status['pi4_mode'] = prediction.metadata.get('finite_extension', 'native')
         status.update(status='success',inference_signature=signature,prediction=str(directory/'prediction.npz'))
         if not smoke:
             status['metrics']=score_prediction(domain,sample,prediction,gt,settings.runtime_root,metrics=metrics)
@@ -306,7 +317,7 @@ def dispatch_suite_case(settings, root, case, *, resume, metrics):
 
 
 def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resume=False, limit=None,
-              suite_snapshot=None, source_audit=None, calibrate_only=False, eta_reference=None):
+              suite_snapshot=None, source_audit=None, calibrate_only=False, eta_reference=None, gpu_uuids=None):
     if calibrate_only:
         require_calibration_scope(suite_snapshot)
         if not run_id:
@@ -319,6 +330,15 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
     if native and suite_snapshot is None:
         raise ValueError('native batch prediction requires an audited suite')
     native_scope={'native_execution':native} if native else {}
+    if gpu_uuids is not None:
+        if suite_snapshot is None or calibrate_only or eta_reference:
+            raise ValueError('GPU pool requires an audited suite without serial calibration')
+        from .gpu_queue import pool_uuids, run_pool, pool_phase
+        native_scope['gpu_uuids'] = pool_uuids(gpu_uuids, native, check_devices=True)
+    if 'pi4' in models:
+        if 'pi4' not in settings.models:
+            raise ValueError('enable models.pi4 in the path configuration')
+        native_scope['pi4_mode'] = settings.models['pi4'].options.get('finite_extension', 'native')
     if suite_snapshot is not None:
         identity={k:suite_snapshot.get(k) for k in ('models','domains','metrics','protocols','limit')}
         config_path=root/'suite.json'
@@ -328,11 +348,26 @@ def run_suite(settings, *, run_id=None, models=MODEL_IDS, domains=DOMAINS, resum
             if old_suite is None or {k:old_suite.get(k) for k in identity}!=identity:
                 raise ValueError('run ID already belongs to another suite selection; use a new run ID')
             if old.get('source_audit')!=source_audit:raise ValueError('run ID dataset split identities changed; use a new run ID')
+            if old.get('gpu_uuids') != native_scope.get('gpu_uuids'):
+                raise ValueError('GPU pool changed; use a new run ID')
+            if old.get('pi4_mode') != native_scope.get('pi4_mode'):
+                raise ValueError('Pi4 prediction mode changed; use a new run ID')
             if old.get('native_execution',{})!=native:
                 raise ValueError('run ID native profile or ordered GPU team changed; use a new run ID')
         from ..datasets.evaluation_sources import audited_sequences
         entries={domain:audited_sequences(settings,domain,source_audit[domain]['frozen_manifest_sha256'])['sequences'] for domain in domains}
     cases=evaluation_cases(settings,models,domains,limit,entries)
+    if gpu_uuids is not None:
+        root.mkdir(parents=True, exist_ok=True)
+        with _case_output_lock(root):
+            scope = {'suite': suite_snapshot, 'source_audit': source_audit, **native_scope}
+            atomic_json(config_path, scope)
+            records = run_pool(settings, root, cases, uuids=native_scope['gpu_uuids'], native=native,
+                               resume=resume, metrics=suite_snapshot['metrics'])
+            manifest = dict(scope, run_id=run_id, records=records, models=list(models), domains=list(domains),
+                            phase=pool_phase(records))
+            atomic_json(root/'run.json', manifest)
+            return manifest
     selected=cases
     if calibrate_only:
         if (root/'run.json').exists():

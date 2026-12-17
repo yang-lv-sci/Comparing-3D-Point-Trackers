@@ -70,7 +70,8 @@ def valid_prediction(directory, signature):
         marker = json.loads((directory/'prediction.done.json').read_text())
         if marker['signature'] != signature or marker['sha256'] != digest_file(directory/'prediction.npz'):
             return False
-        Prediction.load(directory/'prediction.npz')
-        return True
+        prediction = Prediction.load(directory/'prediction.npz')
+        camera = prediction.metadata.get('native_camera_file')
+        return camera is None or camera['sha256'] == digest_file(directory/'camera-parameters.npz')
     except (OSError, ValueError, KeyError):
         return False

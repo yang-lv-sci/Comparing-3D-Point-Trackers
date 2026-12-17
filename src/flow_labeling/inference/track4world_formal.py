@@ -46,7 +46,7 @@ def bind_original_directions(model,source,*,device,evidence):
     return run
 
 
-def predict_anchors(video, queries, target, native):
+def predict_anchors(video, queries, target, native, *, recorder=None):
     """Scatter true dense endpoint rows to original frame and point columns."""
     import numpy as np
     import torch
@@ -59,7 +59,7 @@ def predict_anchors(video, queries, target, native):
     tracks=np.empty((t,len(queries),3),dtype=np.float64)
     written=np.zeros((t,len(queries)),dtype=bool)
     evidence=[]
-    for qtime in times:
+    for number,qtime in enumerate(times,1):
         point_ids=np.flatnonzero(queries[:,0]==qtime)
         directions=[np.arange(qtime,t)]+([np.arange(qtime,-1,-1)] if qtime else [])
         for indices in directions:
@@ -84,7 +84,10 @@ def predict_anchors(video, queries, target, native):
             tracks[target_indices[:,None],point_ids[None,:]]=sampled
             written[target_indices[:,None],point_ids[None,:]]=True
             evidence.append({'anchor':int(qtime),'input_frames':indices.tolist(),'target_frames':target_indices.tolist()})
+            if recorder is not None:recorder(indices,pose)
             del dense,pose,sampled
+        if number==1 or number%5==0 or number==len(times):
+            print(f'Track4World anchors={number}/{len(times)}',flush=True)
     if not written.all():raise ValueError('one or more original points have no native rows at a true frame')
     return tracks,evidence
 
@@ -100,7 +103,13 @@ def predict_formal(adapter,sample):
     pad_h,pad_w=(-h)%64,(-w)%64
     video=F.pad(video,(0,pad_w,0,pad_h),mode='replicate')
     with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
-        tracks,evidence=predict_anchors(video,sample.queries,target,adapter.track4world_formal_infer)
+        recorder = None
+        if getattr(adapter, 'capture_camera', False):
+            from .week4_camera_export import capture_t4
+            def recorder(indices, pose):
+                capture_t4(adapter, indices, pose)
+        tracks,evidence=predict_anchors(video,sample.queries,target,adapter.track4world_formal_infer,
+            recorder=recorder)
     return adapter.checked(sample,Prediction(tracks,None,target,{
         'native_padding':[pad_h,pad_w],'minimum_input_hw':[h,w],
         'visibility':'not_exported_visconf_is_not_calibrated_visibility',

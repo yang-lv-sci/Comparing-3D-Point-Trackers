@@ -24,7 +24,7 @@ export CUDA_VISIBLE_DEVICES='<configured GPU UUID>'
 export FLOW_LABELING_GPU_UUID="$CUDA_VISIBLE_DEVICES"  # 可选的额外一致性检查
 ```
 
-不要把容器内的 `cuda:0` 当作宿主机 GPU 0。多卡作业的物理卡范围与服务器策略由本地调度器配置；本仓库不内置设备白名单或其他机器的历史耗时。失败段未安排重试时，队列 ETA 不承诺完整批次成功时间。
+不要把容器内的 `cuda:0` 当作宿主机 GPU 0。上面的单卡绑定示例不能直接用于并行池：启动池的父进程不应设置 `FLOW_LABELING_GPU_UUID`，也不能隐藏池中的卡。`run --gpu-uuids` 只接受 1–7 个不同的完整 UUID，正式执行时还会按 `nvidia-smi` 核对物理编号，仅允许 1–7。只使用物理 GPU 0 时省略该选项。池内普通任务各用一张卡，原生多卡任务按配置整组占用；所有团队都必须是池的子集。池模式不能与串行校准或 ETA 参考同时使用，续跑须保留池及顺序。
 
 ## 可选模型路径
 

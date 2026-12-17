@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from .config import Settings, MODEL_IDS, DOMAINS
+from .config import Settings, INFERENCE_MODEL_IDS, MODEL_IDS, DOMAINS
 from .storage import atomic_json, validate_run_id
 from .inference.adapters.base import Blocked
 
@@ -13,6 +13,11 @@ def selection(value, allowed):
     if not result or any(item not in allowed for item in result):
         raise ValueError('choose all or comma-separated '+','.join(allowed))
     return result
+
+
+def _require_inference_opt_in(settings, name):
+    if name not in MODEL_IDS and name not in settings.models:
+        raise ValueError(f'{name}: enable models.{name} in --config and supply pinned model metadata')
 
 
 def audit_run_sources(settings,run):
@@ -44,9 +49,10 @@ def parser():
     efficiency=subs.add_parser('efficiency');efficiency.add_argument('--run-id',required=True);efficiency.add_argument('--datasets',default='po')
     prepare=subs.add_parser('prepare');prepare.add_argument('--scope',choices=('all','train','test'),default='all');prepare.add_argument('--execute',action='store_true')
     run=commands.add_parser('run'); run.add_argument('--suite',default='public_baselines'); run.add_argument('--models'); run.add_argument('--datasets'); run.add_argument('--run-id'); run.add_argument('--resume',action='store_true'); run.add_argument('--limit',type=int);run.add_argument('--dry-run',action='store_true')
+    run.add_argument('--gpu-uuids', help='comma-separated full GPU UUIDs for the 5090 pool (physical 1–7 only)')
     run.add_argument('--calibrate-only',action='store_true',help='run seven timing cases within the full two-tracker suite, then stop')
     run.add_argument('--eta-reference',type=Path,help='timing-panel JSON with successful task wall times from the same hardware')
-    infer=commands.add_parser('infer'); infer.add_argument('--model',choices=MODEL_IDS,required=True); infer.add_argument('--dataset',choices=DOMAINS,required=True); infer.add_argument('--sequence',required=True); infer.add_argument('--smoke',action='store_true'); infer.add_argument('--run-id',default='single-sequence')
+    infer=commands.add_parser('infer'); infer.add_argument('--model',choices=INFERENCE_MODEL_IDS,required=True); infer.add_argument('--dataset',choices=DOMAINS,required=True); infer.add_argument('--sequence',required=True); infer.add_argument('--smoke',action='store_true'); infer.add_argument('--run-id',default='single-sequence')
     score=commands.add_parser('score'); score.add_argument('--run',required=True);score.add_argument('--suite')
     report=commands.add_parser('report'); report.add_argument('--run',required=True); report.add_argument('--formats',default='csv,md,tex')
     bench=commands.add_parser('benchmark'); bench.add_argument('--suite',default='table_e'); bench.add_argument('--device-profile',choices=('rtx4090','b300'),required=True); bench.add_argument('--manifest',required=True); bench.add_argument('--model',choices=MODEL_IDS,required=True)
@@ -59,7 +65,9 @@ def main(argv=None):
         settings=Settings.from_file(args.config)
         if args.command=='doctor':
             from .inference.doctor import doctor
-            result=doctor(settings,selection(args.models,MODEL_IDS)); code=0 if all(r['status']=='ready' for r in result['models'].values()) else 2
+            names=selection(args.models,MODEL_IDS if args.models=='all' else INFERENCE_MODEL_IDS)
+            for name in names:_require_inference_opt_in(settings,name)
+            result=doctor(settings,names); code=0 if all(r['status']=='ready' for r in result['models'].values()) else 2
         elif args.command=='datasets':
             if args.action=='prepare':
                 from .datasets.prepare import prepare_data
@@ -81,6 +89,10 @@ def main(argv=None):
             from .suite import load_suite
             from .datasets.evaluation_sources import audit_evaluation_sources
             resolved=load_suite(args.suite).resolve(models=args.models,domains=args.datasets,limit=args.limit)
+            for name in resolved['models']:
+                _require_inference_opt_in(settings, name)
+            if args.gpu_uuids is not None and (args.calibrate_only or args.eta_reference):
+                raise ValueError('serial calibration and ETA references cannot be used with the GPU pool')
             if args.calibrate_only:
                 from .evaluation.runner import require_calibration_scope
                 require_calibration_scope(resolved)
@@ -92,7 +104,12 @@ def main(argv=None):
                     'expected_video_tasks':len(resolved['models'])*sum(min(row['expected_sequences'],args.limit) if args.limit else row['expected_sequences'] for row in audit.values())}
                 from .inference.native_execution import native_suite_execution
                 native=native_suite_execution(settings,resolved['models'])
+                if 'pi4' in resolved['models']:
+                    result['pi4_mode'] = settings.models['pi4'].options.get('finite_extension', 'native')
                 if native:result['native_execution']=native
+                if args.gpu_uuids is not None:
+                    from .evaluation.gpu_queue import pool_uuids
+                    result['gpu_uuids'] = pool_uuids(args.gpu_uuids, native)
                 if args.calibrate_only:
                     from .evaluation.runner import CALIBRATION_CASES
                     result['calibration_tasks']=len(CALIBRATION_CASES)
@@ -100,10 +117,12 @@ def main(argv=None):
             else:
                 from .evaluation.runner import run_suite
                 result=run_suite(settings,run_id=args.run_id,resume=args.resume,suite_snapshot=resolved,source_audit=audit,
-                                 calibrate_only=args.calibrate_only,eta_reference=args.eta_reference)
+                                 calibrate_only=args.calibrate_only,eta_reference=args.eta_reference,
+                                 **({'gpu_uuids':args.gpu_uuids} if args.gpu_uuids is not None else {}))
                 code=0 if all(r['status']=='success' for r in result['records']) else 2
         elif args.command=='infer':
             from .inference.native_execution import native_suite_execution
+            _require_inference_opt_in(settings,args.model)
             run=validate_run_id(args.run_id);root=settings.runs_root/run
             if (root/'suite.json').exists() or (root/'run.json').exists():
                 raise ValueError('standalone infer cannot write into a reserved batch run ID')
@@ -126,6 +145,10 @@ def main(argv=None):
             status_path=directory/'status.json'
             if status_path.is_file():
                 previous=json.loads(status_path.read_bytes()).get('model_identity',{})
+                if args.model == 'pi4' and previous:
+                    old_mode = previous.get('options', {}).get('finite_extension')
+                    if old_mode != settings.models['pi4'].options.get('finite_extension'):
+                        raise ValueError('Pi4 prediction mode changed; use a new run ID')
                 if previous and previous.get('native_execution')!=native:
                     raise ValueError('case native profile or ordered GPU team changed; use a new run ID')
             result=run_one(settings,args.model,args.dataset,path,directory,smoke=args.smoke)
@@ -154,6 +177,8 @@ def main(argv=None):
                     proof=verify_sample(settings,row['domain'],row['source'],sample,gt)
                     sample.metadata.update(kind='formal',provenance=proof)
                     prediction=archived_prediction(sample,row)
+                    if row['model']=='pi4':
+                        row['pi4_mode']=prediction.metadata.get('finite_extension','native')
                     row['metrics']=score_prediction(row['domain'],sample,prediction,gt,settings.runtime_root,metrics=resolved['metrics'] if resolved else None)
                     from .evaluation.identity import scoring_signature
                     row['scoring_signature']=scoring_signature(digest_file(row['prediction']),proof['gt_sha256'],row['metrics']['recipe_sha256'])
@@ -162,6 +187,9 @@ def main(argv=None):
                 except Exception as error:
                     row.update(status=getattr(error,'status','failed'),reason=str(error));row.pop('metrics',None);row.pop('scoring_signature',None)
                 atomic_json(Path(row['prediction']).parent/'status.json',row)
+            if 'gpu_uuids' in result:
+                from .evaluation.gpu_queue import pool_phase
+                result['phase'] = pool_phase(result['records'])
             atomic_json(path,result); code=0 if all(r['status']=='success' for r in result['records']) else 2
         elif args.command=='report':
             from .evaluation.reporting import write_reports

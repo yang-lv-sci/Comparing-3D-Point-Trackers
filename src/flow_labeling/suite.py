@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import yaml
-from .config import PROJECT_ROOT,MODEL_IDS,DOMAINS
+from .config import PROJECT_ROOT,MODEL_IDS,INFERENCE_MODEL_IDS,DOMAINS
 from .evaluation.selection import metric_selection
 
 PROTOCOLS={'adt':'tapvid3d_median_depth_adaptive','interaction':'tapip3d_compatible',
@@ -49,7 +49,7 @@ class SuiteConfig:
 
     def resolve(self,*,models=None,domains=None,limit=None):
         if limit is not None and (type(limit) is not int or limit<=0):raise ValueError('limit must be a positive integer')
-        selected_models=self.models if models is None else choose(models,MODEL_IDS,'models')
+        selected_models=self.models if models is None else choose(models,MODEL_IDS if models == 'all' and 'pi4' not in self.models else INFERENCE_MODEL_IDS,'models')
         selected_domains=self.domains if domains is None else choose(domains,DOMAINS,'domains')
         overrides={}
         if models is not None:overrides['models']=list(selected_models)
@@ -74,7 +74,7 @@ def load_suite(name_or_path='public_baselines'):
         if key not in values:raise ValueError('missing suite key: '+key)
     for key in ('models','domains','metrics'):
         if not isinstance(values[key],list):raise ValueError(key+' must be a nonempty YAML list')
-    models=choose(values['models'],MODEL_IDS,'models');domains=choose(values['domains'],DOMAINS,'domains')
+    models=choose(values['models'],INFERENCE_MODEL_IDS,'models');domains=choose(values['domains'],DOMAINS,'domains')
     metrics=metric_selection(values['metrics']);protocols=values['protocols']
     if not isinstance(protocols,dict) or set(protocols)-set(DOMAINS):raise ValueError('unknown protocol domain')
     if any(domain not in protocols for domain in domains):raise ValueError('missing protocol for a selected domain')
