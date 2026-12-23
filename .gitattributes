@@ -3,3 +3,5 @@
 metadata/** -text
 metadata/*.tsv -whitespace
 src/flowbench/datasets/__init__.py -text
+# Preserve the exact CSV bytes hashed by the benchmark audit.
+output_results/reports/Week4/*.csv -text whitespace=cr-at-eol

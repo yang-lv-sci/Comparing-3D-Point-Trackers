@@ -1,0 +1,186 @@
+{
+  "scope": "Pinned manifests and local SynthVerse train/val index hashes only. No upstream training manifests. No perceptual, re-encoding or scene-level deduplication.",
+  "test_manifest_sha256": "5c8d8a5fb5538f554bb9bc765ac3a05395e07c9e48cbb03dc5eba0b20c0bdf6d",
+  "columns": {
+    "adt": {
+      "role": "evaluation",
+      "publisher_split": "validation/minival",
+      "repo": "google-deepmind/tapnet/tapvid3d",
+      "revision": "v1.0; split-code c2cbab81cc06092b5f05bfe2da7bfec54e2079c9",
+      "frozen_sha256": "2b5151aeef5e477ecd64d1d0434e1e9d2c5bab64500bd0445ff647aadbfaec61",
+      "clips": 50,
+      "common": 16,
+      "local_source_files_verified": 50
+    },
+    "interaction": {
+      "role": "evaluation",
+      "publisher_split": "benchmark archives; archive split unknown; HF parquet-viewer split=train",
+      "repo": "InternRobotics/SynthVerse-Benchmark",
+      "revision": "09c5d390f267d7066282327dc626c5d47213f55f",
+      "frozen_sha256": "3b3def610c3bcc4f669e87373e67632d5498ce6840b65616325d14cc568f06fa",
+      "clips": 100,
+      "common": 100,
+      "archive": "interaction/hand_split.tar.gz",
+      "archive_sha256": "c990fce113f85ba842be0ccb7709e4cf7f034a7a67c28d00b6eec3d64e2e1f8b",
+      "indexed_frames": 9832
+    },
+    "objects": {
+      "role": "evaluation",
+      "publisher_split": "benchmark archives; archive split unknown; HF parquet-viewer split=train",
+      "repo": "InternRobotics/SynthVerse-Benchmark",
+      "revision": "09c5d390f267d7066282327dc626c5d47213f55f",
+      "frozen_sha256": "3ec2444585f3e6215b8f234f3c4f05bb3e9f72b8076f8f81ba6933eb6a6fa40a",
+      "clips": 120,
+      "common": 116,
+      "archive": "objects/object_resort.tar.gz",
+      "archive_sha256": "141e8aeebb88437d82fb225803d4f1d5e23c649641d98007de1e190bd0249d99",
+      "indexed_frames": 11900
+    },
+    "embodied": {
+      "role": "evaluation",
+      "publisher_split": "benchmark archives; archive split unknown; HF parquet-viewer split=train",
+      "repo": "InternRobotics/SynthVerse-Benchmark",
+      "revision": "09c5d390f267d7066282327dc626c5d47213f55f",
+      "frozen_sha256": "d0d456c20dc57a802db2f26a8b2798666c75f5da0f47938da2139464b314ba43",
+      "clips": 25,
+      "common": 12,
+      "archive": "embodied/embodied_sort.tar.gz",
+      "archive_sha256": "ff16587a1b2a431b81ed467432f550cc1283102e5f841c2063924ebe67ba9b57",
+      "indexed_frames": 9540
+    },
+    "po": {
+      "role": "evaluation",
+      "publisher_split": "WorldTrack published po_mini benchmark; PointOdyssey test source",
+      "repo": "HavenFeng/St4RTrack/WorldTrack",
+      "revision": "publisher data revision unknown; source-code 0f9a3f44a7ebac76600cd31ec9eea5228ad7db91",
+      "frozen_sha256": "e7774917f2618ccc9d7b1b7f083bee61852906b6a91130617530b31de604530c",
+      "clips": 50,
+      "common": 38,
+      "local_source_files_verified": 50
+    }
+  },
+  "local_indices": {
+    "train": {
+      "scenes": 536,
+      "sha256": "26ab646151342596572b924c73b225adf8f7eacc4d8c2df660cf1793be2fc56e",
+      "matches": {
+        "interaction": {
+          "annotation_matches": 0,
+          "ordered_video_matches": 0,
+          "frame_file_matches": 0
+        },
+        "objects": {
+          "annotation_matches": 0,
+          "ordered_video_matches": 0,
+          "frame_file_matches": 0
+        },
+        "embodied": {
+          "annotation_matches": 0,
+          "ordered_video_matches": 0,
+          "frame_file_matches": 0
+        }
+      }
+    },
+    "val": {
+      "scenes": 60,
+      "sha256": "028524a351ff70110f1321057514381d3014fcee6336536274eb7a54a6c522cc",
+      "matches": {
+        "interaction": {
+          "annotation_matches": 0,
+          "ordered_video_matches": 0,
+          "frame_file_matches": 0
+        },
+        "objects": {
+          "annotation_matches": 0,
+          "ordered_video_matches": 0,
+          "frame_file_matches": 0
+        },
+        "embodied": {
+          "annotation_matches": 0,
+          "ordered_video_matches": 0,
+          "frame_file_matches": 0
+        }
+      }
+    }
+  },
+  "adt": {
+    "split_code_sha256": "d2b9e5b9fd8a8442038cd8c56938d20b9264dca6cbbc33ff4c4e1f4f02ff94df",
+    "minival": 50,
+    "full_eval": 1906,
+    "matched_minival": 50,
+    "common_parent_videos": 15,
+    "minival_parent_videos": 45,
+    "shared_parent_videos": 45,
+    "shared_clip_ids": 0,
+    "minival_ids": [
+      "Apartment_release_clean_seq140_3",
+      "Apartment_release_clean_seq145_7",
+      "Apartment_release_decoration_seq133_6",
+      "Apartment_release_decoration_seq135_7",
+      "Apartment_release_decoration_seq138_5",
+      "Apartment_release_decoration_seq138_6",
+      "Apartment_release_decoration_skeleton_seq134_4",
+      "Apartment_release_meal_seq132_7",
+      "Apartment_release_meal_seq133_5",
+      "Apartment_release_meal_seq136_2",
+      "Apartment_release_meal_seq136_8",
+      "Apartment_release_meal_seq138_4",
+      "Apartment_release_meal_seq139_3",
+      "Apartment_release_meal_seq147_3",
+      "Apartment_release_multiskeleton_party_seq117_4",
+      "Apartment_release_multiskeleton_party_seq121_1",
+      "Apartment_release_multiskeleton_party_seq121_2",
+      "Apartment_release_multiskeleton_party_seq122_5",
+      "Apartment_release_multiskeleton_party_seq126_8",
+      "Apartment_release_multiuser_clean_seq114_0",
+      "Apartment_release_multiuser_clean_seq119_4",
+      "Apartment_release_multiuser_clean_seq120_0",
+      "Apartment_release_multiuser_cook_seq111_7",
+      "Apartment_release_multiuser_cook_seq115_8",
+      "Apartment_release_multiuser_cook_seq117_4",
+      "Apartment_release_multiuser_cook_seq118_8",
+      "Apartment_release_multiuser_cook_seq144_4",
+      "Apartment_release_multiuser_meal_seq134_0",
+      "Apartment_release_multiuser_meal_seq139_5",
+      "Apartment_release_multiuser_party_seq133_3",
+      "Apartment_release_multiuser_party_seq134_7",
+      "Apartment_release_work_seq106_2",
+      "Apartment_release_work_seq107_4",
+      "Apartment_release_work_seq108_5",
+      "Apartment_release_work_seq109_7",
+      "Apartment_release_work_seq140_1",
+      "Apartment_release_work_skeleton_seq136_2",
+      "Apartment_release_work_skeleton_seq138_3",
+      "Apartment_release_work_skeleton_seq138_5",
+      "Lite_release_recognition_BirdHouseToy_seq030_6",
+      "Lite_release_recognition_BlackCeramicBowl_seq033_3",
+      "Lite_release_recognition_BookDeepLearning_seq032_1",
+      "Lite_release_recognition_BookDeepLearning_seq032_5",
+      "Lite_release_recognition_DinoToy_seq031_3",
+      "Lite_release_recognition_Flask_seq033_2",
+      "Lite_release_recognition_GreenDecorationTall_seq031_6",
+      "Lite_release_recognition_WoodenBowl_seq032_1",
+      "Lite_release_recognition_WoodenBoxSmall_seq031_2",
+      "Lite_release_recognition_WoodenBoxSmall_seq033_1",
+      "Lite_release_recognition_WoodenFork_seq032_1"
+    ],
+    "common_ids": [
+      "Apartment_release_clean_seq145_7",
+      "Apartment_release_decoration_seq133_6",
+      "Apartment_release_meal_seq132_7",
+      "Apartment_release_multiskeleton_party_seq121_1",
+      "Apartment_release_multiskeleton_party_seq121_2",
+      "Apartment_release_multiskeleton_party_seq122_5",
+      "Apartment_release_multiuser_clean_seq114_0",
+      "Apartment_release_multiuser_clean_seq119_4",
+      "Apartment_release_multiuser_clean_seq120_0",
+      "Apartment_release_multiuser_cook_seq115_8",
+      "Apartment_release_multiuser_cook_seq118_8",
+      "Apartment_release_multiuser_cook_seq144_4",
+      "Apartment_release_work_skeleton_seq138_3",
+      "Lite_release_recognition_BookDeepLearning_seq032_1",
+      "Lite_release_recognition_DinoToy_seq031_3",
+      "Lite_release_recognition_Flask_seq033_2"
+    ]
+  }
+}

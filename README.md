@@ -1,8 +1,76 @@
-# 3D Flow Labeling for World Models
+# 单目三维点跟踪模型对比 | Comparing 3D Point Trackers
 
-从单目 RGB 视频和指定的像素查询点预测 3D 轨迹，评估位置误差和相邻帧位移（Flow），并生成预测与真值的对照视频。所有模型使用相同的公开输入；模型进程不读取评测真值。仓库提供推理、评分和可视化代码，不分发上游模型源码、权重、视频或实验结果，也不包含训练循环。
+从单目 RGB 视频和像素查询点 `(t, x, y)` 预测 3D 轨迹，评估位置误差和相邻帧位移（Flow）。各模型使用相同的公开输入，推理进程不读取真值深度、相机参数或轨迹。仓库包含推理、评分、可视化代码和一份公开评测快照，不分发上游模型源码、权重、视频或原始预测，不包含训练循环。
 
-**八模型评测请显式指定 `--suite eight_models`。** 该套件包括 TAPIP3D、SpatialTrackerV2、Track4World、4RC、Point4D、MoSE3、ARROW 和 Pi4。每个模型评测 345 段视频，共 40 个模型与数据列组合、2,760 项计划任务。任务数不代表已完成的推理或实测成绩。
+- **只看结果**：下载[按模型与子集汇总表](output_results/reports/Week4/summary.csv)或[逐片分数与失败记录](output_results/reports/Week4/per-clip.csv)，无需 GPU。
+- **重新评测**：从[运行说明](#1-从仓库根目录开始)开始，显式选择 `--suite eight_models`。默认 `public_baselines` 仍为七模型。
+
+## 公开评测快照
+
+归档中，8 个模型各评测 345 段视频，**2,760 项中 2,689 项成功，八模型共同成功的有 282 段**。下表仅比较这 282 段，并非完整的五列正式成绩。未成功的任务不记零分，也不补造预测。
+
+按各列的平均「位置 MSE + Flow-MSE」选优，MoSE3 在三个 SynthVerse 子域领先，ARROW 在 ADT 和 PO 领先。若只看 Flow-EPE，4RC 在 ADT 和 PO 最低。
+
+| 评测列 | 共同 / 选取片段 | 综合误差均值最低 | 该模型位置 EPE ↓ | 最低 Flow-EPE ↓ |
+|---|---:|---|---:|---:|
+| TAPVid-3D ADT minival | 16 / 50 | ARROW | 14.69 cm | 4RC · 0.477 cm |
+| SynthVerse Interaction | 100 / 100 | MoSE3 | 2.8024 u | MoSE3 · 0.06814 u |
+| SynthVerse Objects | 116 / 120 | MoSE3 | 0.4430 u | MoSE3 · 0.01749 u |
+| SynthVerse Embodied | 12 / 25 | MoSE3 | 0.06264 u | MoSE3 · 0.002079 u |
+| WorldTrack PO mini | 38 / 50 | ARROW | 0.1744 相对单位 | 4RC · 0.009321 相对单位 |
+
+### 逐片胜次
+
+对每段视频计算位置 MSE 与固定参考系下的相邻帧 Flow-MSE 之和，最低者得一胜，并列均分。不同子集之间只累计胜次，不把不同单位的误差相加。Interaction 和 Objects 占共同视频的 216 / 282，整体胜率更受这两个子域影响。
+
+| 模型 | 成功 / 345 | ADT | Interaction | Objects | Embodied | PO | 胜次 / 282 | 胜率 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| MoSE3 | 345 | 1 | **83** | **93** | **8** | 2 | **187** | **66.31%** |
+| ARROW | 340 | **12** | 9 | 14 | 2 | **31** | 68 | 24.11% |
+| Pi4 | 345 | 2 | 3 | 5 | 1 | 0 | 11 | 3.90% |
+| Track4World | 313 | 0 | 5 | 4 | 1 | 1 | 11 | 3.90% |
+| 4RC | 345 | 0 | 0 | 0 | 0 | 4 | 4 | 1.42% |
+| TAPIP3D | 313 | 1 | 0 | 0 | 0 | 0 | 1 | 0.35% |
+| Point4D | 345 | 0 | 0 | 0 | 0 | 0 | 0 | 0.00% |
+| SpatialTrackerV2 | 343 | — | — | — | — | — | 仅诊断 | — |
+
+解读时请注意：
+
+- **SpatialTrackerV2** 参与确定共同视频，但旧归档有 293 段出现相距至少 100 像素的查询对应重复轨迹的标记，点身份不可靠。保留其记录和计时，不纳入七个模型的误差排名。
+- **Pi4** 的这份归档使用了 `edge-depth-ray-v1` 出画外推。共同集内有 163 段包含实际计分的外推点，不能当作纯原生成绩。下文模板默认使用原生 Pi4，不会自动复现该实验设置。
+- **尺度和覆盖**：ADT 仅有 16 段共同视频，表内厘米值为单目预测按片段对齐尺度后的误差，不代表实机绝对标注精度。`u` 是各 SynthVerse 子域的原生单位，PO 为相对坐标。汇总表 `scope=eight` 表示共同集，`scope=own` 表示各模型各自的成功集。
+
+### RTX 5090 推理时间
+
+下表为相同 282 段共同视频的单段推理时间中位数（秒 / 视频）。计时覆盖 `adapter.predict`，不含磁盘解码、首次加载主模型、排队和评分。部分任务使用多卡协作，表中是经过的时间而非累计 GPU 卡时。不同列的视频长度和查询分布不同，请在同一列内比较。
+
+| 模型 | ADT | Interaction | Objects | Embodied | PO |
+|---|---:|---:|---:|---:|---:|
+| MoSE3 | 8538.49 | 2966.91 | 80.05 | 575.09 | 103.99 |
+| ARROW | **89.67** | **13.00** | **12.77** | **42.47** | **4.79** |
+| Pi4 | 23007.18 | 904.64 | 34.02 | 111.73 | 19.46 |
+| Track4World | 31204.61 | 2286.27 | 72.12 | 579.60 | 171.51 |
+| 4RC | 13949.74 | 2804.70 | 74.52 | 1332.17 | 102.66 |
+| TAPIP3D | 709.96 | 228.78 | 225.37 | 670.35 | 220.03 |
+| Point4D | 4024.08 | 213.97 | 12.96 | 43.80 | 12.70 |
+| SpatialTrackerV2 | 375.48 | 115.05 | 64.77 | 309.71 | 40.58 |
+
+[推理时间中位数与均值](output_results/reports/Week4/inference-time-summary.csv) · [逐片计时](output_results/reports/Week4/inference-times.csv) · [指标核验记录](output_results/reports/Week4/metrics-audit.json) · [数据划分核验记录](output_results/reports/Week4/split-audit.json)
+
+### 仅核验公开结果
+
+在仓库根目录执行以下命令，只需 Python 标准库。第一条核对逐片表摘要、成功数、共同片段、主要指标均值和胜次；第二条核对 2,256 条计时及 40 个模型与数据列组合的统计值。
+
+```bash
+python -I -B scripts/check_benchmark.py
+python -I -B output_results/reports/Week4/inference_times.py
+```
+
+这两条命令不加载模型，也不重新评分。逐片表的 `source` 和审核记录中的部分文件名指向原实验归档，不是随仓库分发的输入。请勿使用 `--extract` 从公开表重建原始计时。重新生成视频和从预测重算指标需要完整预测、参考数据和评分器。
+
+## 八模型评测范围
+
+[八模型套件](configs/suites/eight_models.yaml)包括 TAPIP3D、SpatialTrackerV2、Track4World、4RC、Point4D、MoSE3、ARROW 和 Pi4，共 40 个模型与数据列组合、2,760 项计划任务。`--dry-run` 只检查计划，不代表新批次已完成。
 
 | 公开评测列 | ID | 视频数 | `resource_root` 下的输入目录 |
 |---|---|---:|---|

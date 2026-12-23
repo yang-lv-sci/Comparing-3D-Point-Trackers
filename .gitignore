@@ -16,3 +16,21 @@ __pycache__/
 /_adt_download_status/
 .env
 .env.*
+
+# Local tests and generated runs are not part of the public benchmark.
+/tests/
+/pytest.ini
+test_*.py
+*_test.py
+/output_results/*
+!/output_results/reports/
+/output_results/reports/*
+!/output_results/reports/Week4/
+/output_results/reports/Week4/*
+!/output_results/reports/Week4/per-clip.csv
+!/output_results/reports/Week4/summary.csv
+!/output_results/reports/Week4/metrics-audit.json
+!/output_results/reports/Week4/split-audit.json
+!/output_results/reports/Week4/inference-times.csv
+!/output_results/reports/Week4/inference-time-summary.csv
+!/output_results/reports/Week4/inference_times.py
